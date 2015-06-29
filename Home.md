@@ -65,7 +65,7 @@ path_to_log = "/tmp/mik.log"
 
 Metadata parsers need to know which elements in the source metadata record for an object map to which MODS (or Dublin Core, etc.) elements. MIK defines these mappings in a CSV file that is separate from the MIK .ini file, but is referenced in the .ini file in the `[METADATA_PARSER]` `mapping_csv_path` variable.
 
-The mapping file contains two columns. The one on the left identifies the field names in the source metadata record, and the one on the right defines the XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
+The mapping file contains two columns. The one on the left identifies the field names in the "source" metadata record, and the one on the right defines the "target" XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
 
 * They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax). You can use services like [this XML validation tool](http://www.xmlvalidation.com) to check your snippets.
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
