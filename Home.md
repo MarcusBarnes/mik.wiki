@@ -82,7 +82,35 @@ the resulting MODS markup will look like
 <titleInfo><title>Photograph of a dog</title></titleInfo>
 ```
 
-Here is a sample metadata mapping file:
+Here is a simple metadata mapping file describing a collection of audio interviews:
+
+```csv
+Title,<titleInfo><title>%value%</title></titleInfo>
+Creator,<name><namePart>%value%</namePart></name>
+Subject,<subject><topic>%value%</topic></subject>
+Description,<abstract>%value%</abstract>
+Date,<originInfo><dateIssued>%value%</dateIssued></originInfo>
+Language,<language><languageTerm>%value%</languageTerm></language>
+Duration,<physicalDescription><extent>%value%><extent><physicalDescription
+Rights,<accessCondition>%value%</accessCondition>
+Type,<genre>Interviews (Sound recordings)</genre>
+```
+
+You can include attributes in your snippets. Here is another version of the same mapping but with attributes:
+
+```csv
+Title,<titleInfo><title>%value%</title></titleInfo>
+Creator,"<name><namePart>%value%</namePart><role><roleTermtype=""text"" authority=""marcrelator"">creator</roleTerm><roleTerm type=""code"" authority=""marcrelator"">cre</roleTerm></role></name>"
+Subject,<subject><topic>%value%</topic></subject>
+Description,<abstract>%value%</abstract>
+Date,"<keyDate=""yes""><originInfo><dateIssued encoding=""w3cdtf"" keyDate=""yes"">%value%</dateIssued></originInfo>"
+Language,"<language><languageTerm type=""code"" authority=""iso639-2b"">%value%</languageTerm></language>"
+Duration,<physicalDescription><extent>%value%><extent><physicalDescription
+Rights,"<accessCondition type=""use and reproduction"">%value%</accessCondition>"
+Type,"<genre authority=""lcsh"">Interviews (Sound recordings)</genre>"
+Type of resource,<typeOfResource>sound recording-nonmusical</typeOfResource>
+```
+If you are dealing with source fields that don't map to MODS elements, you can wrap your "custom" snippet elements in MODS' `<extension>` element, as illustrated here:
 
 ```csv
 Calendar name,<titleInfo><title>%value%</title></titleInfo>
@@ -103,7 +131,7 @@ Honorary Degree Recipients,"<extension><honorary_degree_recipients type=""ECU cu
 Scholarships/Awards Recipients,"<extension><scholarship_award_recipients type=""ECU custom metadata for the ecucals collection"">%value%</scholarship_award_recipients></extension>"
 Notes,<note>%value%</note>
 ```
-You will notice that some source fields like `"Staff(technicians,support staff)"` are wrapped in quotation marks, and that some snippets (like the child elements of `<extension>`) contain double quotation marks. These are added by some applications that export CSV, like Excel and Google Sheets. They are OK; MIK can handle any valid CSV conventions.
+You will notice that some source fields like `"Staff(technicians,support staff)"` are wrapped in quotation marks, and that some snippets (like the child elements of `<extension>`) contain double quotation marks. These are added by some applications that export CSV, like Excel and Google Sheets. They are OK; MIK can handle any valid CSV conventions. You can create your CSV mappings file using whatever took you want - a text editor, Excel, or Google Sheets.
 
 If your mapping file contains no XML snippet to correspond to a source metadata element (in other words, a row contains a source field name but an "empty" snippet, or can't match the field name to a field in the source metadata because of a misspelling in the field name or for any other reason, MIK will just skip that row. 
 
