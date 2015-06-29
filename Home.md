@@ -84,7 +84,11 @@ the resulting MODS markup will look like
 <titleInfo><title>Photograph of a dog</title></titleInfo>
 ```
 
-Here is a simple metadata mapping file describing a collection of audio interviews. This sample, and the other two below, were created in Google Sheets and then exported using the File/Download as/Comma-separate values menus. 
+### Sample mappings files
+
+All three sample mapping files below were created in Google Sheets and then exported using the File/Download as/Comma-separate values menus. 
+
+Here is a simple metadata mapping file describing a collection of audio interviews:
 
 ```csv
 Title,<titleInfo><title>%value%</title></titleInfo>
@@ -135,6 +139,8 @@ Notes,<note>%value%</note>
 ```
 
 If your mapping file contains no XML snippet to correspond to a source metadata element (in other words, a row contains a source field name but an "empty" snippet, or can't match the field name to a field in the source metadata because of a misspelling in the field name or for any other reason, MIK will just skip that row. 
+
+Also, you should not include any column headings in your mappings file.
 
 ### Adding target elements that don't map to source fields
 
