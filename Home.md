@@ -84,7 +84,7 @@ the resulting MODS markup will look like
 <titleInfo><title>Photograph of a dog</title></titleInfo>
 ```
 
-Here is a simple metadata mapping file describing a collection of audio interviews:
+Here is a simple metadata mapping file describing a collection of audio interviews. This sample, and the other two below, were created in Google Sheets and then exported using the File/Download as/Comma-separate values menus. 
 
 ```csv
 Title,<titleInfo><title>%value%</title></titleInfo>
