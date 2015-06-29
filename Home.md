@@ -63,6 +63,15 @@ path_to_log = "/tmp/mik.log"
 
 ## The Mappings file
 
+Metadata parsers need to know which elements in the source metadata record for an object map to which MODS (or Dbulin Core, etc.) elements. MIK defines these mappings in a CSV file that is separate from the MIK .ini file, but is referenced in the .ini file in the `[METADATA_PARSER]` `mapping_csv_path` variable. The mapping file contains two columns. The one on the left identifies the field names in the source metadata record, and the one on the right defines the XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
+
+* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax)
+* They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
+
+Additionally, snippets usually contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your incoming Title is "Photograph of a dog" and Title is mapped to the MODS snippet ```<titleInfo><title>%value%</title></titleInfo>```, the resulting MODS markup will look like ```<titleInfo><title>Photograph of a dog</title></titleInfo>```.
+
+Here is a sample metadata mapping file:
+
 ```csv
 Calendar name,<titleInfo><title>%value%</title></titleInfo>
 School name,"<name type=""corporate""><namePart>%value%</namePart></name>"
