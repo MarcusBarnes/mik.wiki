@@ -63,7 +63,9 @@ path_to_log = "/tmp/mik.log"
 
 ## The Mappings file
 
-Metadata parsers need to know which elements in the source metadata record for an object map to which MODS (or Dbulin Core, etc.) elements. MIK defines these mappings in a CSV file that is separate from the MIK .ini file, but is referenced in the .ini file in the `[METADATA_PARSER]` `mapping_csv_path` variable. The mapping file contains two columns. The one on the left identifies the field names in the source metadata record, and the one on the right defines the XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
+Metadata parsers need to know which elements in the source metadata record for an object map to which MODS (or Dublin Core, etc.) elements. MIK defines these mappings in a CSV file that is separate from the MIK .ini file, but is referenced in the .ini file in the `[METADATA_PARSER]` `mapping_csv_path` variable.
+
+The mapping file contains two columns. The one on the left identifies the field names in the source metadata record, and the one on the right defines the XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
 
 * They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax)
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
@@ -102,6 +104,8 @@ Scholarships/Awards Recipients,"<extension><scholarship_award_recipients type=""
 Notes,<note>%value%</note>
 ```
 You will notice that some source fields like `"Staff(technicians,support staff)"` are wrapped in quotation marks, and that some snippets (like the child elements of `<extension>`) contain double quotation marks. These are added by some applications that export CSV, like Excel and Google Sheets. They are OK; MIK can handle any valid CSV conventions.
+
+If your mapping file contains no XML snippet to correspond to a source metadata element (in other words, a row contains a source field name but an "empty" snippet, or can't match the field name to a field in the source metadata because of a misspelling in the field name or for any other reason, MIK will just skip that row. 
 
 ### Adding target elements that don't map to source fields
 
