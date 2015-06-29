@@ -101,6 +101,7 @@ Honorary Degree Recipients,"<extension><honorary_degree_recipients type=""ECU cu
 Scholarships/Awards Recipients,"<extension><scholarship_award_recipients type=""ECU custom metadata for the ecucals collection"">%value%</scholarship_award_recipients></extension>"
 Notes,<note>%value%</note>
 ```
+You will notice that some source fields like `"Staff(technicians,support staff)"` are wrapped in quotation marks, and that some snippets (like the child elements of `<extension>`) contain double quotation marks. These are added by some applications that export CSV, like Excel and Google Sheets. They are OK; MIK can handle any valid CSV conventions.
 
 ### Adding target elements that don't map to source fields
 
