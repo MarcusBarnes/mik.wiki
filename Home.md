@@ -83,6 +83,20 @@ Scholarships/Awards Recipients,"<extension><scholarship_award_recipients type=""
 Notes,<note>%value%</note>
 ```
 
+### Adding target elements that don't map to source fields
+
+The mappings file above contains one row for each source metadata field. If you want to add target elements to your Islandora metadata that don't have a corresponding source element, you can do so by using `null` plus an integer as the source field name placeholder, as illustrated below: 
+
+```
+null0,<accessCondition>This resource is in the Public Domain.</accessCondition>
+null1,<note type="additional physical form">Also available on microfiche.</note>
+```
+These two rows in the mappings file will add the `<accessCondition>` and `<note type="additional physical form">` elements to the MODS file included in each ingest package.
+
+## Metadata manipulators
+
+## File manipulators
+
 ## Extending MIK
 
 MIK can be extended by using standard object-oriented PHP development techniques. The various components pictured in the diagram above represent groups of object-oriented PHP code. For example, there are a group of fetcher classes, a group of metadata parser classes, a group of writers, etc. As described in the section on configuring MIK, the specific classes used in a given MIK job are identified in the INI file.
