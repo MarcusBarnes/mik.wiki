@@ -67,10 +67,12 @@ Metadata parsers need to know which elements in the source metadata record for a
 
 The mapping file contains two columns. The one on the left identifies the field names in the source metadata record, and the one on the right defines the XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
 
-* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax)
+* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax). You can use services like [this XML validation tool](http://www.xmlvalidation.com) to check your snippets.
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
 
-Additionally, snippets usually contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your incoming Title is "Photograph of a dog" and Title is mapped to the MODS snippet
+You can use a text editor to create your mapping file, or a spreadsheet application like Excel or Google Sheets. Note that some applications (Excel and Sheets included) will "escape" parts of a CSV file by adding an extra set of double quotation marks. They are OK; MIK can handle any valid CSV conventions. These double quotation marks do have one undesirable side effect: they will cause your snippets to fail well-formedness tests. The best way to work around this problem is to check your snippets for well formedness before saving your spreadsheet as CSV.
+
+Snippets usually contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your incoming Title is "Photograph of a dog" and Title is mapped to the MODS snippet
 
 ```xml
 <titleInfo><title>%value%</title></titleInfo>
@@ -131,7 +133,6 @@ Honorary Degree Recipients,"<extension><honorary_degree_recipients type=""ECU cu
 Scholarships/Awards Recipients,"<extension><scholarship_award_recipients type=""ECU custom metadata for the ecucals collection"">%value%</scholarship_award_recipients></extension>"
 Notes,<note>%value%</note>
 ```
-You will notice that some source fields like `"Staff(technicians,support staff)"` are wrapped in quotation marks, and that some snippets (like the child elements of `<extension>`) contain double quotation marks. These are added by some applications that export CSV, like Excel and Google Sheets. They are OK; MIK can handle any valid CSV conventions. You can create your CSV mappings file using whatever took you want - a text editor, Excel, or Google Sheets.
 
 If your mapping file contains no XML snippet to correspond to a source metadata element (in other words, a row contains a source field name but an "empty" snippet, or can't match the field name to a field in the source metadata because of a misspelling in the field name or for any other reason, MIK will just skip that row. 
 
