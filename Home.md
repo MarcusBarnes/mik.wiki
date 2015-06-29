@@ -68,7 +68,17 @@ Metadata parsers need to know which elements in the source metadata record for a
 * They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax)
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
 
-Additionally, snippets usually contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your incoming Title is "Photograph of a dog" and Title is mapped to the MODS snippet ```<titleInfo><title>%value%</title></titleInfo>```, the resulting MODS markup will look like ```<titleInfo><title>Photograph of a dog</title></titleInfo>```.
+Additionally, snippets usually contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your incoming Title is "Photograph of a dog" and Title is mapped to the MODS snippet
+
+```xml
+<titleInfo><title>%value%</title></titleInfo>
+```
+
+the resulting MODS markup will look like
+
+```xml
+<titleInfo><title>Photograph of a dog</title></titleInfo>
+```
 
 Here is a sample metadata mapping file:
 
