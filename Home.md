@@ -108,7 +108,7 @@ Metadata parsers need to know which elements in the source metadata record for a
 
 The mapping file contains two columns. The one on the left identifies the field names in the "source" metadata record, and the one on the right defines the "target" XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
 
-* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax). You can use services like [this XML validation tool](http://www.xmlvalidation.com) to check your snippets.
+* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining attribute syntax). You can use services like [this XML validation tool](http://www.xmlvalidation.com) to check your snippets. Another way to test that your snippets are well formed is using xmllint. Save your snippet to a file, then run `xmllint --noout myfile.xnml`. If xmllint doesn't produce any output, your snippet is well formed.
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
 
 You can use a text editor to create your mapping file, or a spreadsheet application like Excel or Google Sheets. Note that some applications (Excel and Sheets included) will "escape" parts of a CSV file by adding an extra set of double quotation marks. They are OK; MIK can handle any valid CSV conventions. These double quotation marks do have one undesirable side effect: they will cause your snippets to fail well-formedness tests. The best way to work around this problem is to check your snippets for well formedness before saving your spreadsheet as CSV.
