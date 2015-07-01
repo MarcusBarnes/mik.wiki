@@ -190,9 +190,9 @@ Notes,<note>%value%</note>
 
 ### Mapping source elements that you don't want in your MODS, and adding MODS elements that don't exist in your source metadata
 
-If your mapping file contains no XML snippet to correspond to a source metadata element (in other words, a row contains a source field name but an "empty" snippet, or can't match the field name to a field in the source metadata because of a misspelling in the field name or for any other reason, MIK will just skip that row. 
+If your mapping file contains no XML snippet to correspond to a source metadata element (in other words, a row contains a source field name but an "empty" snippet, or a source field name that isn't in the source metadata because it is misspelled, MIK will just skip that row. 
 
-The mappings file above contains one row for each source metadata field. If you want to add target elements to your Islandora metadata that don't have a corresponding source element, you can do so by using `null` plus an integer as the source field name placeholder, as illustrated below: 
+However, you can add snippets that don't correspond to a source field name. If you want to add target elements to your Islandora metadata that don't have a corresponding source element, you can do so by using `null` plus an integer as the source field name placeholder, as illustrated below: 
 
 ```
 null0,<accessCondition>This resource is in the Public Domain.</accessCondition>
