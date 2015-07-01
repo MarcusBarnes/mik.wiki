@@ -23,7 +23,7 @@ A unique combination of one fetcher, one metadata parser, one file getter, zero 
 
 To convert from a set of source content to a group of Islandora ingest packages, you need to provide MIK with some information. This involves creating an configuration file and a metadata mappings file.
 
-## The configuration file
+## The configuration (a.k.a. '.ini') file
 
 MIK configuration files are stanard PHP .ini files that contain sections for each tool in the toolchain. Here is a simple example for the CSV toolchain:
 
@@ -108,7 +108,7 @@ path_to_log = "/tmp/mik.log"
 
 Details about the configuration options for each fetcher, metadata manipulator, etc. are documented in the PHP class files. However, MIK provides documented sample configuration files for each toolchain, so most users should not need to consult the code-level documentation.
 
-## The Mappings file
+## The mappings file
 
 Metadata parsers need to know which elements in the source metadata record for an object correspond to which MODS (or Dublin Core, etc.) elements. MIK defines these mappings in a CSV file that is separate from the MIK .ini file, but is referenced in the .ini file in the `[METADATA_PARSER]` `mapping_csv_path` variable.
 
