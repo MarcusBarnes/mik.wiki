@@ -28,6 +28,8 @@ MIK configuration files are just PHP .ini files that contain sections for each t
 [FETCHER]
 class = Csv
 input_file = "csv_test_input.csv"
+# To read a tab-delimited file, use an actual tab character, not \t.
+field_delimiter = ","
 record_key = ID
 
 [METADATA_PARSER]
