@@ -1,10 +1,12 @@
 # How MIK works
 
-MIK (the Move to Islandora Kit) is a command-line took for converting source content and metadata into packages suitable for importing into Islandora. These import packages are compatible with existing batch import tools such as [Islandora Batch](https://github.com/Islandora/islandora_batch) and [Islandora Book Batch](https://github.com/Islandora/islandora_book_batch). MIK does not import the content itself - it just prepares the content for importing using these tools.
+MIK (the Move to Islandora Kit) is a command-line took for converting source content and metadata into packages suitable for importing into Islandora. These import packages are compatible with existing batch import tools such as [Islandora Batch](https://github.com/Islandora/islandora_batch) and [Islandora Book Batch](https://github.com/Islandora/islandora_book_batch). MIK does not import the content itself - it just prepares the content for importing using these tools:
+
+![MIK overview](https://dl.dropboxusercontent.com/u/1015702/linked_to/MIK_overview_%20general.png)
 
 MIK is designed to be flexible and extensible. It breaks the task of converting the input data into Islandora import packages down into discrete subtasks as illustrated in the diagram below:
 
-![MIK overview](https://dl.dropboxusercontent.com/u/1015702/linked_to/MIK_overview.png)
+![MIK details](https://dl.dropboxusercontent.com/u/1015702/linked_to/MIK_overview.png)
 
 * Fetchers query a data source to determine how many objects are to be imported, and perform some additional setup for the subsequent tasks.
 * Metadata parsers get the metadata for an object and convert it into a format that Islandora can use, such as MODS XML.
@@ -198,6 +200,5 @@ The markup created by mapping from null source elements cannot contain the speci
 ## Metadata manipulators
 
 ## File manipulators
-
 
 
