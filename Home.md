@@ -210,4 +210,4 @@ An important design goal of metadata manipulators is that they let you clean up 
 
 ## File manipulators
 
-File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files before they are imported.
+File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that validates the MODS XML files it creates against the MODS schema.
