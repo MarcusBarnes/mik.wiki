@@ -11,6 +11,7 @@ Internally, MIK breaks the task of converting the input data into Islandora impo
 ![MIK details](https://dl.dropboxusercontent.com/u/1015702/linked_to/MIK_overview.png)
 
 * Fetchers query a data source to determine how many objects are to be imported, and perform some additional setup for the subsequent tasks.
+* Fetcher manipulators filter out items from the entire set of data retrieved by the fetcher. For example, you may only want to fetch book objects from CONTENTdm collection.
 * Metadata parsers get the metadata for an object and convert it into a format that Islandora can use, such as MODS XML.
 * File getters retrieve the content files associated with an object to be imported.
 * Writers save the converted content to disk in a format that can be used by the standard Islandora batch import modules.
