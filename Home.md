@@ -33,10 +33,10 @@ MIK configuration files are stanard PHP .ini files that contain sections for eac
 [CONFIG]
 ; Configuration settings in the CONFIG section help you track your 
 ; content conversion jobs and get written to the log file if requested.
+; Any key/value pairs you add here will be added to the log.
 config_id = csvsample
 last_updated_on = "2015-07-09"
 last_update_by = "mjordan@sfu.ca"
-log_config_details = true
 
 [FETCHER]
 class = Csv
@@ -79,10 +79,10 @@ Here is an example for a toolchain for converting some multipage PDF objects in 
 [CONFIG]
 ; Configuration settings in the CONFIG section help you track your 
 ; content conversion jobs and get written to the log file if requested.
+; Any key/value pairs you add here will be added to the log.
 config_id = "ecucals_4"
 last_updated_on = "2015-10-21"
 last_update_by = "mjordan@sfu.ca"
-log_config_details = true
 
 [FETCHER]
 class = Cdm
