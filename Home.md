@@ -30,6 +30,14 @@ MIK configuration files are stanard PHP .ini files that contain sections for eac
 
 
 ```
+[CONFIG]
+; Configuration settings in the CONFIG section help you track your 
+; content conversion jobs and get written to the log file if requested.
+config_id = csvsample
+last_updated_on = "2015-07-09"
+last_update_by = "mjordan@sfu.ca"
+log_config_details = true
+
 [FETCHER]
 class = Csv
 input_file = "csv_test_input.csv"
@@ -57,6 +65,8 @@ output_directory = "/tmp/mik_csv_output"
 ;filemanipulators[] = filemanipulator1
 ; One or more metadatamanipulators classes
 ; metadatamanipulators[] = FilterModsTopic
+; One fetchermanipulator class with params
+fetchermanipulator = "CsvSingleFile|jpg"
 
 [LOGGING]
 ; full path to log file for mik log files
@@ -66,6 +76,14 @@ path_to_log = "/tmp/mik.csv.log"
 Here is an example for a toolchain for converting some multipage PDF objects in CONTENTdm into PDFs for batch loading into Islandora:
 
 ```
+[CONFIG]
+; Configuration settings in the CONFIG section help you track your 
+; content conversion jobs and get written to the log file if requested.
+config_id = "ecucals_4"
+last_updated_on = "2015-10-21"
+last_update_by = "mjordan@sfu.ca"
+log_config_details = true
+
 [FETCHER]
 class = Cdm
 alias = ecucals
