@@ -2,11 +2,13 @@
 
 This metadata manipulator Adds several types of data about objects being migrated from CONTENTdm, specifically the output of the following CONTENTdm web API requests for the current object: dmGetItemInfo in JSON format, dmGetCompoundObjectInfo (if applicable) in XML format, and GetParent (if applicable) in XML format.
 
-# Registration in an .ini file
+# Configuration
 
 Add the following line to the "[MANIPULATORS]" section of your .ini file:
 
 ```metadatamanipulators[] = "AddContentdmData"```
+
+Also note that the mappings file must contain a row that adds the following element to your MODS: `<extension><CONTENTdmData></CONTENTdmData></extension>`, e.g., `null5,<extension><CONTENTdmData></CONTENTdmData>`</extension>.
 
 # Parameters
 
@@ -26,62 +28,62 @@ The purpose of this metadata manipulator is to include several types of the curr
 <cpd>
   <type>Document-PDF</type>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 1</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 1</pagetitle>
     <pagefile>3212.pdfpage</pagefile>
     <pageptr>3211</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 2</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 2</pagetitle>
     <pagefile>3213.pdfpage</pagefile>
     <pageptr>3212</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 3</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 3</pagetitle>
     <pagefile>3214.pdfpage</pagefile>
     <pageptr>3213</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 4</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 4</pagetitle>
     <pagefile>3215.pdfpage</pagefile>
     <pageptr>3214</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 5</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 5</pagetitle>
     <pagefile>3216.pdfpage</pagefile>
     <pageptr>3215</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 6</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 6</pagetitle>
     <pagefile>3217.pdfpage</pagefile>
     <pageptr>3216</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 7</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 7</pagetitle>
     <pagefile>3218.pdfpage</pagefile>
     <pageptr>3217</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 8</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 8</pagetitle>
     <pagefile>3219.pdfpage</pagefile>
     <pageptr>3218</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 9</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 9</pagetitle>
     <pagefile>3220.pdfpage</pagefile>
     <pageptr>3219</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 10</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 10</pagetitle>
     <pagefile>3221.pdfpage</pagefile>
     <pageptr>3220</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 11</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 11</pagetitle>
     <pagefile>3222.pdfpage</pagefile>
     <pageptr>3221</pageptr>
   </page>
   <page>
-    <pagetitle>2 1931-32 Prospectus photocopy 12</pagetitle>
+    <pagetitle>1931-32 Prospectus photocopy 12</pagetitle>
     <pagefile>3223.pdfpage</pagefile>
     <pageptr>3222</pageptr>
   </page>
