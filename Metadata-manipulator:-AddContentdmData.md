@@ -96,7 +96,7 @@ The purpose of this metadata manipulator is to include several types of the curr
 If the CONTENTdm object has a parent, the output of GetParent call is also retrieved and stored as a child of ```<CONTENTdmData>```, as in this example:
 
 ```xml
-      <GetParent timestamp="2015-10-05 15:38:46" mimetype="text/xml" source="http://content.lib.sfu.ca:81/dmwebservices/index.php?q=GetParent/ecucals/3223/xml"><![CDATA[<?xml version="1.0" encoding="UTF-8"?><parent>-1</parent>]]></GetParent>
+<GetParent timestamp="2015-10-05 15:38:46" mimetype="text/xml" source="http://content.lib.sfu.ca:81/dmwebservices/index.php?q=GetParent/ecucals/3223/xml"><![CDATA[<?xml version="1.0" encoding="UTF-8"?><parent>-1</parent>]]></GetParent>
 ```
 
 The choice of which CONTENTdm metadata to store in , and the formats to store them in, are largely dictated by the requirements for SFU Library's [Islandora CONTENTdm API](https://github.com/mjordan/islandora_cdm_api) module. If implementers want other formats, they can use this manipulator as the basis for their own.
