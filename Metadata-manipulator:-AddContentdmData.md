@@ -1,24 +1,28 @@
 # Overview
 
-This metadata manipulator Adds several types of data about objects being migrated from CONTENTdm, specifically the output of the following CONTENTdm web API requests for the current object: dmGetItemInfo in JSON format, dmGetCompoundObjectInfo (if applicable) in XML format, and GetParent (if applicable) in XML format.
+This metadata manipulator Adds several types of data about objects being migrated from CONTENTdm, specifically the output of the following CONTENTdm web API requests for the current object: [dmGetItemInfo](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference/dmgetiteminfo.en.html) in JSON format, [dmGetCompoundObjectInfo](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference/dmgetcompoundobjectinfo.en.html) (if applicable) in XML format, and [GetParent](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference/getparent.en.html) (if applicable) in XML format.
 
 # Configuration
 
-Add the following line to the "[MANIPULATORS]" section of your .ini file:
+To register this manipulator in your toolchain, add the following line to the "[MANIPULATORS]" section of your .ini file:
 
 ```metadatamanipulators[] = "AddContentdmData"```
 
-Also note that the mappings file must contain a row that adds the following element to your MODS: `<extension><CONTENTdmData></CONTENTdmData></extension>`, e.g., `null5,<extension><CONTENTdmData></CONTENTdmData>`</extension>.
+Also note that the mappings file must contain a row that adds the following element to your MODS: `<extension><CONTENTdmData></CONTENTdmData></extension>`, e.g.,
+
+```
+null5,<extension><CONTENTdmData></CONTENTdmData>`</extension>
+```
 
 # Parameters
 
-This manipulator does not take any paramters.
+This manipulator does not take any parameters.
 
 # Functionality
 
-The purpose of this metadata manipulator is to include several types of the current object's metadata as it was managed by CONTENTdm. If enabled in a toolchain's .ini file, it adds the JSON version of the output of the dmGetItemInfo CONTENTdm web API request to a MODS &lt;extension&gt; element. All objects also have their CONTENTdm alias and pointer added to the &lt;extension&gt; element. If applicable to the CONTENTdm object, it also adds the XML output of the dmGetCompoundObjectInfo web API request, and the XML output of the GetParent web API request. All of these elements are wrapped in a &lt;CONTENTdmData&gt; element, and all have timestamp, source, and mimetype attributes. Add data from CONTENTdm is wrapped in CDATA sections.
+The purpose of this metadata manipulator is to include several types of the current object's metadata as it was managed by CONTENTdm. If registered in a toolchain's .ini file, this manipulator adds the JSON version of the output of the dmGetItemInfo CONTENTdm web API request to a MODS &lt;extension&gt; element. All objects also have their CONTENTdm alias and pointer added to the &lt;extension&gt; element. If applicable to the CONTENTdm object, it also adds the XML output of the dmGetCompoundObjectInfo web API request, and the XML output of the GetParent web API request. All of these elements are wrapped in a &lt;CONTENTdmData&gt; element, and all have timestamp, source, and mimetype attributes. All data from CONTENTdm is wrapped in CDATA sections.
 
-Some typical &lt;extension&gt;&lt;CONTENTdmData&gt; markup looks like this:
+Some typical &lt;extension&gt;&lt;CONTENTdmData&gt; markup added to a MODS document by this manipulator looks like this:
 
 ```xml
 <extension>
