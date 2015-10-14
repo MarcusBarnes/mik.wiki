@@ -16,7 +16,7 @@ To register this manipulator in your toolchain, add the following line to the "[
 
 # Parameters
 
-The size of the set you want to create, e.g., 10, 25, 100.
+This manipulator takes a single parameter: the size of the set you want to create, e.g., 10, 25, 100.
 
 # Functionality
 
