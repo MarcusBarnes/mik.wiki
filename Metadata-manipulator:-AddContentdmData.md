@@ -2,6 +2,10 @@
 
 This metadata manipulator Adds several types of data about objects being migrated from CONTENTdm, specifically the output of the following CONTENTdm web API requests for the current object: [dmGetItemInfo](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference/dmgetiteminfo.en.html) in JSON format, [dmGetCompoundObjectInfo](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference/dmgetcompoundobjectinfo.en.html) (if applicable) in XML format, and [GetParent](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference/getparent.en.html) (if applicable) in XML format.
 
+# Toolchains
+
+This metadata manipulator applies to all CONTENTdm toolchains.
+
 # Configuration
 
 To register this manipulator in your toolchain, add the following line to the "[MANIPULATORS]" section of your .ini file:
