@@ -1,8 +1,8 @@
 # Overview
 
-Fetcher manipulator that filters out a random set of objects. Useful for testing and QA purposes.
+Fetcher manipulator that filters out a random set of objects to generate Islandora ingest packages for. Useful for testing and QA purposes.
 
-If used with MIK's --limit parameter, the number of items in the randomized set will never be larger than the value of `--limit` (which means that the set could include every object). For example, if you ask for a random set of 10 and the value of --limit is 5, the set will contain 5 items.
+If used with MIK's `--limit` parameter, the number of items in the randomized set will never be larger than the value of `--limit` (which means that the set could include every object). For example, if you ask for a random set of 10 and the value of --limit is 5, the set will contain 5 items.
 
 # Toolchains
 
