@@ -22,7 +22,7 @@ This manipulator takes a single parameter: the path to the file containing the i
 
 The identifiers for each record that are identified as 'record_key' in the .ini file are retrieved from a plain text file contianing one ID per line. The path to this file is this manipulator's sole parameter, e.g., `fetchermanipulators[] = "SpecificSet|/tmp/record_ids.txt"`.
 
-The input file should contain a list of CONTENTdm pointers, CSV row IDs, or whatever field is defined in the .ini file as the record_key, one ID per line. Comments are allowed in this file, using a '#' at the start of comment lines. A sample file (for example, '/tmp/record_ids.txt' referenced in the previous paragraph) that contains some CONTENTdm poiners is:
+The input file should contain a list of CONTENTdm pointers, CSV row IDs, or whatever field is defined in the .ini file as the record_key, one ID per line. Comments are allowed in this file, using a '#' at the start of comment lines. A sample file (for example, '/tmp/record_ids.txt' referenced in the previous paragraph) that contains four CONTENTdm pointers is:
 
 ```text
 # Sample file containing pointers to CONTENTdm objects.
