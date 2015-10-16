@@ -2,7 +2,7 @@
 
 Fetcher manipulator that filters out a specific set of objects to generate Islandora ingest packages for. Useful for testing and QA purposes, or for regenerating a subset of Islandora ingest packages from a larger set of input data.
 
-MIK's `--limit` parameter applies as if this manipulator were absent. If the identifiers listed in the input file match records retrieved within the limit, they are included in the set processed by MIK; if not, they are excluded from the set processed by MIK. Since the speicifc set is by definition a limit on how many records are processed, the --limit parameter is not usually used in conjuction with this manipulator.
+MIK's `--limit` parameter applies as if this manipulator were absent. In other words, if the identifiers listed in the input file match records retrieved within the limit, they are included in the set processed by MIK; if not, they are excluded from the set processed by MIK. Since the speicifc set is by definition a limit on how many records are processed, in practice the `--limit` parameter would not normally be used in conjuction with this manipulator.
 
 # Toolchains
 
