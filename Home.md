@@ -229,6 +229,10 @@ MIK offers "metadata manipulators", which are parts of a toolchain that take a s
 
 An important design goal of metadata manipulators is that they let you clean up your source metadata before it gets imported into Islandora. For example, if you had a set of dates that were in US-style mm/dd/yy format and you wanted to convert them into yyyy-mm-dd format, you could do that with a metadata manipulator.
 
+Documentation for the following metadata manipulators is available:
+
+* [Add CONTENTdm Data](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
+
 ## File manipulators
 
 File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that validates the MODS XML files it creates against the MODS schema.
