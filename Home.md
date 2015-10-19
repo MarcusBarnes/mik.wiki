@@ -237,4 +237,9 @@ File manipulators work similar to metadata manipulators except they modify (or c
 
 Fetcher manipulators filter the records that you want in a given conversion job. For example, the CdmCompound fetcher manipulator lets you specify whether the job converts Document, Document-PDF, Document-EAD, Postcard, Picture Cube, or Monograph compound objects from CONTENTdm. The CsvSingleFile fetcher manipulator lets you specify a list of file extensions to test against; only source content that has files with extensions in the specified list will be converted.
 
-Fetcher manipulators are cumulative. In other words, if your toolchain uses more than one fetcher manipulator, the output of the first one registered in your .ini file is the input of the next one. 
+Fetcher manipulators are cumulative. In other words, if your toolchain uses more than one fetcher manipulator, the output of the first one registered in your .ini file is the input of the next one.
+
+Documentation for the following fetcher manipulators is available:
+
+* [Specific Set](Fetcher-manipulator:-SpecificSet)
+* [Random Set](Fetcher-manipulator:-RandomSet)
