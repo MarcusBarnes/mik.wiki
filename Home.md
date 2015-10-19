@@ -233,7 +233,7 @@ An important design goal of metadata manipulators is that they let you clean up 
 
 File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that validates the MODS XML files it creates against the MODS schema.
 
-### Fetcher manipulators
+## Fetcher manipulators
 
 Fetcher manipulators filter the records that you want in a given conversion job. For example, the CdmCompound fetcher manipulator lets you specify whether the job converts Document, Document-PDF, Document-EAD, Postcard, Picture Cube, or Monograph compound objects from CONTENTdm. The CsvSingleFile fetcher manipulator lets you specify a list of file extensions to test against; only source content that has files with extensions in the specified list will be converted.
 
