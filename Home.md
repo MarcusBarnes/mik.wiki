@@ -241,5 +241,5 @@ Fetcher manipulators are cumulative. In other words, if your toolchain uses more
 
 Documentation for the following fetcher manipulators is available:
 
-* [Specific Set](Fetcher-manipulator:-SpecificSet)
-* [Random Set](Fetcher-manipulator:-RandomSet)
+* [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
+* [Random Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
