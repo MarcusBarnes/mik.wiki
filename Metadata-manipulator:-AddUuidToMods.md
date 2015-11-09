@@ -15,7 +15,7 @@ To register this manipulator in your toolchain, add the following line to the "[
 Also note that the mappings file must contain a row that adds the following element to your MODS: `<identifier type="uuid"/>`, e.g.,
 
 ```
-null5,<identifier type="uuid">
+null5,<identifier type="uuid"/>
 ```
 
 # Parameters
