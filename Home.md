@@ -247,3 +247,24 @@ Documentation for the following fetcher manipulators is available:
 
 * [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
 * [Random Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
+
+## Post-write hooks
+
+MIK can run some scripts after it has written an import package to disk. These scripts are called "post-write hooks" and are defined in the .ini file in the `[WRITER]` section like this:
+
+```
+[WRITER]
+...
+postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/task1.php"
+postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/task2.php"
+postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/task3.py"
+```
+
+The three scripts listed above are included in the MIK Github repository as examples.
+
+An example use case would be to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, a hook could run FITS against the OBJ datastream file and write out its output to TECHMD.xml (for example) within the page folder.
+
+Every script in the `postwritehooks[]` list is executed as a background process (using the [cocur/background-process](https://github.com/cocur/background-process) component) at the end of the processing loop within MIK. Post-write hook scripts are passed two arguments, the value of the current item's `record_key` and a JSONized version of the .ini file. Hook scripts written in PHP can then unserialize the JSON and use the configuration values; hook scripts written in other languages can ignore the second argument, or unserialize it and attempt to access the resulting values.
+
+Please note that post-write hooks should be considered experimental. They have not been tested at scale.
+
