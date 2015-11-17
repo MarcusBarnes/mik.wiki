@@ -260,7 +260,7 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/task2.php"
 postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/task3.py"
 ```
 
-The three scripts listed above are included in the MIK Github repository as examples.
+The three scripts listed above [are included](https://github.com/MarcusBarnes/mik/tree/master/extras/scripts/postwritehooks) in the MIK Github repository as examples.
 
 An example use case would be to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, a hook could run FITS against the OBJ datastream file and write out its output to TECHMD.xml (for example) within the page folder.
 
