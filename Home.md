@@ -262,9 +262,9 @@ postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/task3.py"
 
 The three scripts listed above [are included](https://github.com/MarcusBarnes/mik/tree/master/extras/scripts/postwritehooks) in the MIK Github repository as examples.
 
-An example use case would be to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, a hook could run FITS against the OBJ datastream file and write out its output to TECHMD.xml (for example) within the page folder.
+An example use case would be to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, a hook could run FITS against each of the child OBJ datastream files and write out its output for each one to TECHMD.xml (for example) within the page folder.
 
-Every script in the `postwritehooks[]` list is executed as a background process (using the [cocur/background-process](https://github.com/cocur/background-process) component) at the end of the processing loop within MIK. Post-write hook scripts are passed two arguments, the value of the current item's `record_key` and a JSONized version of the .ini file. Hook scripts written in PHP can then unserialize the JSON and use the configuration values; hook scripts written in other languages can ignore the second argument, or unserialize it and attempt to access the resulting values.
+Every script in the `postwritehooks[]` list is executed as a background process (using the [cocur/background-process](https://github.com/cocur/background-process) component) at the end of the processing loop within MIK. Post-write hook scripts are passed three arguments: 1) the value of the current item's `record_key`, 2)  a JSONized list of children record keys, and 3) a JSONized version of the .ini file. Hook scripts written in can then decode the list of child record keys the configuration values; hook scripts written in other languages can decode the list of children record keys but will likely want to ignore the third argument. However, they are free to decode it and attempt to access the resulting values.
 
 Please note that post-write hooks should be considered experimental. They have not been tested at scale.
 
