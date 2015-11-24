@@ -232,6 +232,7 @@ An important design goal of metadata manipulators is that they let you clean up 
 Documentation for the following metadata manipulators is available:
 
 * [Add CONTENTdm Data](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
+* [Add UUID to MODS](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)
 
 ## File manipulators
 
