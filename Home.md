@@ -260,7 +260,7 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/task2.php"
 postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/task3.py"
 ```
 
-The three scripts listed above [are included](https://github.com/MarcusBarnes/mik/tree/master/extras/scripts/postwritehooks) in the MIK Github repository as examples.
+The three scripts listed above [are included](https://github.com/MarcusBarnes/mik/tree/master/extras/scripts/postwritehooks) in the MIK Github repository as examples. A more functional script, `extras/scripts/postwritehooks/validate_mods.php`, does something useful and also illustrates how to use components such as Monolog.
 
 An example use case would be to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, a hook could run FITS against each of the child OBJ datastream files and write out its output for each one to TECHMD.xml (for example) within the page folder.
 
