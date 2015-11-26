@@ -219,7 +219,7 @@ However, you can add snippets that don't correspond to a source field name. If y
 null0,<accessCondition>This resource is in the Public Domain.</accessCondition>
 null1,<note type="additional physical form">Also available on microfiche.</note>
 ```
-These two rows in the mappings file will add the `<accessCondition>` and `<note type="additional physical form">` elements to the MODS file included in each ingest package.
+These two rows in the mappings file will add the `<accessCondition>` and `<note type="additional physical form">` elements to the MODS file included in each ingest package. Some metadata manipulators use the null mappings to define a template used in adding dynamically generated values (like UUIDs) to MODS documents.
 
 The markup created by mapping from null source elements cannot contain the special `%value` placeholder used in other mappings - the markup is the same for every XML file. If you want to modify the markup based on some property of the object being created, you will need to use a metadata manipulator.
 
@@ -236,7 +236,7 @@ Documentation for the following metadata manipulators is available:
 
 ## File manipulators
 
-File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that validates the MODS XML files it creates against the MODS schema.
+File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that validates the MODS XML files it creates against the MODS schema (although you can also validate your MODS XML files with a post-write hook script, as described below).
 
 ## Fetcher manipulators
 
