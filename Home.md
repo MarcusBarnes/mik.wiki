@@ -256,16 +256,15 @@ MIK can run some scripts after it has written an import package to disk. These s
 ```
 [WRITER]
 ...
-postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/task1.php"
-postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/task2.php"
-postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/task3.py"
+postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/sample.php"
+postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
+postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/generate_fits.php"
+postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/sample.py"
 ```
 
-The three scripts listed above [are included](https://github.com/MarcusBarnes/mik/tree/master/extras/scripts/postwritehooks) in the MIK Github repository as examples. A more functional script, `extras/scripts/postwritehooks/validate_mods.php`, does something useful and also illustrates how to use components such as Monolog.
+The three scripts listed above [are included](https://github.com/MarcusBarnes/mik/tree/master/extras/scripts/postwritehooks) in the MIK Github repository as examples. The ones named 'sample' illustrate some basic ways of using post-write hooks. Two complete functional scripts, `extras/scripts/postwritehooks/validate_mods.php` and `extras/scripts/postwritehooks/generate_fits.php` do useful things, as suggested by their names. They also illustrate how to use some of the components included with MIK such as Monolog and Guzzle.
 
-An example use case would be to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, a hook could run FITS against each of the child OBJ datastream files and write out its output for each one to TECHMD.xml (for example) within the page folder.
+A good example of how a post-write hook script can be used is to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, the `generate_fits.php` script runs FITS against each of the child OBJ datastream files and writes out its output for each one to TECHMD.xml within the page folder. This file is then loaded by the Islandora Newspaper Batch module, ending up as the TECHMD datastream for each page object. Another very useful example is `validate_mods.php,` which validates each MODS.xml file produced by MIK and writes out the result of the validation to the MIK log file.
 
 Every script in the `postwritehooks[]` list is executed as a background process (using the [cocur/background-process](https://github.com/cocur/background-process) component) at the end of the processing loop within MIK. Post-write hook scripts are passed three arguments: 1) the value of the current item's `record_key`, 2)  a JSONized list of children record keys, and 3) a JSONized version of the .ini file. Hook scripts written in PHP can then decode the list of child record keys and the configuration values; hook scripts written in other languages can decode the list of children record keys but will likely want to ignore the third argument (which contains the JSONized configuration values). However, they are free to decode it and attempt to access the resulting values.
-
-Please note that post-write hooks should be considered experimental. They have not been tested at scale.
 
