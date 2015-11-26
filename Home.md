@@ -272,5 +272,5 @@ Every script in the `postwritehooks[]` list is executed as a background process 
 2. a JSONized list of children record keys, and
 3. a JSONized version of the .ini file.
 
-Hook scripts written in PHP can then decode the list of child record keys and the configuration values; hook scripts written in other languages can decode the list of children record keys but will likely want to ignore the third argument (which contains the JSONized configuration values). However, they are free to decode it and attempt to access the resulting values.
+Hook scripts written in PHP can then decode the list of child record keys and the configuration values; hook scripts written in other languages can decode the list of children record keys but will likely want to ignore the third argument (which contains the JSONized configuration values). If they do, they will need to define any configuration variables locally. However, if decoding the JSONized configuration values in the third parameter works, there is nothing stopping the scripts from using them.
 
