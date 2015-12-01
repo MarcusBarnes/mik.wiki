@@ -16,7 +16,11 @@ To register this manipulator in your toolchain, add the following line to the "[
 
 # Parameters
 
-This manipulator takes a single parameter: the path to the file containing the identifiers for the records you want MIK to process.
+This manipulator takes a single mandatory parameter: the path to the file containing the identifiers for the records you want MIK to process.
+
+An optional parameter, 'exclude', will cause the identifiers in the input file to be excluded from the fetcher. This may be useful if you want to process all but a specific set of objects. To use use this, append '|exclude' to the end of the path to the input file, e.g.,
+
+```fetchermanipulators[] = "SpecificSet|/tmp/record_ids.txt|exclude"```
 
 # Functionality
 
