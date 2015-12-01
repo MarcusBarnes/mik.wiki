@@ -269,8 +269,8 @@ A good example of how a post-write hook script can be used is to produce [FITS](
 Every script in the `postwritehooks[]` list is executed as a background process (using the [cocur/background-process](https://github.com/cocur/background-process) component) at the end of the processing loop within MIK so that the scripts don't slow MIK down. Post-write hook scripts are passed three arguments:
 
 1. the value of the current item's `record_key`,
-2. a JSONized list of children record keys, and
-3. a JSONized version of the .ini file.
+2. a comma-separated list of children record keys, and
+3. the absolute path to the current MIK .ini file.
 
-Hook scripts written in PHP can then decode the list of child record keys and the configuration values; hook scripts written in other languages can decode the list of children record keys but will likely want to ignore the third argument (which contains the JSONized configuration values). If they do, they will need to define any configuration variables locally. However, if decoding the JSONized configuration values in the third parameter works, there is nothing stopping the scripts from using them.
+Hook scripts can grab these parameters, split out the list of child record keys and load the configuration file. Scripts can be written in any language that can parse a standard .ini file.
 
