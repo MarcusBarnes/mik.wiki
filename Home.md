@@ -234,6 +234,10 @@ Documentation for the following metadata manipulators is available:
 * [Add CONTENTdm Data](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 * [Add UUID to MODS](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)
 
+## File getter manipulators
+
+File getter manipulators Let you tell MIK where to get certain types of files. For example, in a CONTENTdm toolchain, you might want to tell MIK to get the master TIFF files for a collection of images in a specific directory on a file server.
+
 ## File manipulators
 
 File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that validates the MODS XML files it creates against the MODS schema (although you can also validate your MODS XML files with a post-write hook script, as described below).
