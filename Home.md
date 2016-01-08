@@ -244,6 +244,8 @@ File getter manipulators Let you tell MIK where to get certain types of files. F
 
 File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that retrieves an object's thumbnail from CONTENTdm.
 
+Please note that file manipulators may be deprecated for the 1.0 release of MIK in favour of post-write hooks. If you need to retrieve or modify a source file, or create an additional datastream file for loading into Islandora, we recommend that you implement a post-write hook instead of a file manipulator.
+
 ## Fetcher manipulators
 
 Fetcher manipulators filter the records that you want in a given conversion job. For example, the [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-ContentdmCompound) fetcher manipulator lets you specify whether the job converts Document, Document-PDF, Document-EAD, Postcard, Picture Cube, or Monograph compound objects from CONTENTdm. The [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulator will generate a random set of objects to create ingest packages for.
