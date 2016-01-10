@@ -15,7 +15,7 @@ my_tiffs
 ```
 The filenames don't matter, but each object's file must be identified in a field in the CSV file, as described below.
 
-## The configuration file
+## Preparing the configuration file
 
 The only restrictions on the CSV file used as the input for this toolchain are that
 
@@ -30,6 +30,8 @@ In the examples below, lines in the .ini file are commented using `;`.
 ### The CONFIG section
 
 Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the ['LOGGING']['path_to_log'] setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime).
+
+#### Example
 
 ```
 ; MIK configuration file for the SFU Editorial Cartoons Collection.
@@ -49,7 +51,7 @@ This section of the configuration file must contain the following entries:
 * field_delimiter: The string or character used in the CSV file to delimit fields. To read a tab-delimited file, use an actual tab character enclosed in quotation marks, not \t.
 * record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
 
-Here is an example [FETCHER] section of the configuration file:
+#### Example
 
 ```
 [FETCHER]
