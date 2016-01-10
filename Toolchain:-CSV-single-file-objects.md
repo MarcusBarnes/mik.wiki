@@ -41,11 +41,15 @@ last_update_by = "Mark Jordan"
 ```
 ### The FETCHER section
 
+This section of the configuration file must contain the following entries:
+
 * class: Must always be 'Csv'
 * input_file: Full path to the CSV file that contains the data describing the objects you are ingesting into Islandora
 * temp_directory: Full path to the directory where....
 * field_delimiter: The string or character used in the CSV file to delimit fields. To read a tab-delimited file, use an actual tab character enclosed in quotation marks, not \t.
 * record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
+
+Here is an example [FETCHER] section of the configuration file:
 
 ```
 [FETCHER]
