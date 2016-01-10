@@ -1,5 +1,13 @@
 This toolchain allows the creation of Islandora import packages consisting of a single object file, where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The resulting Islandora import packages can then be ingested into Islandora using the standard [Islandora Batch](https://github.com/Islandora/islandora_batch) module.
 
+The only restrictions on the CSV file used as the input for this toolchain are that
+
+* the first row of the CSV file contains column labels/headings.
+* the records are separated by a single type of field delimiter
+* each record in the CSV file corresponds to one Islandora object
+* one of the fields contains a unique identifier for each row in the file, and
+* one of the fields contains the name of the file that is to be used in each of the created objects.
+
 ## Preparing the content files
 
 This toolchain requires that the TIFF, PDF, video, audio, etc. files that will be prepared for ingesting into Islandora are all in a single flat directory:
@@ -17,25 +25,16 @@ The filenames don't matter, but each object's file must be identified in a field
 
 ## Preparing the configuration file
 
-The only restrictions on the CSV file used as the input for this toolchain are that
+All MIK configuration files are standard INI files which contain the following sections: [CONFIG], [FETCHER], [METADATA_PARSER], [FILE_GETTER], [WRITER], [MANIPULATORS], and [LOGGING]. Entries are required unless indicated otherwise below.
 
-* the first row of the CSV file contains column labels/headings.
-* the records are separated by a single type of field delimiter
-* each record in the CSV file corresponds to one Islandora object
-* one of the fields contains a unique identifier for each row in the file, and
-* one of the fields contains the name of the file that is to be used in each of the created objects.
-
-In the examples below, lines in the .ini file are commented using `;`.
+Commented lines begin with a semicolon. Values that contain whitespace or special characters (equals, semicolon, etc.) should be wrapped in double quotation marks. If in doubt, use the quotation marks.
 
 ### The CONFIG section
 
-Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the ['LOGGING']['path_to_log'] setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime).
+Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the ['LOGGING']['path_to_log'] setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime). Therefore, all entries in this section are optional.
 
 #### Example
-
 ```
-; MIK configuration file for the SFU Editorial Cartoons Collection.
-
 [CONFIG]
 config_id = cartoons_job_2
 last_updated_on = "2015-12-20"
@@ -45,9 +44,9 @@ last_update_by = "Mark Jordan"
 
 This section of the configuration file must contain the following entries:
 
-* class: Must always be 'Csv'
+* class: Must be 'Csv'.
 * input_file: Full path to the CSV file that contains the data describing the objects you are ingesting into Islandora
-* temp_directory: Full path to the directory where....
+* temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
 * field_delimiter: The string or character used in the CSV file to delimit fields. To read a tab-delimited file, use an actual tab character enclosed in quotation marks, not \t.
 * record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
 
@@ -62,12 +61,24 @@ field_delimiter = ","
 record_key = "CartoonID"
 ```
 ### The METADATA_PARSER section
+This section of the CSV toolchain's configuration file contains the following entries:
+
+* class: Must be 'mods\CsvToMods'.
+* mapping_csv_path: The path, either absolute or relative to the mik script, where the metadata mapppings file is located.
+
 ```
 [METADATA_PARSER]
 class = mods\CsvToMods
 mapping_csv_path = "cartoons_mappings.csv"
 ```
 ### The FILE_GETTER section
+This section of the CSV toolchain's configuration file contains the following entries:
+
+* class: Must be 'CsvSingleFile'.
+* input_directory: The absolute path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
+* temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
+* file_name_field: The column label identifying the field that contains the name of the file that corresponds to each record.
+
 ```
 [FILE_GETTER]
 class = CsvSingleFile
@@ -76,6 +87,11 @@ temp_directory = "/tmp/cartoons_temp"
 file_name_field = File
 ```
 ### The WRITER section
+This section of the CSV toolchain's configuration file contains the following entries:
+
+*
+*
+
 ```
 [WRITER]
 class = CsvSingleFile
@@ -86,6 +102,11 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php
 ; datastreams[] = "MODS"
 ```
 ### The MANIPULATORS section
+This section of the CSV toolchain's configuration file contains the following entries:
+
+*
+*
+
 ```
 [MANIPULATORS]
 ; fetchermanipulators[] = "RandomSet|50"
@@ -95,6 +116,11 @@ metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddCsvData"
 ```
 ### The LOGGING section
+This section of the CSV toolchain's configuration file contains the following entries:
+
+*
+*
+
 ```
 [LOGGING]
 path_to_log = "/tmp/cartoons_output/mik.log"
