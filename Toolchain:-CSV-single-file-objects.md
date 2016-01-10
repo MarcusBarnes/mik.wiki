@@ -94,8 +94,9 @@ file_name_field = File
 This section of the CSV toolchain's configuration file contains the following entries:
 
 * class: Must be 'CsvSingleFile'.
-* preserve_content_filenames: Optional.
-* output_directory:
+* output_directory: The full path to the directory where output packages are written.
+* preserve_content_filenames: Optional. If the [FILGETTER] `input_directory` value and the [WRITER] `output_directory` are the same, and `preserve_content_filenames` is set to `true`, MIK will write the metadata files to the specified directory and not copy any content files.
++; and filenames are preserved (in other words: generate metadata only).
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
 
