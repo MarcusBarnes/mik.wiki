@@ -254,14 +254,16 @@ Please note that file manipulators may be deprecated for the 1.0 release of MIK 
 
 ## Fetcher manipulators
 
-Fetcher manipulators filter the records that you want in a given conversion job. For example, the [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-ContentdmCompound) fetcher manipulator lets you specify whether the job converts Document, Document-PDF, Document-EAD, Postcard, Picture Cube, or Monograph compound objects from CONTENTdm. The [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulator will generate a random set of objects to create ingest packages for.
+Fetcher manipulators filter the records that you want in a given conversion job. For example, the [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-ContentdmCompound) fetcher manipulator lets you specify whether the MIK job is applied to Document, Document-PDF, Document-EAD, Postcard, Picture Cube, or Monograph compound objects from CONTENTdm. The [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulator will generate a random set of objects to create ingest packages for.
 
 Fetcher manipulators are cumulative. In other words, if your toolchain uses more than one fetcher manipulator, the output of the first one registered in your .ini file is the input of the next one.
 
-Documentation for the following fetcher manipulators is available:
+In addition to the two fetcher manipulators mentioned above, MIK provides some others:
 
 * [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
 * [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
+
+The Specific Set fetcher manipulator lets you define a list of objects to process, which is very useful during testing, or you want to reprocess specific objects for some reason. To assist in the latter case, MIK provides a [script](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/specificsetfromproblemrecords.php) that will generate a list of source IDs from the log file generated during a job, so you can reprocess the problematic objects easily.
 
 ## Post-write hooks
 
