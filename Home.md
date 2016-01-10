@@ -207,7 +207,7 @@ Scholarships/Awards Recipients,"<extension><scholarship_award_recipients type=""
 Notes,<note>%value%</note>
 ```
 
-### Mapping source elements that you don't want in your MODS, and adding MODS elements that don't exist in your source metadata
+### Ignoring source metadata elements that you don't want in your MODS, and adding MODS elements that don't exist in your source metadata
 
 If a source metadata field is not represented in your mappings file, MIK ignores it. So for example, if:
 
