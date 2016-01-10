@@ -80,7 +80,6 @@ This section of the CSV toolchain's configuration file contains the following en
 * temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * file_name_field: The column label identifying the field that contains the name of the file that corresponds to each record.
 
-
 #### Example
 ```
 [FILE_GETTER]
@@ -95,8 +94,8 @@ This section of the CSV toolchain's configuration file contains the following en
 * class: Must be 'CsvSingleFile'.
 * preserve_content_filenames: Optional.
 * output_directory:
-* postwritehooks: Optional. A multivalued list of ....
-* datastreams: Optional. A multivalued list of...
+* postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
+* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
 
 #### Example
 ```
