@@ -66,6 +66,7 @@ This section of the CSV toolchain's configuration file contains the following en
 * class: Must be 'mods\CsvToMods'.
 * mapping_csv_path: The path, either absolute or relative to the mik script, where the metadata mapppings file is located.
 
+#### Example
 ```
 [METADATA_PARSER]
 class = mods\CsvToMods
@@ -79,6 +80,8 @@ This section of the CSV toolchain's configuration file contains the following en
 * temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * file_name_field: The column label identifying the field that contains the name of the file that corresponds to each record.
 
+
+#### Example
 ```
 [FILE_GETTER]
 class = CsvSingleFile
@@ -92,6 +95,7 @@ This section of the CSV toolchain's configuration file contains the following en
 *
 *
 
+#### Example
 ```
 [WRITER]
 class = CsvSingleFile
@@ -107,6 +111,7 @@ This section of the CSV toolchain's configuration file contains the following en
 *
 *
 
+#### Example
 ```
 [MANIPULATORS]
 ; fetchermanipulators[] = "RandomSet|50"
@@ -121,6 +126,7 @@ This section of the CSV toolchain's configuration file contains the following en
 *
 *
 
+#### Example
 ```
 [LOGGING]
 path_to_log = "/tmp/cartoons_output/mik.log"
