@@ -112,7 +112,7 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php
 ; datastreams[] = "MODS"
 ```
 ### The MANIPULATORS section
-This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as defined below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
+This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
 
 #### Example
 ```
