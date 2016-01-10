@@ -13,7 +13,7 @@ The only restrictions on the CSV file used as the input for this toolchain are t
 This toolchain requires that the TIFF, PDF, video, audio, etc. files that will be prepared for ingesting into Islandora are all in a single flat directory:
 
 ```
-my_tiffs
+cartoons_tiffs
 ├── 2-1999-08-25.tif
 ├── 3-1988-01-13.tif
 ├── 3-2004-03-29.tif
@@ -21,7 +21,7 @@ my_tiffs
 ├── 5-9272-00-00.tif
 └── 6-2000-01-31.tif
 ```
-The filenames don't matter, but each object's file must be identified in a field in the CSV file, as described below.
+The full path to this directory must be specified in the [FILE_GETTER] section's `input_directory` value. The filenames within the directorh don't matter, but each object's file must be identified by name, including the extension, in a field in the CSV file, as described below.
 
 ## Preparing the configuration file
 
@@ -108,7 +108,7 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php
 ; datastreams[] = "MODS"
 ```
 ### The MANIPULATORS section
-This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type as defined below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require.
+This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type as defined below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
 
 #### Example
 ```
