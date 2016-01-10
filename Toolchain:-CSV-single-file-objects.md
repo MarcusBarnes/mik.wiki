@@ -33,7 +33,7 @@ Commented lines begin with a semicolon. Values that contain whitespace or specia
 
 ### The CONFIG section
 
-Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the ['LOGGING']['path_to_log'] setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime). Therefore, all entries in this section are optional.
+Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the [LOGGING] section's `path_to_log` setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime). Therefore, all entries in this section are optional.
 
 #### Example
 ```
