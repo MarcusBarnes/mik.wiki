@@ -23,6 +23,8 @@ cartoons_tiffs
 ├── 5-9272-00-00.tif
 └── 6-2000-01-31.tif
 ```
+etc.
+
 The full path to this directory must be specified in the [FILE_GETTER] section's `input_directory` value. The filenames within the directorh don't matter, but each object's file must be identified by name, including the extension, in a field in the CSV file, as described below.
 
 ## Preparing the configuration file
