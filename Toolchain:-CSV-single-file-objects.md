@@ -7,8 +7,8 @@ The only restrictions on the CSV file used as the input for this toolchain are t
 * the first row of the CSV file contains column labels/headings.
 * the records are separated by a single type of field delimiter
 * each record in the CSV file corresponds to one Islandora object
-* one of the fields contains a unique identifier for each row in the file, and
-* one of the fields contains the name of the file that is to be used in each of the created objects.
+* one of the fields contains a unique identifier for each row in the file (in the [FETCHER] section's "record_key", as described below), and
+* one of the fields contains the name of the file that is to be used in each of the created objects (in the [FILE_GETTER] section's "file_name_field", as described below).
 
 ## Preparing the content files
 
