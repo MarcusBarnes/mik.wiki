@@ -230,7 +230,7 @@ The markup created by mapping from null source elements cannot contain the speci
 
 ## Manipulators
 
-Manipulators are like plugins for MIK that let you perform tasks at specific times in the MIK execution lifecycle, or to change how fetchers, file getters, and metadata parsers work. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the [MANIPULATORS] section, and may take parameters.
+Manipulators are like plugins for MIK that let you perform tasks at specific times in the MIK execution lifecycle, or to change how fetchers, file getters, and metadata parsers work. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the `[MANIPULATORS]` section, and may take parameters.
 
 ### Fetcher manipulators
 
