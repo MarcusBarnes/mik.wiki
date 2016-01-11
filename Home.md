@@ -228,7 +228,24 @@ The first two rows in the mappings file will add the `<accessCondition>` and `<n
 
 The markup created by mapping from null source elements cannot contain the special `%value` placeholder used in other mappings - the markup is the same for every XML file. If you want to modify the markup based on some property of the object being created, you will need to use a metadata manipulator.
 
-## Metadata manipulators
+## Manipulators
+
+Manipulators are like plugins for MIK that let you perform tasks at specific times in the MIK execution lifecycle, or to change how fetchers, file getters, and metadata parsers work. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the [MANIPULATORS] section, and may take parameters.
+
+### Fetcher manipulators
+
+Fetcher manipulators filter the records that you want in a given conversion job. For example, the [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-ContentdmCompound) fetcher manipulator lets you specify whether the MIK job is applied to Document, Document-PDF, Document-EAD, Postcard, Picture Cube, or Monograph compound objects from CONTENTdm. The [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulator will generate a random set of objects to create ingest packages for.
+
+Fetcher manipulators are cumulative. In other words, if your toolchain uses more than one fetcher manipulator, the output of the first one registered in your .ini file is the input of the next one.
+
+In addition to the two fetcher manipulators mentioned above, MIK provides some others:
+
+* [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
+* [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
+
+The Specific Set fetcher manipulator lets you define a list of objects to process, which is very useful during testing, or you want to reprocess specific objects for some reason. To assist in the latter case, MIK provides a [script](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/specificsetfromproblemrecords.php) that will generate a list of source IDs from the log file generated during a job, so you can reprocess the problematic objects easily.
+
+### Metadata manipulators
 
 MIK offers "metadata manipulators", which are components of a toolchain that take a snippet from the mappings file and modify it before adding it to the MODS or DC XML file. You register metadata manipulators in the toolchain's .ini file (as illustrated above). One metadata manipulator you will use often is the `FilterModsTopic` manipulator, which splits repeated subject terms in your source metadata into separate MODS `<topic>` elements. Another common one is `FilterDate`, which lets you modify the format that dates are in.
 
@@ -242,28 +259,15 @@ Documentation for the following metadata manipulators is available:
 * [Filter MODS Topic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
 * [Filter Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterDate)
 
-## File getter manipulators
+### File getter manipulators
 
 File getter manipulators Let you tell MIK where to get certain types of files. For example, in a CONTENTdm toolchain, you might want to tell MIK to get the master TIFF files for a collection of images in a specific directory on a file server. Currently only one File getter manipulator is available, [CONTENTdm Single File](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile).
 
-## File manipulators
+### File manipulators
 
 File manipulators work similar to metadata manipulators except they modify (or create) files that are then imported into Islandora. Another use for them is to validate files; for example, MIK provides a file manipulator that retrieves an object's thumbnail from CONTENTdm.
 
 Please note that file manipulators may be deprecated for the 1.0 release of MIK in favour of post-write hooks. If you need to retrieve or modify a source file, or create an additional datastream file for loading into Islandora, we recommend that you implement a post-write hook instead of a file manipulator. In any event please open an issue so we can discuss your use case.
-
-## Fetcher manipulators
-
-Fetcher manipulators filter the records that you want in a given conversion job. For example, the [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-ContentdmCompound) fetcher manipulator lets you specify whether the MIK job is applied to Document, Document-PDF, Document-EAD, Postcard, Picture Cube, or Monograph compound objects from CONTENTdm. The [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulator will generate a random set of objects to create ingest packages for.
-
-Fetcher manipulators are cumulative. In other words, if your toolchain uses more than one fetcher manipulator, the output of the first one registered in your .ini file is the input of the next one.
-
-In addition to the two fetcher manipulators mentioned above, MIK provides some others:
-
-* [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
-* [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
-
-The Specific Set fetcher manipulator lets you define a list of objects to process, which is very useful during testing, or you want to reprocess specific objects for some reason. To assist in the latter case, MIK provides a [script](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/specificsetfromproblemrecords.php) that will generate a list of source IDs from the log file generated during a job, so you can reprocess the problematic objects easily.
 
 ## Post-write hooks
 
@@ -272,10 +276,10 @@ MIK can run some scripts after it has written an import package to disk. These s
 ```
 [WRITER]
 ...
-postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/sample.php"
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/generate_fits.php"
-postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/sample.py"
+; postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/sample.php"
+; postwritehooks[] = "/usr/bin/python extras/scripts/postwritehooks/sample.py"
 ```
 
 The four scripts listed above [are included](https://github.com/MarcusBarnes/mik/tree/master/extras/scripts/postwritehooks) in the MIK Github repository as examples. The ones named 'sample' illustrate some basic ways of using post-write hooks. Two complete functional scripts, `extras/scripts/postwritehooks/validate_mods.php` and `extras/scripts/postwritehooks/generate_fits.php` do useful things, as suggested by their names. They also illustrate how to use some of the components included with MIK such as Monolog and Guzzle.
@@ -289,4 +293,6 @@ Every script in the `postwritehooks[]` list is executed as a background process 
 3. the absolute path to the current MIK .ini file.
 
 Hook scripts can grab these parameters, split out the list of child record keys and load the configuration file. Scripts can be written in any language that can parse a standard .ini file.
+
+Note that since post-write hook scripts run as background processes, they cannot send any data back to the main MIK script. If the scripts write output files, the location of those files must be determined from data that is passed into the script as arguments or from within the .ini file.
 
