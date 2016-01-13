@@ -6,3 +6,5 @@ datastreams[] = "MODS"
 ```
 
 That's all you need to do. When you run MIK, only the .xml files for your objects will be created, and they will contain the objects' MODS metadata.
+
+[Cookbook index](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
