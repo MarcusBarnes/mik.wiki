@@ -6,9 +6,8 @@ When testing your metadata mappings, or testing a metadata manipulator, you may 
 [WRITER]
 datastreams[] = MODS
 ```
+That's all you need to do. When you run MIK, only the .xml files for your objects will be created, and they will contain the objects' MODS metadata.
 
 Note that the datastream ID (currently either MODS or DC) needs to be one that the metadata parser creates. In other words, if you are using the CdmToMods metadata parser, you can only specify "MODS" as the datastream; if you're using the CdmToDc metadata parser, you can only specify the "DC" datastream.
-
-That's all you need to do. When you run MIK, only the .xml files for your objects will be created, and they will contain the objects' MODS metadata.
 
 [Cookbook index](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
