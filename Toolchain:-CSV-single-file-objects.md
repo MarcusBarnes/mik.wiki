@@ -10,7 +10,7 @@ The only restrictions on the CSV file used as the input for this toolchain are t
 * one of the fields contains a unique identifier for each row in the file (in the [FETCHER] section's "record_key" configuration  setting, as described below), and
 * one of the fields contains the name of the file that is to be used in each of the created objects (in the [FILE_GETTER] section's "file_name_field" configuration  setting, as described below).
 
-Records that contain line returns are allowed in the CSV file, as long as those fields are enclosed (wrapped) in double quotation marks.
+Records that contain line returns are allowed in the CSV file, as long as those fields are enclosed (wrapped) in double quotation marks or some other valid enclosure characters.
 
 ## Preparing the content files
 
