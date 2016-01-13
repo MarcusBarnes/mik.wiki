@@ -11,5 +11,8 @@
 
 ## Testing you configuration
 
+* Processing a random set of objects
+* Processing a specific set of objects
+
 ## Quality assurance
 
