@@ -16,3 +16,7 @@
 
 ## Quality assurance
 
+## Miscellaneous
+
+* [Running MIK on Windows](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Windows)
+
