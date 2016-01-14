@@ -1,11 +1,13 @@
+Even though MIK is developed on Mac OSX and Linux, it runs fine on Windows. One thing you need to watch out for however is how file paths are defined in .ini files and when running MIK from within a shell.
 
+Of course, there are several command shells available for Windows.....
 
 ```
 ; MIK configuration file for the SFU Editorial Cartoons Collection.
 
 [CONFIG]
 config_id = cartoons
-last_updated_on = "2015-12-20"
+last_updated_on = "2016-01-13"
 last_update_by = "mj"
 
 [FETCHER]
@@ -45,3 +47,5 @@ metadatamanipulators[] = "AddUuidToMods"
 path_to_log = "m:\mik_output\cartoons_output\mik.log"
 path_to_manipulator_log = "m:\mik_output\cartoons_output\manipulator.log"
 ```
+
+[Cookbook index](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
