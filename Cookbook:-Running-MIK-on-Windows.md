@@ -1,4 +1,4 @@
-Even though MIK is developed on Mac OSX and Linux, *in general* it runs fine on Windows. There are a couple of things to watch out for, however:
+Even though MIK is developed on Mac OSX and Linux, *in general* it runs fine on Windows. There are a few things to watch out for, however:
 
 * There are several command shells available for Windows. We have found that the Bash shell that comes with [Git for Windows](https://git-scm.com/download/win) (Git Bash) is the best. MIK will run fine in a Windows command shell and in PowerShell, but post-write hook scripts fail and cause the error `Fatal Error Unable to reattach to base address` to occur. That's why we prefer Git Bash (plus it gives you a whole bunch of Linux utilities, and Git).
   * There is a problem with Git Bash however: the MIK .ini file must be in the same directory as the `mik` script. For example, this works: `php mik --config=cartoons_config.ini`, but this does not: `php --config=mikconfigs/cartoons_config.ini`. There seems to be no way to escape the directory separator.
@@ -49,5 +49,17 @@ metadatamanipulators[] = "AddUuidToMods"
 path_to_log = "m:\mik_output\cartoons_output\mik.log"
 path_to_manipulator_log = "m:\mik_output\cartoons_output\manipulator.log"
 ```
+
+
+
+$ php mik --config=cartoons_config.ini
+Commencing MIK.
+Filtering 9831 records through the SpecificSet fetcher manipulator.
+..............................................................................................................
+..............................................................................................................
+..............................................................................................................
+..............................................................................................................
+..............................................................................................................
+
 
 [Cookbook table of contents](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
