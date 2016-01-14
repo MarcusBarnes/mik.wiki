@@ -50,4 +50,4 @@ path_to_log = "m:\mik_output\cartoons_output\mik.log"
 path_to_manipulator_log = "m:\mik_output\cartoons_output\manipulator.log"
 ```
 
-[Cookbook index](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
+[Cookbook table of contents](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
