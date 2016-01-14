@@ -1,4 +1,6 @@
-Even though MIK is developed on Mac OSX and Linux, *in general* it runs fine on Windows. There are a few things to watch out for, however:
+Even though MIK is developed on Mac OSX and Linux, *in general* it runs fine on Windows. You may want to review the [MIK issues labelled 'Windows'](https://github.com/MarcusBarnes/mik/labels/Windows).
+
+Here is a summary of some things you should know:
 
 * We recommend running MIK in Git Bash,  which is part of [Git for Windows](https://git-scm.com/download/win). MIK will run fine in a Windows command shell and in PowerShell, but in these shells, post-write hook scripts fail and cause the error `Fatal Error Unable to reattach to base address` to occur.
   * There is a problem with Git Bash however: the MIK .ini file must be in the same directory as the `mik` script. For example, this works: `php mik --config=cartoons_config.ini`, but this does not: `php --config=mikconfigs/cartoons_config.ini`. There seems to be no way to escape the directory separator.
