@@ -9,3 +9,5 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php
 You may need to adjust the path to your PHP executable.
 
 Your MIK log will contains entries confirming that the MODS.xml file in a package passed validation or failed.
+
+[Cookbook table of contents](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
