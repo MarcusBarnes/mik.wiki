@@ -10,4 +10,4 @@ You may need to adjust the path to your PHP executable.
 
 Your MIK log will contains entries confirming that the MODS.xml file in a package passed validation or failed.
 
-[Cookbook table of contents](The-MIK-Cookbook)
+[Cookbook table of contents](wiki/The-MIK-Cookbook)
