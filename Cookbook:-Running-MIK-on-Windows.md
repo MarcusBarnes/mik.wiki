@@ -76,4 +76,4 @@ Filtering 9831 records through the SpecificSet fetcher manipulator.
 ```
 Once this issue is resolved with CLImate, we'll resolve it with MIK.
 
-[Cookbook table of contents](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
+[Cookbook table of contents](The-MIK-Cookbook)
