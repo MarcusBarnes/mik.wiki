@@ -10,4 +10,4 @@ That's all you need to do. When you run MIK, only the .xml files for your object
 
 Note that the datastream ID (currently either MODS or DC) needs to be one that the metadata parser creates. In other words, if you are using the CdmToMods metadata parser, you can only specify "MODS" as the datastream; if you're using the CdmToDc metadata parser, you can only specify the "DC" datastream.
 
-[Cookbook table of contents](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
+[Cookbook table of contents](The-MIK-Cookbook)
