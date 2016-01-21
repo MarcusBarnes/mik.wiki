@@ -6,6 +6,8 @@ To remove these two files from a directory containing a batch of Islandora inges
 php remove_files.php -d=/target/directory -l=/path/to/log/file
 ```
 
-The `-l` (for 'log') option is not required; if you don't include it, the script will print a message for each file it deletes or wants to delete but can't due to permissions problems.
+The `-d` option is required since it identifies the directory to scan. The `-l` (for 'log') option is not required. If you include it, a message for each file the script deletes, or attempts to delete but can't due to permissions problems, is written to the specified file; if you don't include it, messages are printed to STDOUT.
+
+If you know the names of other files you want the script to delete, add them to the `$files_to_remove` array near the top of the script.
 
 [Cookbook table of contents](The-MIK-Cookbook)
