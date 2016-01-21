@@ -8,8 +8,9 @@
 
 * Generating FITS XML
 
-## Testing you configuration
+## Testing you toolchain
 
+* Checking your configuration values
 * Processing a random set of objects
 * Processing a specific set of objects
 
