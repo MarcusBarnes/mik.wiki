@@ -18,6 +18,7 @@
 
 * [Having MIK validate the MODS.xml documents it creates](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Having-MIK-validate-the-MODS.xml-files-it-creates)
 * [Removing .Thumbs.db and other operating system files from ingest packages generated with MIK](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Removing-.Thumbs.db-and-other-operating-system-files-from-ingest-packages-generated-with-MIK)
+* Verifying that your Islandora ingest packages contain all expected files
 
 
 ## Miscellaneous
