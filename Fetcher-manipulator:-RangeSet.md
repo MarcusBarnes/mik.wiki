@@ -1,6 +1,6 @@
 # Overview
 
-Fetcher manipulator that filters out a specific set of objects, based on the value of their record keys, to generate Islandora ingest packages for.
+Fetcher manipulator that filters out a specific set of objects, based on the value of their record keys or on their position in the full record set, to generate Islandora ingest packages for.
 
 # Toolchains
 
