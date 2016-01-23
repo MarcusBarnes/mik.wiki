@@ -1,6 +1,6 @@
 # Overview
 
-Fetcher manipulator that filters out a specific set of objects, based on the value of their record keys or on their position in the full record set, to generate Islandora ingest packages for.
+Fetcher manipulator that limits an MIK run to a set of objects whose record keys are within a specific alphanumeric range, or whose record keys are in a specific range within the full record set.
 
 # Toolchains
 
