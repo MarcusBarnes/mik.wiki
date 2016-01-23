@@ -17,7 +17,7 @@ To register this manipulator in your toolchain, add the following line to the "[
 This manipulator takes a single mandatory parameter: the range of identifiers for the records you want MIK to process. A range can take any of these forms, which are explained in the next section:
 
 * `<identifier`
-* `<identifier`
+* `>identifier`
 * `identifier@identifier`
 * `limit,offset`
 
