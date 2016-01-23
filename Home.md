@@ -241,6 +241,7 @@ Fetcher manipulators are cumulative. In other words, if your toolchain uses more
 In addition to the two fetcher manipulators mentioned above, MIK provides some others:
 
 * [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
+* [Range Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RangeSet)
 * [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
 
 The Specific Set fetcher manipulator lets you define a list of objects to process, which is very useful during testing, or you want to reprocess specific objects for some reason. To assist in the latter case, MIK provides a [script](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/specificsetfromproblemrecords.php) that will generate a list of source IDs from the log file generated during a job, so you can reprocess the problematic objects easily.
