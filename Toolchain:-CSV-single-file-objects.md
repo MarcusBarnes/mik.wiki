@@ -56,7 +56,7 @@ This section of the configuration file must contain the following entries:
 * field_delimiter: Optional; default is a comma (`,`). The string or character used in the CSV file to delimit fields. To read a tab-delimited file, use an actual tab character enclosed in quotation marks, not \t.
 * field_enclosure: Optional; default is double quotation mark (`"`). The string or character used in the CSV file to wrap values of fields that contain spaces.
 * escape_character: Optional; default is backslash (`\`). The string or character used in the CSV file to escape field delimiters or field enclosure characters within field values.
-* use_cache: Optional; used mainly in automated tests.
+* use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
 * record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
 
 #### Example
