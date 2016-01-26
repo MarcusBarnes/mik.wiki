@@ -1,21 +1,32 @@
 # Overview
 
-This metadata manipulator converts text in any MODS or DC element  of the pattern '/(\d\d)\-(\d\d)\-(\d\d\d\d)/' to yyyy-mm-dd.
+This metadata manipulator converts dates in specifc MODs `<originInfo>` child elements to w3cdtf (yyyy-mm-dd) formatted dates.
 
 # Toolchains
 
-Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.).
+Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.) that uses a MODS metadata parser.
 
 # Configuration
 
-To register this manipulator in your toolchain, add the following line to the "[MANIPULATORS]" section of your .ini file:
+To register this manipulator in your toolchain, add an entry similar to the following to the "[MANIPULATORS]" section of your .ini file:
 
-```metadatamanipulators[] = "FilterDate"```
+```
+metadatamanipulators[] = "NormalizeDate|Date|dateCreated"
+```
 
 # Parameters
 
-This manipulator doesn't take any parameters.
+This manipulator takes two parameters:
+
+* The first parameter is the name of the date field in the raw metadata that you want to check for formatting. In the example above, that field is 'Date'.
+* The second parameter is the name of the child of `<originInfo>` that you want to add the reformatted date to. In the example above, that element is `dateCreated`. Allowed child elements are `dateIssued`, `dateCreated`, `dateCaptured`, `dateValid`, `dateModified`, `copyrightDate`, and `dateOther`. The value of this parameter must correspond to the snippet in the entry for the source metadata date element in your mappings file.
 
 # Functionality
 
-This metadata manipulator converts text in any MODS or DC element  of the pattern '/(\d\d)\-(\d\d)\-(\d\d\d\d)/' to yyyy-mm-dd.
+Normalize a date from the source metadata for use within MODS' originInfo/dateIssued, dateCreated, dateCaptured, dateValid, dateModified, copyrightDate, and dateOther child elements.
+
+The date string in the source metadata field is matched against two regular expressions (`'/^(\d\d)\-(\d\d)\-(\d\d\d\d)$/'` and `'/^(\d\d\d\d)\s+(\d\d)\s+(\d\d)$/'`) and if a match occurs, the string is reformatted into the yyyy-mm-dd format and the MODS element containing the original date is replaced with an identical element containing the reformatted date.
+
+# Extending this metadata manipulator
+
+Additional regular expressions and accompanying logic can be added to this manipulator's class file (src/metadatamanipulators/NormalizeDate.php) as needed.
