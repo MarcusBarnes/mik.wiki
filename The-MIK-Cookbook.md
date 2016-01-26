@@ -25,5 +25,6 @@
 
 * [Running MIK on Windows](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Windows)
 * Automating content-creation / ingestion workflows
+* Processing large numbers of objects
 
 
