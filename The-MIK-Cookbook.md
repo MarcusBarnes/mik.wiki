@@ -11,8 +11,7 @@
 ## Testing you toolchain
 
 * Checking your configuration values
-* Processing a random set of objects
-* Processing a specific set of objects
+* [Processing a random or specific set of objects](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Processing-a-random-or-specific-set-of-objects)
 
 ## Quality assurance
 
