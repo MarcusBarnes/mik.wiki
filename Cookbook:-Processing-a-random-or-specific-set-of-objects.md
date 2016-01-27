@@ -1,6 +1,6 @@
-A good way to test both your MIK configuration and to get a sense of the consistency of your source metadata and content is to tell MIK to process a random sample of source objects. All you need to do is use the [Random Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulator.
+A good way to both test your MIK configuration and to get a sense of the consistency of your source metadata and content is to tell MIK to process a random sample of source objects. All you need to do is use the [Random Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulator. You tell it how many objects you want in your sample and it picks a set of that size at random.
 
-Or, if you know of some source objects that will serve as good test data for your configuration, you can tell MIK to process only those objects using the [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator.
+Or, if you know of some source objects that will serve as good test data for your configuration, you can tell MIK to process only those objects using the [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator. This manipulator is also useful if some of the objects you generated contained errors and you want to regenerate them.
 
 [Cookbook table of contents](The-MIK-Cookbook)
 
