@@ -23,7 +23,7 @@ This manipulator takes two parameters:
 
 # Functionality
 
-Normalize a date from the source metadata for use within MODS' originInfo/dateIssued, dateCreated, dateCaptured, dateValid, dateModified, copyrightDate, and dateOther child elements.
+This metadata manipulator normalizes a date from the source metadata for use within MODS' originInfo dateIssued, dateCreated, dateCaptured, dateValid, dateModified, copyrightDate, and dateOther child elements.
 
 The date string in the source metadata field is matched against two regular expressions (`'/^(\d\d)\-(\d\d)\-(\d\d\d\d)$/'` and `'/^(\d\d\d\d)\s+(\d\d)\s+(\d\d)$/'`) and if a match occurs, the string is reformatted into the yyyy-mm-dd format and the MODS element containing the original date is replaced with an identical element containing the reformatted date.
 
