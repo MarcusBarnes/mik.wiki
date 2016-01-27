@@ -29,4 +29,4 @@ The date string in the source metadata field is matched against two regular expr
 
 # Extending this metadata manipulator
 
-Additional regular expressions and accompanying logic can be added to this manipulator's class file (src/metadatamanipulators/NormalizeDate.php) as needed. If you add more regular expressions, you probably should add some corresponding tests to tests/MetadataManipulatorTest.php.
+Additional regular expressions and accompanying logic can be added to this manipulator's class file (`src/metadatamanipulators/NormalizeDate.php`) as needed. If you add more regular expressions, you probably should add some corresponding tests to `tests/MetadataManipulatorTest.php`.
