@@ -2,7 +2,7 @@
 
 * [Generating metadata only, not content files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files)
 * [Adding new elements to metadata created by MIK](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Adding-new-elements-to-metadata-created-by-MIK)
-* Have MIK modify or normalize metadata values
+* [Have MIK modify or normalize metadata values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Have-MIK-modify-or-normalize-metadata-values)
 
 ## Creating Islandora derivatives using MIK
 
