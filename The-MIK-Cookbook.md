@@ -11,7 +11,7 @@
 
 ## Testing you toolchain
 
-* Checking your configuration values
+* [Checking your MIK configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values)
 * [Processing a random or specific set of objects](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Processing-a-random-or-specific-set-of-objects)
 
 ## Quality assurance
