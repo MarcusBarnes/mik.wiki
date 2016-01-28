@@ -32,4 +32,4 @@ MIK can be installed on any computer that has the PHP 5.5.0 (or higher) command-
 
 ## Installation using the ZIP file provided by Github
 
-We recommend that you use git to clone MIK, because getting the newest version only requires you to run `git pull` within the mik directory. But, if don't want to use git or can't, you can download the MIK zip file provided by Github. If you do that, you will still need to install and use composer to set up the external libraries that MIK uses.
+We recommend that you use git to clone MIK, because getting the newest version only involves running `git pull` within the mik directory. But, if don't want to use git or can't, you can download the MIK zip file provided by Github. If you do that, you will still need to install and use composer to set up the external libraries that MIK uses.
