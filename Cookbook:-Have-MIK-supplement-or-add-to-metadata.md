@@ -1,0 +1,3 @@
+In addition to adding elements to your MODS metadata [using entries in your mappings file](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Adding-new-elements-to-metadata-created-by-MIK), you can use metadata manipulators to add dynamically generated content to your metadata. Three manipulators that do this are [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData), [AddCsvData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddCsvData), and [AddUuidToMods](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods).
+
+[Cookbook table of contents](The-MIK-Cookbook)
