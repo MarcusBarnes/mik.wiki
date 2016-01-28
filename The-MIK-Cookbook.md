@@ -1,3 +1,8 @@
+## Testing you toolchain
+
+* [Checking your MIK configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values)
+* [Processing a random or specific set of objects](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Processing-a-random-or-specific-set-of-objects)
+
 ## Working with metadata
 
 * [Generating metadata only, not content files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files)
@@ -8,11 +13,6 @@
 ## Creating Islandora derivatives using MIK
 
 * [Generating FITS XML](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
-
-## Testing you toolchain
-
-* [Checking your MIK configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values)
-* [Processing a random or specific set of objects](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Processing-a-random-or-specific-set-of-objects)
 
 ## Quality assurance
 
