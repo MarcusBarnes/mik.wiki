@@ -29,3 +29,4 @@ into
 ```xml
 <abstract>View of Mount Arrowsmith on Vancouver Island, B.C. Thar Port Alberni Highway be shown in ye foreground with two automobiles driving on it.</abstract>
 ```
+If this manipulator modifies the text of an abstract, it logs the original and the new versions.
