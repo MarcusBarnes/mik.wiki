@@ -2,7 +2,7 @@
 
 MIK does not need to be installed on the same server that Islandora is running on. However, it does need to be installed on a computer that can access the content that is being prepared for ingestion into Islandora (e.g., master TIFFs for pages of newspapers being loaded into Islandora). Also, since MIK's output is the input to [Islandora Batch](https://github.com/Islandora/islandora_batch), [Islandora Newspaper Batch](https://github.com/discoverygardenr,/islandora_newspaper_batch), and [Islandora Book Batch](https://github.com/Islandora/islandora_book_batch), it is useful to be able to write that output directly to disk space that Islandora can access. If MIK is installed on a computer that cannot write output to disk space that Islandora can access, you will need to copy MIK's output to a location where the Drush commands for the batch ingest modules can access it.
 
-MIK does not require that you use Drush to ingest content into Islandora. However, if you intend to batch ingest content using a zip file, you will need to zip up MIK's output yourself. MIK doesn't do that for you.
+MIK does not require that you use Drush to ingest content into Islandora. However, if you intend to batch ingest content using a zip file, you will need to [zip up MIK's output yourself](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Importing-your-packages-into-Islandora). MIK doesn't do that for you.
 
 ##  Requirements
 
@@ -29,3 +29,7 @@ MIK can be installed on any computer that has the PHP 5.5.0 (or higher) command-
 4. Install composer using "Composer-Setup.exe" linked from the [Composer website](https://getcomposer.org/doc/00-intro.md).
 5. In the mik directory, run `composer install`
 6. MIK is now ready to use.
+
+## Installation using the zip file provided by Github
+
+We recommend that you use git to clone MIK, because getting the newest version only requires you to run `git pull` within the mik directory. But, if don't want to use git or can't, you can download the MIK zip file provided by Github. If you do that, you will still need to install and use composer to set up the external libraries that MIK uses.
