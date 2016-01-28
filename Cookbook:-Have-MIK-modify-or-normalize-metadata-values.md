@@ -1,5 +1,5 @@
-MIK can modify metadata values as it converts the source metadata (such as a CONTENTdm record) into MODS, using one or more metadata manipulators. A good example is the [Normalize Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate) metadata manipulator, which can convert dates like 10-09-1967 into 1967-09-12, which is the preferred format for use within MODS.
+MIK can modify metadata values as it converts the source metadata (such as a CONTENTdm record) into MODS, using one or more metadata manipulators. A good example is the [Normalize Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate) metadata manipulator, which can convert dates like 10-09-1967 into 1967-09-12, which is the preferred format for use within MODS. The [Piratize Abstract](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-PiratizeAbstract) metadata manipulator calls a web API that converts text in `<abstract>` elements into pirate talk, then updates the element with the translated text.
 
-It is possible to write a metadata manipulator to do pretty much anything with source metadata values - if you have a use case we'd be interested in hearing about it.
+It is possible to write a metadata manipulator to do pretty much anything with source metadata values that can be coded in PHP - if you have a use case we'd be interested in hearing about it.
 
 [Cookbook table of contents](The-MIK-Cookbook)
