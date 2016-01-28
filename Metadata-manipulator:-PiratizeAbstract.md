@@ -23,10 +23,10 @@ This manipulator does not take any parameters.
 The purpose of this metadata manipulator is to illustrate how you can call a web service and use the results to update your metadata. For example, it will convert
 
 ```xml
-<abstract>View of Mount Arrowsmith on Vancouver Island, B.C. The Port Alberni Highway is shown in the foreground with two automobiles driving on it.</abstract>
+<abstract>A waterfront and shipping scene in Vancouver, B.C. Several vessels are shown along the waterfront.</abstract>
 ```
 into
 ```xml
-<abstract>View of Mount Arrowsmith on Vancouver Island, B.C. Thar Port Alberni Highway be shown in ye foreground with two automobiles driving on it.</abstract>
+<abstract>A waterfront and shipping scene in Vancouver, B.C. Several vessels be shown along thar waterfront.</abstract>
 ```
 If this manipulator modifies the text of an abstract, it logs the original and the new versions.
