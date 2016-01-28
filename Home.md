@@ -272,7 +272,7 @@ Please note that file manipulators may be deprecated for the 1.0 release of MIK 
 
 ## Post-write hooks
 
-MIK can run some scripts after it has written an import package to disk. These scripts are called "post-write hooks" and are defined in the .ini file in the `[WRITER]` section like this:
+MIK can run some scripts after it has written an import package to disk. These scripts are called "post-write hooks" and are enabled in the .ini file's `[WRITER]` section like this:
 
 ```
 [WRITER]
@@ -288,13 +288,13 @@ The five scripts listed above [are included](https://github.com/MarcusBarnes/mik
 
 A good example of how a post-write hook script can be used is to produce [FITS](https://github.com/harvard-lts/fits) output for newspaper page objects. As soon as MIK finishes creating the package, the `generate_fits.php` script runs FITS against each of the child OBJ datastream files and writes out its output for each one to TECHMD.xml within the page folder. This file is then loaded by the Islandora Newspaper Batch module, ending up as the TECHMD datastream for each page object. Another very useful example is `validate_mods.php,` which validates each MODS.xml file produced by MIK and writes out the result of the validation to the MIK log file.
 
-Post-write hook scripts are passed three arguments:
+Post-write hook scripts are passed three arguments from within the main `mik` script:
 
 1. the value of the current item's `record_key`,
 2. a comma-separated list of children record keys, and
 3. the absolute path to the current MIK .ini file.
 
-Hook scripts can grab these parameters, split out the list of child record keys and load the configuration file. Scripts can be written in any language that can parse a standard .ini file.
+Hook scripts can grab these parameters, split out the list of child record keys and load the configuration file. Post-write hook scripts can be written in any language that can parse a standard .ini file.
 
 Every script in the `postwritehooks[]` list is executed as a background process at the end of the processing loop within MIK so that the scripts don't slow MIK down. Some important implications of this include:
 
