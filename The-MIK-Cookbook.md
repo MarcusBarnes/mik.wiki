@@ -7,7 +7,7 @@
 
 ## Creating Islandora derivatives using MIK
 
-* Generating FITS XML
+* [Generating FITS XML](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
 
 ## Testing you toolchain
 
