@@ -12,6 +12,4 @@ To register this manipulator in your toolchain, add the following line to the "[
 
 # Configuration
 
-This manipulator does not take any parameters.
-
 # Functionality
