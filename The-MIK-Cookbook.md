@@ -9,6 +9,7 @@
 * [Adding new elements to metadata created by MIK](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Adding-new-elements-to-metadata-created-by-MIK)
 * [Have MIK modify or normalize metadata values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Have-MIK-modify-or-normalize-metadata-values)
 * [Have MIK supplement or add to metadata](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Have-MIK-supplement-or-add-to-metadata)
+* [Calling an external service to improve your metadata](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Calling-an-external-service-to-improve-your-metadata)
 
 ## Creating Islandora derivatives using MIK
 
