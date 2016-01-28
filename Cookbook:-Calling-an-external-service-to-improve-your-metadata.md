@@ -1,0 +1,3 @@
+You can call external services from within manipulators and apply their output to your metadata. An example of how this works is available in the [PiratizeAbstract](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-PiratizeAbstract) metadata manipulator, which parses out the text value of MODS `<abstract>` elements, runs the text through the [ARRPI - The Talk like a Pirate translation API](http://isithackday.com/arrpi.php), and replaces the original abstract value with the modified text.
+
+[Cookbook table of contents](The-MIK-Cookbook)
