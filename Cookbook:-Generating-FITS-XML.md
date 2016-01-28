@@ -1,4 +1,4 @@
-MIK comes with a post-write hook script that will generate FITS output for newspaper and book pages that is compatible with [Islandora FITS](https://github.com/Islandora/islandora_fits). To enable it, add the following entry to your .ini file's `[WRITER]` section:
+MIK comes with a post-write hook script that will generate FITS output for newspaper and book pages that is compatible with [Islandora FITS](https://github.com/Islandora/islandora_fits). This script will add the FITS output file to the newspaper issue or book ingest package, allowing Islandora to use it instead of generating it on ingest (which  will speed up your ingest substantially). To enable it, add the following entry to your .ini file's `[WRITER]` section:
 
 `postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/generate_fits.php"`
 
