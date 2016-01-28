@@ -1,6 +1,6 @@
 # Overview
 
-This sample metadata manipulator converts text within MODS <abstract> elements into pirate speak using the http://isithackday.com/arrpi.php API.
+This sample metadata manipulator converts text within MODS `<abstract>` elements into pirate speak using the http://isithackday.com/arrpi.php API.
 
 # Toolchains
 
@@ -29,4 +29,4 @@ into
 ```xml
 <abstract>A waterfront and shipping scene in Vancouver, B.C. Several vessels be shown along thar waterfront.</abstract>
 ```
-If this manipulator modifies the text of an abstract, it logs the original and the new versions.
+If the version of the text returned by the API is different than the original text (sometimes the API doesn't find anything in the text that has a pirate equivalent), it logs the original and the new versions.
