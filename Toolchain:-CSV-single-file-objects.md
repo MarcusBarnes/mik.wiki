@@ -5,6 +5,7 @@ This toolchain allows the creation of Islandora import packages consisting of a 
 The only restrictions on the CSV file used as the input for this toolchain are that
 
 * the first row of the CSV file contains column labels/headings
+  * all column headings must be unique, and the heading row cannot contain any empty headings
 * the records are separated by a single type of field delimiter (as defined in the [FETCHER] section's "field_delimiter" configuration setting, as described below)
 * each record in the CSV file corresponds to one Islandora object
 * one of the fields contains a unique identifier for each row in the file (in the [FETCHER] section's "record_key" configuration  setting, as described below), and
