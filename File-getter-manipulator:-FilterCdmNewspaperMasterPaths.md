@@ -25,7 +25,7 @@ This manipulator takes at least two parameters:
 1. 'in' or 'out'. This parameter indicates the 'direction' of the filter. 'in' filters paths into the list of paths that may contain master files, and 'out' filters paths out of the list.
 2. A pipe-separated list of patterns that the manipulator will test each path against, without the leading an trailing regex delimters. These patterns cannot contain pipes.
 
-# Functionali
+# Functionality
 
 The purpose of this file getter manipulator to provide fine-grained control over the size of the list of all possible paths that MIK is to use for master files for CONTENTdm newspaper pages. The smaller this list, the faster MIK will process the newspapers.
 
