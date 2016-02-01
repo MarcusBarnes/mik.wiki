@@ -132,6 +132,7 @@ path_to_manipulator_log = '/tmp/mik_manipulator.log'
 Full documentation for .ini files used in the following toolchains are available:
 
 * [CONTENTdm newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-newspapers)
+* [CONTENTdm single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-single-file-objects)
 * [CSV single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects)
 
 ## The mappings file
