@@ -6,7 +6,7 @@ This toolchain can be configured so that all the datasteams other than page-leve
 
 ## Preparing the content files
 
-The file getter used in this toolchain (CdmNewspapers) assumes that files that correspond to the OBJ datastream for newspaper pages are orgainized so that all files for a newspaper issue are within a single directory whose name is the publication date of the newspaper issue in yyyy-mm-dd format, and that each page file is named using the newspaper issue date with a page sequence number appended to it (-01, -02, etc.), like this:
+The file getter used in this toolchain (CdmNewspapers) assumes that files that correspond to the OBJ datastream for newspaper pages (either TIFFs, JPEG 2000, or JPEG) are organized so that all files for a newspaper issue are within a single directory whose name is the publication date of the newspaper issue in yyyy-mm-dd format, and that each page file is named using the newspaper issue date (again in yyyy-mm-dd format) with a page sequence number appended to it (-01, -02, etc.), like this:
 
 ```
 ├── 1930-05-01
@@ -37,7 +37,7 @@ The file getter used in this toolchain (CdmNewspapers) assumes that files that c
     └── 1930-05-10-12.tif
 ```
 
-These issue-level directories can be arranged in any order under the top top-level directory specified in the [FILE_GETTER] section's `input_directory` value. 
+These issue-level directories can be arranged in any order under the top top-level directory specified in the [FILE_GETTER] section's `input_directory` value. In other words, the do not need to follow a specific hierarchical arrangement.
 
 ## Preparing the configuration file
 
@@ -104,7 +104,7 @@ repeatable_wrapper_elements[] = extension
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
 * class: Must be 'CdmNewspapers'.
-* input_directory: The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
+* input_directory: The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above. Note that the more specific the paths in this option, the faster MIK will be; using multiple specific paths instead of a single high-level directory path here is recommended. You can also use the [FilterCdmNewspaperMasterPaths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths) file getter manipulator to help specify the set of paths that MIK looks for master files in.
 * temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * ws_url: The full URL to your CONTENTdm server's web services API endpoint.
 * utils_url: The full URL to your CONTENTdm server's web "utilities" directory.
@@ -121,6 +121,7 @@ alias = ctimes
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 utils_url = "http://content.lib.sfu.ca/utils/"
 ```
+
 ### The WRITER section
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
@@ -141,7 +142,7 @@ The CdmNewspapers writer creates a basic MODS file for each newspaper page, like
   <identifier type="uuid">7b040613-e537-4b47-ad8f-0077cf2226c8</identifier>
 </mods>
 ```
-This file assigns the page's title, and also includes any other elements such as the `<identifier>` containing the URL of the corresponding page in CONTENTdm, that are added via configuration options in the .ini file.
+This MODS assigns the page's title, and also includes any other elements such as `<identifier>` elements containing the URL of the corresponding page in CONTENTdm or a UUID, that are added via configuration options in the .ini file.
 
 #### Example
 ```
@@ -168,6 +169,14 @@ metadatamanipulators[] = "FilterModsTopic|subject"
 metadatamanipulators[] = "AddContentdmData"
 metadatamanipulators[] = "AddUuidToMods"
 ```
+
+Manipulators that you mayfind useful with this toolchain include:
+
+* [FilterCdmNewspaperMasterPaths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths)
+* [CdmByDmDate](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmByDmDate)
+* [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
+* [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
+
 ### The LOGGING section
 This section of the CSV toolchain's configuration file contains the following entries:
 
