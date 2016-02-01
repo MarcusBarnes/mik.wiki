@@ -1,3 +1,5 @@
+Below is a detailed overview of the various components of MIK. You may also want to visit the [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) for brief articles on how to accomplish specific tasks using MIK.
+
 # How MIK works
 
 MIK (the Move to Islandora Kit) is a command-line tool for converting source content and metadata into packages suitable for importing into Islandora. These import packages are compatible with existing batch import tools such as [Islandora Batch](https://github.com/Islandora/islandora_batch), [Islandora Book Batch](https://github.com/Islandora/islandora_book_batch), and [Islandora Newspaper Batch](https://github.com/Islandora/islandora_newspaper_batch). MIK does not import the content itself - it just prepares the content for importing using these tools. MIK's relationship to your content and Islandora can be visualized like this:
