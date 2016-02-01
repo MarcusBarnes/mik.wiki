@@ -6,7 +6,7 @@ This toolchain can be configured so that all the datasteams other than page-leve
 
 ## Preparing the content files
 
-The file getter used in this toolchain () assumes that files that correspond to the OBJ datastream for newspaper pages are orgainized so that all files for a newspaper issue are within a single directory and that each page file is named using the newspaper issue date and a page sequence number, like this:
+The file getter used in this toolchain (CdmNewspapers) assumes that files that correspond to the OBJ datastream for newspaper pages are orgainized so that all files for a newspaper issue are within a single directory whose name is the publication date of the newspaper issue in yyyy-mm-dd format, and that each page file is named using the newspaper issue date with a page sequence number appended to it (-01, -02, etc.), like this:
 
 ```
 ├── 1930-05-01
@@ -37,8 +37,7 @@ The file getter used in this toolchain () assumes that files that correspond to 
     └── 1930-05-10-12.tif
 ```
 
-
-The full path to the top-level directory these files are under must be specified in the [FILE_GETTER] section's `input_directory` value. 
+These issue-level directories can be arranged in any order under the top top-level directory specified in the [FILE_GETTER] section's `input_directory` value. 
 
 ## Preparing the configuration file
 
