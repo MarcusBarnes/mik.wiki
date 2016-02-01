@@ -129,7 +129,9 @@ path_to_log = "/tmp/mik.csv.log"
 path_to_manipulator_log = '/tmp/mik_manipulator.log'
 ```
 
-Details about the configuration options for each fetcher, metadata manipulator, etc. are documented in the PHP class files. However, MIK provides documented sample configuration files for each toolchain, so most users should not need to consult the code-level documentation.
+Full documentation for .ini files used in the following toolchains are available:
+
+* [CSV single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects)
 
 ## The mappings file
 
