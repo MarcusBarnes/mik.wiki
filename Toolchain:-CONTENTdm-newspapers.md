@@ -130,19 +130,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
 
-The CdmNewspapers writer creates a basic MODS file for each newspaper page, like this:
 
-```xml
-<?xml version="1.0"?>
-<mods xmlns="http://www.loc.gov/mods/v3" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <titleInfo>
-    <title>Page 8</title>
-  </titleInfo>
-  <identifier type="uri" invalid="yes" displayLabel="Migrated From">http://content.lib.sfu.ca/cdm/ref/collection/CT_1930-34/id/17578</identifier>
-  <identifier type="uuid">7b040613-e537-4b47-ad8f-0077cf2226c8</identifier>
-</mods>
-```
-This MODS assigns the page's title, and also includes any other elements such as `<identifier>` elements containing the URL of the corresponding page in CONTENTdm or a UUID, that are added via configuration options in the .ini file.
 
 #### Example
 ```
@@ -176,6 +164,20 @@ Manipulators that you mayfind useful with this toolchain include:
 * [CdmByDmDate](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmByDmDate)
 * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 * [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
+
+The CdmNewspapers writer creates a basic MODS file for each newspaper page, like this:
+
+```xml
+<?xml version="1.0"?>
+<mods xmlns="http://www.loc.gov/mods/v3" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <titleInfo>
+    <title>Page 8</title>
+  </titleInfo>
+  <identifier type="uri" invalid="yes" displayLabel="Migrated From">http://content.lib.sfu.ca/cdm/ref/collection/CT_1930-34/id/17578</identifier>
+  <identifier type="uuid">7b040613-e537-4b47-ad8f-0077cf2226c8</identifier>
+</mods>
+```
+This MODS assigns the page's title, and also includes any other elements such as `<identifier>` elements containing the URL of the corresponding page in CONTENTdm or a UUID, that are added via configuration options in the .ini file.
 
 ### The LOGGING section
 This section of the CSV toolchain's configuration file contains the following entries:
