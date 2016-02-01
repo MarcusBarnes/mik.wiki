@@ -69,8 +69,9 @@ metadatamanipulators[] = FilterModsTopic
 fetchermanipulator = "CsvSingleFile|jpg"
 
 [LOGGING]
-; Full path to log file for mik log files
+; Full paths to mik log and manipulator log files
 path_to_log = "/tmp/mik.csv.log"
+path_to_manipulator_log = '/tmp/mik_manipulator.log'
 ```
 
 Here is an example for a toolchain for converting some multipage PDF objects in CONTENTdm into PDFs for batch loading into Islandora:
@@ -123,8 +124,9 @@ filemanipulators[] = ThumbnailFromCdm
 fetchermanipulator = "CdmCompound|Document-PDF"
 
 [LOGGING]
-; Full path to log file for mik log files.
-path_to_log = "/tmp/mik.log"
+; Full paths to mik log and manipulator log files
+path_to_log = "/tmp/mik.csv.log"
+path_to_manipulator_log = '/tmp/mik_manipulator.log'
 ```
 
 Details about the configuration options for each fetcher, metadata manipulator, etc. are documented in the PHP class files. However, MIK provides documented sample configuration files for each toolchain, so most users should not need to consult the code-level documentation.
