@@ -71,7 +71,6 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 * include_migrated_from_uri:
 * repeatable_wrapper_elements:
 
-
 #### Example
 ```
 [METADATA_PARSER]
@@ -146,6 +145,7 @@ filegettermanipulators[] = "CdmSingleFileVanpunk|identi|tif,tiff"
 
 Manipulators that you may find useful with this toolchain include:
 
+* [CdmSingleFile filegetter manipulator](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
 * [CdmByDmDate](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmByDmDate)
 * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 * [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
