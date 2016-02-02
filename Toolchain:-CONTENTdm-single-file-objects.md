@@ -102,6 +102,8 @@ temp_directory = "/tmp/vanpunk_temp"
 input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
 ```
 
+Note that if you are migrating objects from CONTENTdm that haveuse "master" files stored on a local filesystem that you want to use as the Islandora objects' OBJ datastreams, you must enable and configure the [CdmSingleFile]{https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator. If you are not using files on a local filesystem, you do not need to use this manipulator. [todo: add explanation of how to configure not using the manipulator.]
+
 ### The WRITER section
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
@@ -129,18 +131,11 @@ This section of the CSV toolchain's configuration file defines which manipulator
 #### Example
 ```
 [MANIPULATORS]
-; One or more metadatamanipulators classes.
 metadatamanipulators[] = "FilterModsTopic|subject"
-; One or more fetchermanipulator classes with params.
 ; fetchermanipulators[] = "CdmSingleFileByExtension|jp2"
 ; fetchermanipulators[] = "RandomSet|50"
-fetchermanipulators[] = "SpecificSet|/home/mark/Documents/hacking/mik/vanpunkset.txt"
-; fetchermanipulators[] = "CdmByDmDate|dmmodified|<|2012-02-14"
 ; fetchermanipulators[] = "CdmNoParent"
-; metadatamanipulators[] = "AddUuidToMods"
-metadatamanipulators[] = "NormalizeDate|date|dateIssued"
-filegettermanipulators[] = "CdmSingleFileVanpunk|identi|tif,tiff"
-; filegettermanipulators[] = "CdmSingleFile|identi|tif,tiff"
+filegettermanipulators[] = "CdmSingleFile|identi|tif,tiff"
 ```
 
 Manipulators that you may find useful with this toolchain include:
