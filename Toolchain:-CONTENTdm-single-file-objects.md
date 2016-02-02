@@ -2,11 +2,13 @@
 
 This toolchain allows the creation of Islandora import packages consisting of CONTENTdm objects that contain a single file, such as images, PDFs, movies, etc. The resulting Islandora import packages can then be ingested into Islandora using the [Islandora Batch](https://github.com/Islandora/islandora_batch) module.
 
-This toolchain can be configured so that all the datasteams other than OBJ are retrieved from CONTENTdm. It can also accommodate migration of CONTENTdm objects that contain files corresponding to all datastreams in the target Islandora content model. 
+You have the option of using as your Islandora objects' OBJ datastream files either files from the local filesystem or files from CONTENTdm.
 
 ## Preparing the content files
 
-The file getter used in this toolchain (CdmSingleFile) assumes that files that correspond to the OBJ datastream for single file items are in a single flat directory, like this:
+If you are retrieving the OBJ file from CONTENTdm, you do not need to prepare any files on your local filesystem.
+
+If you do want to use OBJ files from your local filesystem, in a single flat directory, like this:
 
 ```
 ├── MSC109-0360.tif
@@ -20,6 +22,8 @@ The file getter used in this toolchain (CdmSingleFile) assumes that files that c
 ├── MSC109-0381.tif
 └── MSC109-0384.tif
 ```
+
+Each file in this directory must have a name that corresponds to the value in a specific field in the CONTENTdm metadata, as described in the entry for the [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator.
 
 ## Preparing the configuration file
 
@@ -87,6 +91,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 
 * class: Must be 'CdmSingleFile'.
 * input_directory: The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above. Note that the more specific the paths in this option, the faster MIK will be; using multiple specific paths instead of a single high-level directory path here is recommended. You can also use the [FilterCdmNewspaperMasterPaths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths) file getter manipulator to help specify the set of paths that MIK looks for master files in.
+  * Comment out (using a semicolon), remove, or define as 'false' the `input_directory` option if you want this toolchain to retrieve the OBJ datastream file from CONTENTdm.
 * temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * ws_url: The full URL to your CONTENTdm server's web services API endpoint.
 * utils_url: The full URL to your CONTENTdm server's web "utilities" directory. More information is available in the API entries listed under the "CONTENTdm Website API Reference — utils" section of the [CONTENTdm API documentation](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference.en.html).
@@ -100,9 +105,13 @@ ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 utils_url = "http://content.lib.sfu.ca/utils/"
 temp_directory = "/tmp/vanpunk_temp"
 input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
+; Comment out the 'input_directories' option if you are retrieving your OBJ files from CONTENTdm.
+; input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
+; You can also set 'input_directories' to false, like this:
+; input_directories = false
 ```
 
-Note that if you are migrating objects from CONTENTdm that haveuse "master" files stored on a local filesystem that you want to use as the Islandora objects' OBJ datastreams, you must enable and configure the [CdmSingleFile]{https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator. If you are not using files on a local filesystem, you do not need to use this manipulator. [todo: add explanation of how to configure not using the manipulator.]
+Note that if you are migrating objects from CONTENTdm that use "master" files stored on a local filesystem that you want to use as the Islandora objects' OBJ datastreams, you must enable and configure the [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator. If you are not using files on a local filesystem, you do not need to use this manipulator. [todo: add explanation of how to configure not using the manipulator.]
 
 ### The WRITER section
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
@@ -122,7 +131,6 @@ output_directory = "/tmp/vanpunk_output"
 ; Leave blank for Cdm single file objects (the MIK writer assigns the filename).
 metadata_filename =
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
-; postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/object_timer.php"
 ; datastreams[] = MODS
 ```
 ### The MANIPULATORS section
@@ -135,6 +143,8 @@ metadatamanipulators[] = "FilterModsTopic|subject"
 ; fetchermanipulators[] = "CdmSingleFileByExtension|jp2"
 ; fetchermanipulators[] = "RandomSet|50"
 ; fetchermanipulators[] = "CdmNoParent"
+; You must use the CdmSingleFile filegetter manipulator if you want your OBJ
+; datastream files to come from the local filesystem and not from CONTENTdm.
 filegettermanipulators[] = "CdmSingleFile|identi|tif,tiff"
 ```
 
