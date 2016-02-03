@@ -1,4 +1,4 @@
-## MIK Documentation Home
+## MIK Documentation Table of Contents
 
 * [Overview](https://github.com/MarcusBarnes/mik/wiki/Overview)
 * [Configuring MIK](https://github.com/MarcusBarnes/mik/wiki/Configuring-MIK)
