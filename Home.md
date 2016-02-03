@@ -1,3 +1,5 @@
+## MIK Documentation Home
+
 * [Overview](https://github.com/MarcusBarnes/mik/wiki/Overview)
 * [Configuring MIK](https://github.com/MarcusBarnes/mik/wiki/Configuring-MIK)
   * [The mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file)
