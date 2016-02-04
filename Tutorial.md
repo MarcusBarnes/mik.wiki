@@ -2,7 +2,7 @@ We have a set of images we want to create Islandora import packages for. Our met
 
 Download the sample images, metadata, and configuration files from here.
 
-Step 0: Create your metadata CSV file
+## Step 1: Create your metadata CSV file
 
 ```csv
 Identifier,File,Title,Creator,Date taken,Subjects,Note
@@ -14,7 +14,7 @@ Identifier,File,Title,Creator,Date taken,Subjects,Note
 ```
 
 
-* Step 1: Create the mappings file
+## Step 2: Create the mappings file
 
 ```csv
 Title,"<titleInfo><title>%value%</title></titleInfo>"
@@ -29,7 +29,7 @@ null2,"<physicalDescription><digitalOrigin>born digital</digitalOrigin></physica
 ```
 
 
-* Step 2: Create an .ini file
+## Step 3: Create an .ini file
 
 ```
 ; MIK configuration file for the MIK Tutorial.
@@ -83,8 +83,13 @@ metadatamanipulators[] = "FilterModsTopic|subject"
 path_to_log = "/tmp/miktutorial_output/mik.log"
 ```
 
-* Step 3: Test (--checkconfig and MODS.xml)
-* Step 4: Run MIK and create packages
+## Step 4: Test (--checkconfig and MODS.xml)
+
+![Running MIK in checkconfig mode](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_command_checkconfig.png
+)
+
+
+## Step 5: Run MIK and create packages
 
 ![Running MIK](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_command.png)
 
@@ -96,8 +101,9 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 
 ![Output after log files have been deleted](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_output_clean.png)
 
-* Step 5: Do QA on packages
-* Step 6: Load into Islandora (zip and drush)
+## Step 6: Do QA on packages
+
+## Step 7: Load into Islandora (zip and drush)
 
 
 
