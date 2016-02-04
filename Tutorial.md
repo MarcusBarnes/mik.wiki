@@ -138,9 +138,11 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 
 ![Output after log files have been deleted](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_output_clean.png)
 
-## Step 6: Do QA on packages
+## Step 6: Perform QA on packages
 
-## Step 7: Load into Islandora (zip and drush)
+## Step 7: Load into Islandora
+
+![Importing images](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_batch_upload.png)
 
 ## Learning on your own
 
