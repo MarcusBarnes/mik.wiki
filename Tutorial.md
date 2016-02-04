@@ -1,6 +1,6 @@
-We have a set of images we want to create Islandora import packages for. Our metadata is in a CSV file.
+This tutorial guides you through using MIK to create a set of Islandora basic image objects from metadata in a CSV file. When you finish the tutorial, you will be able to import the objects into Islandora.
 
-Download the sample images, metadata, and configuration files [from here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0).
+To do the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation). A zip file containing the sample images, metadata, and configuration files used in the tutorial can be downloaded [here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0).
 
 ## Step 1: Create your metadata CSV file
 
