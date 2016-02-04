@@ -2,6 +2,9 @@ This tutorial guides you through using MIK to create a set of Islandora basic im
 
 To do the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation). A zip file containing the sample images, metadata, and configuration files used in the tutorial can be downloaded [here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0).
 
+## Getting ready
+
+
 ## Step 1: Create your metadata CSV file
 
 ```csv
