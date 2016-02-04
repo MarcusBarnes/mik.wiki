@@ -12,7 +12,7 @@ To register this manipulator in your toolchain, add the following line to the "[
 
 `filegettermanipulators[] = "FilterCdmNewspaperMasterPaths|out|foo|baz"`
 
-Note that the [FILE_GETTER] section of your .ini file must contain at least on 'input_directories[]' entry, e.g.,
+Note that the [FILE_GETTER] section of your .ini file must contain at least one 'input_directories[]' entry, e.g.,
 
 ```
 input_directories[] = "/path/to/master_tiffs"
