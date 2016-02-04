@@ -1,6 +1,7 @@
 ## MIK Documentation Table of Contents
 
 * [Overview](https://github.com/MarcusBarnes/mik/wiki/Overview)
+* [Installation](https://github.com/MarcusBarnes/mik/wiki/Installation)
 * [Configuring MIK](https://github.com/MarcusBarnes/mik/wiki/Configuring-MIK)
   * [The mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file)
   * [Toolchains](https://github.com/MarcusBarnes/mik/wiki/Toolchains)
