@@ -6,7 +6,7 @@ MIK does not require that you use Drush to ingest content into Islandora. Howeve
 
 ##  Requirements
 
-MIK can be installed on any computer that has the PHP 5.5.0 (or higher) command-line interface installed. All other dependencies are installed using Composer, as described below.
+MIK can be installed on any computer that has the PHP 5.5.0 (or higher) command-line interface (CLI) installed. All other dependencies are installed using Composer, as described below. MIK does *not* require a web server or PHP's web server integration modules to be installed.
 
 ## Installation on Linux/OS X
 
