@@ -1,6 +1,6 @@
-To convert from a set of source content to a group of Islandora ingest packages, you need to provide MIK with some information. This involves creating 1) a configuration file and 2) a metadata mappings file.
+To convert from a set of source content to a group of Islandora ingest packages, you need to provide MIK with some information. This involves creating 1) a configuration file and 2) a metadata mappings file. The first task is describe below, and [separate documentation](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) is available for the second task.
 
-MIK configuration files are stanard PHP .ini files that contain sections for each tool in the toolchain. Here is a simple example for the CSV toolchain:
+MIK configuration files are standard PHP .ini files that contain sections for each tool in the toolchain. Here is a simple example for the CSV toolchain:
 
 ```
 [CONFIG]
