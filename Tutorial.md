@@ -45,7 +45,9 @@ input_file = "tutorial_metadata.csv"
 ; On Linux
 temp_directory = "/tmp/miktutorial_temp"
 ; On Windows
+; temp_directory = "c:\temp\miktutorial_temp"
 ; On Mac
+; temp_directory = "/Users/mark/miktutorial_temp"
 record_key = Identifier
 
 [METADATA_PARSER]
@@ -57,12 +59,16 @@ class = CsvSingleFile
 ; On Linux
 input_directory = "/home/mark/Downloads/mik_tutorial_data"
 ; On Windows
+; input_directory = "c:\temp\mik_tutorial_data"
 ; On Mac
+; input_directory = "/Users/mark/mik_tutorial_data"
 
 ; On Linux
 temp_directory = "/tmp/miktutorial_temp"
 ; On Windows
+; temp_directory = "c:\temp\miktutorial_temp"
 ; On Mac
+; temp_directory = "/Users/mark/miktutorial_temp"
 file_name_field = File
 
 [WRITER]
@@ -71,9 +77,11 @@ preserve_content_filenames = true
 ; On Linux
 output_directory = "/tmp/miktutorial_output"
 ; On Windows
+; output_directory = "c:\temp\mik_tutorial_output"
 ; On Mac
+; output_directory = "/Users/mark/mik_tutorial_output"
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
-; During testing, we're just interested in MODS
+; During testing, we only want to create the MODS XML file.
 ; datastreams[] = "MODS"
 
 [MANIPULATORS]
