@@ -2,7 +2,9 @@ This tutorial guides you through using MIK to create a set of Islandora basic im
 
 To do the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation). A zip file containing the sample images, metadata, and configuration files used in the tutorial can be downloaded [here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0).
 
-You will also need a good text editor. Any good text editor will do (which means Windows Notepad will not). If you don't already have a favourite text editor, check out [Atom](https://atom.io/). It's free, it works well on all major operating systems, and it's easy to use.
+You will also need a text editor. Any decent editor will do (which means Windows Notepad will not). If you don't already have a favourite text editor, check out [Atom](https://atom.io/). It's free, it works well on all major operating systems, and it's easy to use.
+
+Finally, you will also need to know a little bit about Islandora. In particular, the tutorial below assumes that you know what Islandora objects are, and that you are familiar with some of the different types of Islandora objects, like Basic Image objects.
 
 ## Getting ready
 
@@ -49,6 +51,26 @@ null2,"<physicalDescription><digitalOrigin>born digital</digitalOrigin></physica
 
 ## Step 3: Create an .ini file
 
+The MIK documentation describes "toolchains", which are groups of MIK components that are brought together to convert a specific type of input (like CSV metadata) into a specific type of output (like import packages for Islandora Basic Image objects). A toolchain is defined in an MIK configuration file, also known as an .ini file since that's the format the files take. The .ini file below is the one that we'll be using in this tutorial. All it really contains are groups of configuration settings for your toolchain, and also some comment lines that begin with a semicolon (`;`). These lines are ignored by MIK and really only function as inline documentation within the .ini file.
+
+The only things you will need to modify in the .ini file are the paths to your input directory, your output directory, and your log file. Different operating systems define paths differently. The .ini file below contains paths Linux paths, which look like this:
+
+```
+temp_directory = "/tmp/miktutorial_temp"
+```
+
+The values for the `input_directory`, `output_directory`, and `path_to_log` settings will need to be compatible with your operating system. For example, on Windows they look like this:
+
+```
+; temp_directory = "c:\temp\miktutorial_temp"
+```
+whereas on a Mac they look like this:
+```
+; temp_directory = "/Users/mark/miktutorial_temp"
+```
+
+Here is the .ini file as it is provided in the tutorial sample data. Assuming that MIK is installed correctly on your computer, and that you have copied tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv into the same directory where MIK is installed, you should be able to run MIK after you have updated the .ini file with your own paths.
+
 ```
 ; MIK configuration file for the MIK Tutorial.
 
@@ -88,17 +110,15 @@ metadatamanipulators[] = "FilterModsTopic|subject"
 [LOGGING]
 path_to_log = "/tmp/miktutorial_output/mik.log"
 ```
-Values for `input_directory`, `output_directory`, and `path_to_log` will need to be compatible with your operating system. For example, on Windows they look like this:
+### Activity: Editing the .ini file
 
-```
-; On Windows
-; temp_directory = "c:\temp\miktutorial_temp"
-```
-whereas on a Mac they look like this:
-```
-; On Mac
-; temp_directory = "/Users/mark/miktutorial_temp"
-```
+1. Open tutorial_config.ini in your text editor.
+1. In the [FETCHER] section, modify the value of "temp_directory" so that....
+1. In the [FILE_GETTER] section, modify the value of "temp_directory" so that is has the same value as...
+1. In the [WRITER] section, modify the value of "output_directory" so that.....
+1. In the [LOGGING] section, modify the value of "path_to_log" so that ...
+1. Save your file in the same directory in the MIK installation directory.
+
 
 ## Step 4: Test (--checkconfig and MODS.xml)
 
