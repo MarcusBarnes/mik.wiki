@@ -142,6 +142,13 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 
 ## Step 7: Load into Islandora (zip and drush)
 
+## Learning on your own
+
+* Modify the values in the metadata file (but for now, keep the same column structure) and rerun MIK. Open the XML files that MIK creates to see your values in the MODS.
+* Add a new field to the mappings file that will have the same value for all objects. For example, add the following line to the end of the file: `null2,"<accessCondition type=""use and reproduction"">Images are in the public domain.</accessCondition>"`
+*
+*
+
 
 
 
