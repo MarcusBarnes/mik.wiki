@@ -2,6 +2,8 @@ This tutorial guides you through using MIK to create a set of Islandora basic im
 
 To do the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation). A zip file containing the sample images, metadata, and configuration files used in the tutorial can be downloaded [here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0).
 
+You will also need a good text editor. Any good text editor will do (which means Windows Notepad will not). If you don't already have a favourite text editor, check out [Atom](https://atom.io/). It's free, it works well on all major operating systems, and it's easy to use.
+
 ## Getting ready
 
 Everything you need to create the Islandora import packages is included in the sample data zip: some images, some metadata, and the two MIK configuration files you will need (the mappings file and the .ini file):
@@ -12,7 +14,11 @@ To get ready to start the tutorial,
 
 1. Unzip the file
 2. copy the files that aren't images (tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv) into the same directory where MIK is installed.
-3. Edit tutorial_config.ini to define your input and output directories. We will cover this step in detail in Step 3, below.
+3. Edit tutorial_config.ini to define your input and output directories.
+
+We will cover editing your .ini file in detail in Step 3, below.
+
+> Step 1 (Create your metadata CSV file) and Step 2 (Create your mappings file) have already been done for you. We include them here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content included in a tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections, we'll describe what you would need to do if you were preparing your own content for use with MIK.
 
 ## Step 1: Create your metadata CSV file
 
@@ -26,7 +32,7 @@ Identifier,File,Title,Creator,Date taken,Subjects,Note
 ```
 
 
-## Step 2: Create the mappings file
+## Step 2: Create your mappings file
 
 ```csv
 Title,"<titleInfo><title>%value%</title></titleInfo>"
