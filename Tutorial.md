@@ -1,6 +1,6 @@
 We have a set of images we want to create Islandora import packages for. Our metadata is in a CSV file.
 
-Download the sample images, metadata, and configuration files from here.
+Download the sample images, metadata, and configuration files [from here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0).
 
 ## Step 1: Create your metadata CSV file
 
