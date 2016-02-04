@@ -42,12 +42,7 @@ last_update_by = "Mark Jordan"
 [FETCHER]
 class = Csv
 input_file = "tutorial_metadata.csv"
-; On Linux
 temp_directory = "/tmp/miktutorial_temp"
-; On Windows
-; temp_directory = "c:\temp\miktutorial_temp"
-; On Mac
-; temp_directory = "/Users/mark/miktutorial_temp"
 record_key = Identifier
 
 [METADATA_PARSER]
@@ -56,30 +51,15 @@ mapping_csv_path = "tutorial_mappings.csv"
 
 [FILE_GETTER]
 class = CsvSingleFile
-; On Linux
 input_directory = "/home/mark/Downloads/mik_tutorial_data"
-; On Windows
-; input_directory = "c:\temp\mik_tutorial_data"
-; On Mac
-; input_directory = "/Users/mark/mik_tutorial_data"
-
-; On Linux
 temp_directory = "/tmp/miktutorial_temp"
-; On Windows
-; temp_directory = "c:\temp\miktutorial_temp"
-; On Mac
-; temp_directory = "/Users/mark/miktutorial_temp"
 file_name_field = File
 
 [WRITER]
 class = CsvSingleFile
 preserve_content_filenames = true
-; On Linux
 output_directory = "/tmp/miktutorial_output"
-; On Windows
-; output_directory = "c:\temp\mik_tutorial_output"
-; On Mac
-; output_directory = "/Users/mark/mik_tutorial_output"
+; Note that you will need to adjust the path to your system's php executable.
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
 ; During testing, we only want to create the MODS XML file.
 ; datastreams[] = "MODS"
@@ -89,6 +69,17 @@ metadatamanipulators[] = "FilterModsTopic|subject"
 
 [LOGGING]
 path_to_log = "/tmp/miktutorial_output/mik.log"
+```
+Values for `input_directory`, `output_directory`, and `path_to_log` will need to be compatible with your operating system. For example, on Windows they look like this:
+
+```
+; On Windows
+; temp_directory = "c:\temp\miktutorial_temp"
+```
+whereas on a Mac they look like this:
+```
+; On Mac
+; temp_directory = "/Users/mark/miktutorial_temp"
 ```
 
 ## Step 4: Test (--checkconfig and MODS.xml)
