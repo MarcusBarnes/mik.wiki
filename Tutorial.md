@@ -4,6 +4,15 @@ To do the tutorial, you will need a computer that has MIK [installed on it](http
 
 ## Getting ready
 
+Everything you need to create the Islandora import packages is included in the sample data zip: some images, some metadata, and the two MIK configuration files you will need (the mappings file and the .ini file):
+
+![MIK tutorial sample files](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_sample_data.png)
+
+To get ready to start the tutorial,
+
+1. Unzip the file
+2. copy the files that aren't images (tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv) into the same directory where MIK is installed.
+3. Edit tutorial_config.ini to define your input and output directories. We will cover this step in detail in Step 3, below.
 
 ## Step 1: Create your metadata CSV file
 
