@@ -1,5 +1,7 @@
 We have a set of images we want to create Islandora import packages for. Our metadata is in a CSV file.
 
+Download the sample images, metadata, and configuration files from here.
+
 Step 0: Create your metadata CSV file
 
 ```csv
