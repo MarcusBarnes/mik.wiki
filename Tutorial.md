@@ -4,11 +4,11 @@ To complete the tutorial, you will need a computer that has MIK [installed on it
 
 You will also need a text editor. Any decent editor will do (so, Windows Notepad is not a viable option). If you don't already have a text editor installed, check out [Atom](https://atom.io/). It's free, it works on all major operating systems, and it's easy to use.
 
-Finally, you will also need to know a little bit about Islandora. In particular, the tutorial below assumes that you know what Islandora objects are, and that you are familiar with some of the different types of Islandora objects, like Basic Image objects.
+And of course, you will also need to know a little bit about Islandora. In particular, the tutorial assumes that you know what Islandora objects are, and that you are familiar with at least one type of Islandora objects, Basic Image objects.
 
 ## Getting ready
 
-A zip file containing the sample images, metadata, and configuration files used in this tutorial can be downloaded [here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0). It contains everything you need to create the Islandora import packages. When you unzip it, its contents should look like this:
+The last thing you need to do is [download](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0) the sample data used in the tutorial. It contains everything you need to create the Islandora import packages: sample images, metadata, and configuration files. When you unzip it, its contents should look like this:
 
 ![MIK tutorial sample files](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_sample_data.png)
 
@@ -22,11 +22,11 @@ We will cover editing tutorial_config.ini file in detail in Step 3, below.
 
 ## One last thing before we begin
 
-Note that Step 1 ("Create your metadata CSV file") and Step 2 ("Create your mappings file") have already been done for you. You don't even need to edit those two files in order to proceed with the tutorial. We include the steps here to represent a typical MIK workflow, and to provide an overview of how those two files are structured. In real life, if you weren't using prepackaged content like that included in this tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections below, we'll describe what you *would* need to do if you were preparing your own content for use with MIK.
+Good news - Step 1 ("Create your metadata CSV file") and Step 2 ("Create your mappings file") have already been done for you. You don't even need to edit those two files in order to proceed with the tutorial. We include the steps here to represent a typical MIK workflow, and to provide an overview of how those two files are structured. If you weren't using prepackaged content like that included in this tutorial, you would need to complete those two steps. In the Step 1 and Step 2 sections below, we'll describe what you *would* need to do if you were preparing your own content for use with MIK.
 
 ## Step 1: Create your metadata CSV file
 
-Even though you don't need to edit tutorial_metadata.csv to complete this tutorial, it will be useful to note a few things about the CSV metadata files that MIK can take as input" 
+Even though you don't need to edit tutorial_metadata.csv to complete this tutorial, it may be useful to note a few things about the CSV metadata files that MIK can take as input:
 
 * The first row of the CSV file must contain column labels/headings. These are the "fields" of the metadata that MIK will convert to MODS.
 * All column headings must be unique, and the heading row cannot contain any empty cells.
@@ -73,7 +73,7 @@ null2,"<physicalDescription><digitalOrigin>born digital</digitalOrigin></physica
 
 Time for you to start editing a file.
 
-MIK uses a "toolchain", which is groups of MIK components that are brought together to convert a specific type of input (like CSV metadata) into a specific type of output (like import packages for Islandora Basic Image objects). A toolchain is defined in an MIK configuration file, also known as an .ini file since that's the format the files take. All the .ini file contains is groups of configuration settings for your toolchain. MIK configuration files can also contain some comment lines that begin with a semicolon (`;`). These lines are ignored by MIK and really only function as inline documentation within the .ini file. You can also comment out a line to disable a configuration setting.
+MIK uses a "toolchain", which is a group of MIK components that are brought together to convert a specific type of input (like CSV metadata) into a specific type of output (like import packages for Islandora Basic Image objects). A toolchain is defined in an MIK configuration file, also known as an .ini file since that's the format the files take. All the .ini file contains is groups of configuration settings for your toolchain. MIK configuration files can also contain some comment lines that begin with a semicolon (`;`). These lines are ignored by MIK and really only function as inline documentation within the .ini file. You can also comment out a line to disable a configuration setting.
 
 The .ini file below is the one that we'll be using in this tutorial. Even though this section is titled "Create and .ini file", you will only need to edit this one to run MIK, not create a new one. Specifically, you will need to change
 
@@ -190,7 +190,7 @@ php mik --config=tutorial_config.ini
 
 ## Step 6: Perform QA on packages
 
-It is very prudent to perform some quality assurance on the Islandora import packages before you import them into Islandora. At a minimum, you should:
+It is a very good idea to perform some quality assurance on the Islandora import packages before you import them into Islandora. At a minimum, you should:
 
 * open the problem_records.log file in your text editor to see if anything appears in it (it is normal for there to be a single line that indicates when MIK ran, etc.)
 * make sure there are no extra files or directories in the MIK output directory
