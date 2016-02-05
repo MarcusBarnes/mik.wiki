@@ -1,8 +1,8 @@
 This tutorial guides you through using MIK to create a set of Islandora basic image objects from metadata in a CSV file. When you finish the tutorial, you will be able to import the objects into Islandora.
 
-To do the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation).
+To complete the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation).
 
-You will also need a text editor. Any decent editor will do (which means Windows Notepad will not). If you don't already have a favourite text editor, check out [Atom](https://atom.io/). It's free, it works well on all major operating systems, and it's easy to use.
+You will also need a text editor. Any decent editor will do (so, Windows Notepad is not a viable option). If you don't already have a text editor installed, check out [Atom](https://atom.io/). It's free, it works on all major operating systems, and it's easy to use.
 
 Finally, you will also need to know a little bit about Islandora. In particular, the tutorial below assumes that you know what Islandora objects are, and that you are familiar with some of the different types of Islandora objects, like Basic Image objects.
 
@@ -24,12 +24,16 @@ We will cover editing tutorial_config.ini file in detail in Step 3, below.
 
 ## Step 1: Create your metadata CSV file
 
-* The first row of the CSV file contains column labels/headings.
-* All column headings must be unique, and the heading row cannot contain any empty headings.
-* By default, fields are separated by a comma, and enclosed in double quotation marks. However, you can specify other delimiters and terminator characters in the .ini file if you want.
-each record in the CSV file corresponds to one Islandora object
+Even though you don't need to edit tutorial_metadata.csv to complete this tutorial, it will be useful to note a few things about the CSV metadata files that MIK can take as input" 
+
+* The first row of the CSV file must contain column labels/headings. These are the "fields" of the metadata that MIK will convert to MODS.
+* All column headings must be unique, and the heading row cannot contain any empty cells.
+* By default, fields are separated by a comma, and enclosed in double quotation marks. However, you can specify other delimiters and enclosure characters in the .ini file if you want.
+* Each record in the CSV file corresponds to one Islandora object
 * One of the fields must contains a unique identifier for each row in the file. This field must be named in the [FETCHER] section's "record_key" configuration setting.
 * One of the fields contains the name of the file that is to be used in each of the created objects. This field must be named in the [FILE_GETTER] section's "file_name_field" configuration setting.
+
+tutorial_metadata.csv illustrates these attributes of CSV metadata files:
 
 ```csv
 Identifier,File,Title,Creator,Date taken,Subjects,Note
@@ -40,9 +44,11 @@ Identifier,File,Title,Creator,Date taken,Subjects,Note
 "image05","IMG_5083.JPG","Alcatraz Island","Jordan, Mark","2014-01-14","Alcatraz Federal Penitentiary; islands","Taken from Fisherman's Wharf, San Francisco."
 ```
 
+You can prepare your CSV metadata files in any application that can save data in a standard CSV format.
+
 ## Step 2: Create your mappings file
 
-The mapping file contains two columns. The one on the left identifies the field names in the "source" metadata record, and the one on the right defines the "target" XML snippet to hold the value of the corresponding source field. Some important things about the snippets:
+The mapping file contains two columns - in fact, it is also a CSV file. The column on the left identifies the field names in the "source" metadata record, and the column on the right defines the "target" MODS XML snippet that takes the value of the corresponding source field. Some important things about the snippets:
 
 * They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config=foo.ini --checkconfig=snippets` command. This command does not validate your snippets against a schema.
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS XML.
@@ -63,7 +69,9 @@ null2,"<physicalDescription><digitalOrigin>born digital</digitalOrigin></physica
 
 ## Step 3: Create an .ini file
 
-The MIK documentation describes "toolchains", which are groups of MIK components that are brought together to convert a specific type of input (like CSV metadata) into a specific type of output (like import packages for Islandora Basic Image objects). A toolchain is defined in an MIK configuration file, also known as an .ini file since that's the format the files take. All it contains are groups of configuration settings for your toolchain, and also some comment lines that begin with a semicolon (`;`). These lines are ignored by MIK and really only function as inline documentation within the .ini file.
+Time for you to start editing a file.
+
+MIK uses a "toolchain", which is groups of MIK components that are brought together to convert a specific type of input (like CSV metadata) into a specific type of output (like import packages for Islandora Basic Image objects). A toolchain is defined in an MIK configuration file, also known as an .ini file since that's the format the files take. All the .ini file contains is groups of configuration settings for your toolchain. MIK configuration files can also contain some comment lines that begin with a semicolon (`;`). These lines are ignored by MIK and really only function as inline documentation within the .ini file. You can also comment out a line to disable a configuration setting.
 
 The .ini file below is the one that we'll be using in this tutorial. Even though this section is titled "Create and .ini file", you will only need to edit this one to run MIK, not create a new one. Specifically, you will need to change
 
@@ -87,7 +95,7 @@ whereas on a Mac they look like this:
 temp_directory = "/Users/mark/miktutorial_temp"
 ```
 
-Here is the .ini file as it is provided in the tutorial sample data. Assuming that MIK is installed correctly on your computer, and that you have copied tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv into the same directory where MIK is installed, you should be able to run MIK after you have updated the .ini file with your own paths.
+Here is the .ini file as it is provided in the tutorial sample data. Assuming that MIK is installed correctly on your computer, and that you have copied tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv into the same directory where MIK is installed, you should be able to run MIK after you have updated tutorial_config.ini with your own paths.
 
 ```
 ; MIK configuration file for the MIK Tutorial.
