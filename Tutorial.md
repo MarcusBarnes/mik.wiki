@@ -63,15 +63,21 @@ null2,"<physicalDescription><digitalOrigin>born digital</digitalOrigin></physica
 
 ## Step 3: Create an .ini file
 
-The MIK documentation describes "toolchains", which are groups of MIK components that are brought together to convert a specific type of input (like CSV metadata) into a specific type of output (like import packages for Islandora Basic Image objects). A toolchain is defined in an MIK configuration file, also known as an .ini file since that's the format the files take. The .ini file below is the one that we'll be using in this tutorial. All it really contains are groups of configuration settings for your toolchain, and also some comment lines that begin with a semicolon (`;`). These lines are ignored by MIK and really only function as inline documentation within the .ini file.
+The MIK documentation describes "toolchains", which are groups of MIK components that are brought together to convert a specific type of input (like CSV metadata) into a specific type of output (like import packages for Islandora Basic Image objects). A toolchain is defined in an MIK configuration file, also known as an .ini file since that's the format the files take. All it contains are groups of configuration settings for your toolchain, and also some comment lines that begin with a semicolon (`;`). These lines are ignored by MIK and really only function as inline documentation within the .ini file.
 
-The only things you will need to modify in the .ini file are the paths to your input directory, your output directory, and your log file. Different operating systems define paths differently. The .ini file below contains paths Linux paths, which look like this:
+The .ini file below is the one that we'll be using in this tutorial. Even though this section is titled "Create and .ini file", you will only need to edit this one to run MIK, not create a new one. Specifically, you will need to change
+
+1. the path to your input directory,
+1. the path to your output directory,
+1. the path to your log file.
+
+Different operating systems define paths differently. The .ini file below contains paths Linux paths, which look like this:
 
 ```
 temp_directory = "/tmp/miktutorial_temp"
 ```
 
-The values for the `input_directory`, `output_directory`, and `path_to_log` settings will need to be compatible with your operating system. For example, on Windows they look like this:
+The values for the `input_directory`, `output_directory`, and `path_to_log` settings will need to be compatible with your operating system. For example, on Windows, paths look like this:
 
 ```
 temp_directory = "c:\temp\miktutorial_temp"
