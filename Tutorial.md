@@ -20,7 +20,7 @@ To get ready to start the tutorial,
 
 We will cover editing your .ini file in detail in Step 3, below.
 
-> Step 1 (Create your metadata CSV file) and Step 2 (Create your mappings file) have already been done for you. We include them here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content included in a tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections, we'll describe what you would need to do if you were preparing your own content for use with MIK.
+> Note that Step 1 (Create your metadata CSV file) and Step 2 (Create your mappings file) have already been done for you. We include them here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content included in a tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections, we'll describe what you would need to do if you were preparing your own content for use with MIK.
 
 ## Step 1: Create your metadata CSV file
 
@@ -35,6 +35,13 @@ Identifier,File,Title,Creator,Date taken,Subjects,Note
 
 
 ## Step 2: Create your mappings file
+
+The mapping file contains two columns. The one on the left identifies the field names in the "source" metadata record, and the one on the right defines the "target" XML snippet to hold the value of the corresponding source field. Some important things about the snippets:
+
+* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config=foo.ini --checkconfig=snippets` command. This command does not validate your snippets against a schema.
+* They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
+* The first row of your mapping file should not contain any column headings.
+* Snippets can contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your metadata has a Title field and its value is "Amsterdam waterfront" and Title is mapped to the MODS snippet `<titleInfo><title>%value%</title></titleInfo>`, the resulting MODS markup will look like `<titleInfo><title>Photograph of a dog</title></titleInfo>`.
 
 ```csv
 Title,"<titleInfo><title>%value%</title></titleInfo>"
