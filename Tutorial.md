@@ -1,6 +1,6 @@
 This tutorial guides you through using MIK to create a set of Islandora basic image objects from metadata in a CSV file. When you finish the tutorial, you will be able to import the objects into Islandora.
 
-To do the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation). A zip file containing the sample images, metadata, and configuration files used in the tutorial can be downloaded [here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0).
+To do the tutorial, you will need a computer that has MIK [installed on it](https://github.com/MarcusBarnes/mik/wiki/Installation).
 
 You will also need a text editor. Any decent editor will do (which means Windows Notepad will not). If you don't already have a favourite text editor, check out [Atom](https://atom.io/). It's free, it works well on all major operating systems, and it's easy to use.
 
@@ -8,7 +8,7 @@ Finally, you will also need to know a little bit about Islandora. In particular,
 
 ## Getting ready
 
-Everything you need to create the Islandora import packages is included in the sample data zip: some images, some metadata, and the two MIK configuration files you will need (the mappings file and the .ini file):
+A zip file containing the sample images, metadata, and configuration files used in this tutorial can be downloaded [here](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=0). It contains everything you need to create the Islandora import packages. When you unzip it, its contents should look like this:
 
 ![MIK tutorial sample files](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_sample_data.png)
 
@@ -171,7 +171,9 @@ Zip up the output from MIK. Be sure to remove the log files from the output dire
 
 ## Learning on your own
 
-* Modify the values in the metadata file (but for now, keep the same column structure) and rerun MIK. Open the XML files that MIK creates to see your values in the MODS.
+Now that you can run MIK and you know how to use its output, you may want to try some of the following activities.
+
+* Modify the values in the metadata file (but for now, keep the same column structure) and rerun MIK. Open the XML files in your text editor that MIK creates to see your values in the MODS.
 * Add a new field to the mappings file that will have the same value for all objects. For example, add the following line to the end of the file: `null3,"<accessCondition type=""use and reproduction"">Images are in the public domain.</accessCondition>"`
 * Add a new column to the CSV metadata file and populate it with different values for each image. Then add a mapping for the new field using the special `%value%` token so that your MODS will use the value of the new field for each image.
 
