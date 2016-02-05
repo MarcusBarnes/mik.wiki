@@ -20,7 +20,7 @@ To get ready to start the tutorial,
 
 We will cover editing tutorial_config.ini file in detail in Step 3, below.
 
-> Note that Step 1 ("Create your metadata CSV file") and Step 2 ("Create your mappings file") have already been done for you. You don't need to edit them to proceed with the tutorial. We include the steps here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content like that included in this tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections below, we'll describe what you *would* need to do if you were preparing your own content for use with MIK.
+> Note that Step 1 ("Create your metadata CSV file") and Step 2 ("Create your mappings file") have already been done for you. You don't need to edit those two files in order to proceed with the tutorial. We include the steps here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content like that included in this tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections below, we'll describe what you *would* need to do if you were preparing your own content for use with MIK.
 
 ## Step 1: Create your metadata CSV file
 
