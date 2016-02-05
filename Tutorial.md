@@ -20,7 +20,9 @@ To get ready to start the tutorial,
 
 We will cover editing tutorial_config.ini file in detail in Step 3, below.
 
-> Note that Step 1 ("Create your metadata CSV file") and Step 2 ("Create your mappings file") have already been done for you. You don't need to edit those two files in order to proceed with the tutorial. We include the steps here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content like that included in this tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections below, we'll describe what you *would* need to do if you were preparing your own content for use with MIK.
+## One last thing before we begin
+
+Note that Step 1 ("Create your metadata CSV file") and Step 2 ("Create your mappings file") have already been done for you. You don't even need to edit those two files in order to proceed with the tutorial. We include the steps here to represent a typical MIK workflow, and to provide an overview of how those two files are structured. In real life, if you weren't using prepackaged content like that included in this tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections below, we'll describe what you *would* need to do if you were preparing your own content for use with MIK.
 
 ## Step 1: Create your metadata CSV file
 
@@ -205,13 +207,17 @@ in its [WRITER] section (which it did unless you commented it out or removed it)
 
 ## Step 7: Load into Islandora
 
-Zip up the output from MIK. Be sure to remove the log files from the output directory first.
+The easiest way to load your content into Islandora is to zip it up and upload the resulting zip file using Islandora's web interface. When you create your zip file, make sure that your zip file contains only the output files and no subdirectories. Also note that you should move or delete all log files that MIK puts in the output directory before creating your zip file.
+
+Once you have your zip file, you can upload it by going to your collection in Islandora, then go to the 'Manage' tab, and then to the Collection subtab, where you will find "Batch Import Objects" link. This is where you upload your zip file.
 
 ![Importing images](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_batch_upload.png)
 
+If you import the basic image objects created throughout this tutorial, they will look something like this:
+
 ![Imported objects](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_imported_objects.png)
 
-## Learning on your own
+## Things to try on your own
 
 Now that you can run MIK and you know how to use its output, you may want to try some of the following activities.
 
