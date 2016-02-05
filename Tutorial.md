@@ -14,9 +14,9 @@ A zip file containing the sample images, metadata, and configuration files used 
 
 To get ready to start the tutorial,
 
-1. Unzip the file
-2. copy the files that aren't images (tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv) into the same directory where MIK is installed.
-3. Edit tutorial_config.ini to define your input and output directories.
+1. u,nzip the file
+2. copy the files that aren't images (tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv) into the same directory where MIK is installed, and
+3. edit tutorial_config.ini to define your input and output directories.
 
 We will cover editing your .ini file in detail in Step 3, below.
 
