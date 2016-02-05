@@ -24,6 +24,13 @@ We will cover editing your .ini file in detail in Step 3, below.
 
 ## Step 1: Create your metadata CSV file
 
+* The first row of the CSV file contains column labels/headings.
+* All column headings must be unique, and the heading row cannot contain any empty headings.
+* By default, fields are separated by a comma, and enclosed in double quotation marks. However, you can specify other delimiters and terminator characters in the .ini file if you want.
+each record in the CSV file corresponds to one Islandora object
+* One of the fields must contains a unique identifier for each row in the file. This field must be named in the [FETCHER] section's "record_key" configuration setting.
+* One of the fields contains the name of the file that is to be used in each of the created objects. This field must be named in the [FILE_GETTER] section's "file_name_field" configuration setting.
+
 ```csv
 Identifier,File,Title,Creator,Date taken,Subjects,Note
 "image01","IMG_1410.JPG","Small boats in Havana Harbour","Jordan, Mark","2015-03-08","Boats; water","Taken on vacation in Cuba."
@@ -39,7 +46,7 @@ Identifier,File,Title,Creator,Date taken,Subjects,Note
 The mapping file contains two columns. The one on the left identifies the field names in the "source" metadata record, and the one on the right defines the "target" XML snippet to hold the value of the corresponding source field. Some important things about the snippets:
 
 * They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config=foo.ini --checkconfig=snippets` command. This command does not validate your snippets against a schema.
-* They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
+* They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS XML.
 * The first row of your mapping file should not contain any column headings.
 * Snippets can contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your metadata has a Title field and its value is "Amsterdam waterfront" and Title is mapped to the MODS snippet `<titleInfo><title>%value%</title></titleInfo>`, the resulting MODS markup will look like `<titleInfo><title>Photograph of a dog</title></titleInfo>`.
 
