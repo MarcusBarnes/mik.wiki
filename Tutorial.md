@@ -14,13 +14,13 @@ A zip file containing the sample images, metadata, and configuration files used 
 
 To get ready to start the tutorial,
 
-1. u,nzip the file
+1. unzip the file
 2. copy the files that aren't images (tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv) into the same directory where MIK is installed, and
 3. edit tutorial_config.ini to define your input and output directories.
 
-We will cover editing your .ini file in detail in Step 3, below.
+We will cover editing tutorial_config.ini file in detail in Step 3, below.
 
-> Note that Step 1 (Create your metadata CSV file) and Step 2 (Create your mappings file) have already been done for you. We include them here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content included in a tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections, we'll describe what you would need to do if you were preparing your own content for use with MIK.
+> Note that Step 1 ("Create your metadata CSV file") and Step 2 ("Create your mappings file") have already been done for you. You don't need to edit them to proceed with the tutorial. We include the steps here to represent a typical MIK workflow. In real life, if you weren't using prepackaged content like that included in this tutorial, you would need to complete those steps. In the Step 1 and Step 2 sections below, we'll describe what you *would* need to do if you were preparing your own content for use with MIK.
 
 ## Step 1: Create your metadata CSV file
 
@@ -39,7 +39,6 @@ Identifier,File,Title,Creator,Date taken,Subjects,Note
 "image04","IMG_2958.JPG","Amsterdam waterfront","Jordan, Mark","2013-01-17",,"Amsterdam waterfront on an overcast day."
 "image05","IMG_5083.JPG","Alcatraz Island","Jordan, Mark","2014-01-14","Alcatraz Federal Penitentiary; islands","Taken from Fisherman's Wharf, San Francisco."
 ```
-
 
 ## Step 2: Create your mappings file
 
