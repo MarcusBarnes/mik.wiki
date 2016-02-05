@@ -13,5 +13,5 @@
   * [Manipulators](https://github.com/MarcusBarnes/mik/wiki/Manipulators)
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
-* Tutorial
+* [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
 * Extending MIK
