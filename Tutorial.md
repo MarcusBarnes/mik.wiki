@@ -28,7 +28,7 @@ We will cover editing your .ini file in detail in Step 3, below.
 Identifier,File,Title,Creator,Date taken,Subjects,Note
 "image01","IMG_1410.JPG","Small boats in Havana Harbour","Jordan, Mark","2015-03-08","Boats; water","Taken on vacation in Cuba."
 "image02","IMG_2549.JPG","Manhatten Island","Jordan, Mark","2015-09-13","Cityscapes","Taken from the ferry from downtown New York to Highlands, NJ. Weather was windy."
-"image03","IMG_2940.JPG","Jordan, Mark","Looking across Burrard Inlet","2011-08-01",,"View from Deep Cove to Burnaby Mountain. Simon Fraser University is visible on the top of the mountain in the distance."
+"image03","IMG_2940.JPG","Looking across Burrard Inlet","Jordan, Mark","2011-08-01",,"View from Deep Cove to Burnaby Mountain. Simon Fraser University is visible on the top of the mountain in the distance."
 "image04","IMG_2958.JPG","Amsterdam waterfront","Jordan, Mark","2013-01-17",,"Amsterdam waterfront on an overcast day."
 "image05","IMG_5083.JPG","Alcatraz Island","Jordan, Mark","2014-01-14","Alcatraz Federal Penitentiary; islands","Taken from Fisherman's Wharf, San Francisco."
 ```
@@ -62,11 +62,11 @@ temp_directory = "/tmp/miktutorial_temp"
 The values for the `input_directory`, `output_directory`, and `path_to_log` settings will need to be compatible with your operating system. For example, on Windows they look like this:
 
 ```
-; temp_directory = "c:\temp\miktutorial_temp"
+temp_directory = "c:\temp\miktutorial_temp"
 ```
 whereas on a Mac they look like this:
 ```
-; temp_directory = "/Users/mark/miktutorial_temp"
+temp_directory = "/Users/mark/miktutorial_temp"
 ```
 
 Here is the .ini file as it is provided in the tutorial sample data. Assuming that MIK is installed correctly on your computer, and that you have copied tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv into the same directory where MIK is installed, you should be able to run MIK after you have updated the .ini file with your own paths.
@@ -147,9 +147,8 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 ## Learning on your own
 
 * Modify the values in the metadata file (but for now, keep the same column structure) and rerun MIK. Open the XML files that MIK creates to see your values in the MODS.
-* Add a new field to the mappings file that will have the same value for all objects. For example, add the following line to the end of the file: `null2,"<accessCondition type=""use and reproduction"">Images are in the public domain.</accessCondition>"`
-*
-*
+* Add a new field to the mappings file that will have the same value for all objects. For example, add the following line to the end of the file: `null3,"<accessCondition type=""use and reproduction"">Images are in the public domain.</accessCondition>"`
+* Add a new column to the CSV metadata file and populate it with different values for each image. Then add a mapping for the new field using the special `%value%` token so that your MODS will use the value of the new field for each image.
 
 
 
