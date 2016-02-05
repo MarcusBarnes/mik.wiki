@@ -224,8 +224,7 @@ Now that you can run MIK and you know how to use its output, you may want to try
 * Modify the values in the metadata file (but for now, keep the same column structure) and rerun MIK. Open the XML files in your text editor that MIK creates to see your values in the MODS.
 * Add a new field to the mappings file that will have the same value for all objects. For example, add the following line to the end of the file: `null3,"<accessCondition type=""use and reproduction"">Images are in the public domain.</accessCondition>"`
 * Add a new column to the CSV metadata file and populate it with different values for each image. Then add a mapping for the new field using the special `%value%` token so that your MODS will use the value of the new field for each image.
-
-
+* Learn about some of MIK's plugins, called "manipulators". The [Random Set manipulator](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) is really useful for testing your configuration and your source content, and the [Piratize Abstract manipulator](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-PiratizeAbstract) converts abstracts in your MODS XML to pirate speak. Not that you'd really want to do that, but that manipulator illustrates a potentially useful feature of MIK (automate metadata enhancement) and, well, because pirate speak. 
 
 
 
