@@ -142,7 +142,11 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 
 ## Step 7: Load into Islandora
 
+Zip up the output from MIK. Be sure to remove the log files from the output directory first.
+
 ![Importing images](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_batch_upload.png)
+
+![Imported objects](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_imported_objects.png)
 
 ## Learning on your own
 
