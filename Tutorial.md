@@ -48,7 +48,7 @@ The mapping file contains two columns. The one on the left identifies the field 
 * They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config=foo.ini --checkconfig=snippets` command. This command does not validate your snippets against a schema.
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS XML.
 * The first row of your mapping file should not contain any column headings.
-* Snippets can contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your metadata has a Title field and its value is "Amsterdam waterfront" and Title is mapped to the MODS snippet `<titleInfo><title>%value%</title></titleInfo>`, the resulting MODS markup will look like `<titleInfo><title>Photograph of a dog</title></titleInfo>`.
+* Snippets can contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your metadata has a Title field and its value is "Amsterdam waterfront" and Title is mapped to the MODS snippet `<titleInfo><title>%value%</title></titleInfo>`, the resulting MODS markup will look like `<titleInfo><title>Amsterdam waterfront</title></titleInfo>`.
 
 ```csv
 Title,"<titleInfo><title>%value%</title></titleInfo>"
@@ -61,7 +61,6 @@ null0,"<genre authority=""marcgt"">picture</genre>"
 null1,"<typeOfResource>still image</typeOfResource>"
 null2,"<physicalDescription><digitalOrigin>born digital</digitalOrigin></physicalDescription>"
 ```
-
 
 ## Step 3: Create an .ini file
 
@@ -133,7 +132,6 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 1. In the [LOGGING] section, modify the value of "path_to_log" so that ...
 1. Save your file in the same directory in the MIK installation directory.
 
-
 ## Step 4: Test (--checkconfig and MODS.xml)
 
 ![Running MIK in checkconfig mode](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_command_checkconfig.png
@@ -145,26 +143,21 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 php mik --config=tutorial_config.ini --checkconfig=all
 ```
 
-
 ## Step 5: Run MIK and create packages
 
 ![Running MIK](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_command.png)
-
 
 ![MIK after finished running](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_command_output.png)
 
 ![Output after MIK finishes running](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_output_full.png)
 
-
 ![Output after log files have been deleted](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_output_clean.png)
-
 
 ### Activity: Create your Islandora import packages
 
 ```
 php mik --config=tutorial_config.ini
 ```
-
 
 ## Step 6: Perform QA on packages
 
