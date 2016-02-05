@@ -139,6 +139,12 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 ![Running MIK in checkconfig mode](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_command_checkconfig.png
 )
 
+### Activity: Test your configuration
+
+```
+php mik --config=tutorial_config.ini --checkconfig=all
+```
+
 
 ## Step 5: Run MIK and create packages
 
@@ -151,6 +157,14 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 
 
 ![Output after log files have been deleted](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_output_clean.png)
+
+
+### Activity: Create your Islandora import packages
+
+```
+php mik --config=tutorial_config.ini
+```
+
 
 ## Step 6: Perform QA on packages
 
