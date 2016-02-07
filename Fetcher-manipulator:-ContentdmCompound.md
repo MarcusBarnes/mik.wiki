@@ -1,5 +1,6 @@
 # Overview
 
+This fetcher manipulator that filters records based on the document type expressed in the CONTENTdm object's .cpd file's <type> element. Required for the [CONTENTdm Compound PDFs toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-compound-PDFs).
 
 # Toolchains
 
@@ -17,3 +18,4 @@ This manipulator takes a single parameter: one of Document, Document-PDF, Monogr
 
 # Functionality
 
+This fetcher manipulator inspects each CONTENTdm object's compound structure file and filters out all but the type of compound object specified in its sole parameter. Allowed values are listed in the "Parameters" section above.
