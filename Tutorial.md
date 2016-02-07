@@ -32,10 +32,10 @@ Even though you don't need to edit tutorial_metadata.csv to complete this tutori
 * All column headings must be unique, and the heading row cannot contain any empty cells.
 * By default, fields are separated by a comma, and enclosed in double quotation marks. However, you can specify other delimiters and enclosure characters in the .ini file if you want.
 * Each record in the CSV file corresponds to one Islandora object
-* One of the fields must contains a unique identifier for each row in the file. This field must be named in the [FETCHER] section's "record_key" configuration setting.
-* One of the fields contains the name of the file that is to be used in each of the created objects. This field must be named in the [FILE_GETTER] section's "file_name_field" configuration setting.
+* One of the fields must contains a unique identifier for each row in the file. This field must be named in the [FETCHER] section's "record_key" configuration setting. In our file, it's the first column, "Identifier".
+* One of the fields contains the name of the file that is to be used in each of the created objects. This field must be named in the [FILE_GETTER] section's "file_name_field" configuration setting. In our file, it's the second column, "File".
 
-tutorial_metadata.csv illustrates these attributes of CSV metadata files:
+tutorial_metadata.csv illustrates these requirements:
 
 ```csv
 Identifier,File,Title,Creator,Date taken,Subjects,Note
@@ -53,7 +53,7 @@ You can prepare your CSV metadata files in any application that can save data in
 The mapping file contains two columns - in fact, it is also a CSV file. The column on the left identifies the field names in the "source" metadata record, and the column on the right defines the "target" MODS XML snippet that takes the value of the corresponding source field. Some important things about the snippets:
 
 * They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config=foo.ini --checkconfig=snippets` command. This command does not validate your snippets against a schema.
-* They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS XML.
+* They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS XML. In plain English, they can only contain elements listed as "top-level" in the [MODS guidelines](https://www.loc.gov/standards/mods/userguide/generalapp.html), but the elements can include any child elements that MODS allows.
 * The first row of your mapping file should not contain any column headings.
 * Snippets can contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your metadata has a Title field and its value is "Amsterdam waterfront" and Title is mapped to the MODS snippet `<titleInfo><title>%value%</title></titleInfo>`, the resulting MODS markup will look like `<titleInfo><title>Amsterdam waterfront</title></titleInfo>`.
 
