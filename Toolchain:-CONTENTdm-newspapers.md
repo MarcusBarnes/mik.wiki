@@ -152,7 +152,6 @@ This section of the CSV toolchain's configuration file defines which manipulator
 [MANIPULATORS]
 ; fetchermanipulators[] = "RandomSet|2"
 fetchermanipulators[] = "SpecificSet|configs\ctimes_pointers.txt"
-filemanipulators[] = ThumbnailFromCDM
 metadatamanipulators[] = "FilterModsTopic|subject"
 metadatamanipulators[] = "AddContentdmData"
 metadatamanipulators[] = "AddUuidToMods"
