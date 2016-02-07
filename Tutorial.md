@@ -147,7 +147,7 @@ path_to_log = "/tmp/miktutorial_output/mik.log"
 
 ## Step 4: Test (--checkconfig and MODS.xml)
 
-Honestly, there's a lot that can go wrong here. MIK configuration files are a little complex.
+To be honest, there's a lot that can go wrong here. MIK .ini files are a little complex.
 
 While it is not absolutely necessary, you can (and in fact should) check your MIK configuration by running MIK and passing it the `--checkconfig` option in addition to telling it which .ini file to use. Running MIK with these two options looks like this:
 
@@ -162,7 +162,7 @@ As you can see, MIK provides some simple feedback indicating whether it encounte
 php mik --config=tutorial_config.ini --checkconfig=all
 ```
 
-## Step 5: Run MIK and create packages
+## Step 5: Run MIK to create your import packages
 
 If your configuration check didn't reveal any problems, you are ready to run MIK and generate your Islandora import packages:
 
@@ -176,7 +176,7 @@ If you look in the output directory indicated in MIK's message, you will see an 
 
 ![Output after MIK finishes running](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_output_full.png)
 
-This set of files is what you load into Islandora to create basic image objects. There is one thing you need to do before loading the files into Islandora, however: delete (or move) the log files (mik.log and problem_records.log) that MIK created. You don't want to load those into Islandora. After you delete or move the log files, the only things that should be in your output directory are image files, each with a corresponding XML file. 
+This set of files is what you load into Islandora to create basic image objects. There is one thing you need to do before loading the files into Islandora, however: move (don't delete) the log files mik.log and problem_records.log. You don't want to load those into Islandora. After you move the log files, the only things that should be in your output directory are image files, each with a corresponding XML file:
 
 ![Output after log files have been deleted](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_output_clean.png)
 
@@ -187,10 +187,11 @@ The XML files are MODS documents, which MIK has created from the original CSV me
 ```
 php mik --config=tutorial_config.ini
 ```
+If running MIK didn't cause any error messages to appear, and you see the message indicating where your packages are, you are done using MIK! The final two steps in the tutorial are less about MIK than about the content you created using MIK.
 
 ## Step 6: Perform QA on packages
 
-It is a very good idea to perform some quality assurance on the Islandora import packages before you import them into Islandora. At a minimum, you should:
+It is a very, very good idea to perform some quality assurance on the Islandora import packages before you import them into Islandora. At a minimum, you should:
 
 * open the problem_records.log file in your text editor to see if anything appears in it (it is normal for there to be a single line that indicates when MIK ran, etc.)
 * make sure there are no extra files or directories in the MIK output directory
@@ -205,7 +206,16 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php
 
 in its [WRITER] section (which it did unless you commented it out or removed it), MIK has already validated all of your MODS documents. Looking in the mik.log file will reveal whether any of the MODS files didn't validate.
 
-## Step 7: Load into Islandora
+### Activity: Open mik.log to make sure your MODS files validated
+
+Open mik.log in your text editor. You should see lines in it like
+
+```
+postwritehooks/validate_mods.php.INFO: MODS file validates {"MODS file":"/tmp/miktutorial_output/IMG_1410.xml"} []
+```
+If you see lines that indicate there was a problem, it is likely that the path to PHP defined in the post-write hook entry in your .ini file does not match the path to PHP on your computer. (@todo: create a cookbook entry on how to troubleshoot this and link it from here?)
+
+## Step 7: Load your packages into Islandora
 
 The easiest way to load your content into Islandora is to zip it up and upload the resulting zip file using Islandora's web interface. When you create your zip file, make sure that your zip file contains only the output files and no subdirectories. Also note that you should move or delete all log files that MIK puts in the output directory before creating your zip file.
 
@@ -216,6 +226,18 @@ Once you have your zip file, you can upload it by going to your collection in Is
 If you import the basic image objects created throughout this tutorial, they will look something like this:
 
 ![Imported objects](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_imported_objects.png)
+
+## That's it!
+
+To summarize what we've covered in this tutoial:
+
+1. Create your metadata CSV file
+1. Create your mappings file
+1. Create an .ini file
+1. Test our configuration
+1. Run MIK to create Islandora import packages
+1. Perform quality checks on the packages
+1. Import your packages into Islandora
 
 ## Things to try on your own
 
