@@ -221,6 +221,8 @@ The easiest way to load your content into Islandora is to zip it up and upload t
 
 Once you have your zip file, you can upload it by going to your collection in Islandora, then go to the 'Manage' tab, and then to the Collection subtab, where you will find "Batch Import Objects" link. This is where you upload your zip file.
 
+(In the screenshot below, I have used "mik" and "mik tutorial" for the Islandora collection name, zip file name, and Islandora namespace. That's just a coincidence. You can use whatever collection name, zip file name, and namespace you want. Note however that if you are importing the packages created during this tutorial, you do need to import the objects into a collection that allows the "Islandora Basic Image Content Model".) 
+
 ![Importing images](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_batch_upload.png)
 
 If you import the basic image objects created throughout this tutorial, they will look something like this:
