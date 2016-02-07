@@ -7,7 +7,7 @@
   * [Toolchains](https://github.com/MarcusBarnes/mik/wiki/Toolchains)
     * [CONTENTdm newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-newspapers)
     * [CONTENTdm single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-single-file-objects)
-    * CONTENTdm compound PDF documents
+    * [CONTENTdm compound PDF documents](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-compound-PDFs)
     * CONTENTdm books
     * [CSV single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects)
   * [Manipulators](https://github.com/MarcusBarnes/mik/wiki/Manipulators)
