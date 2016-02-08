@@ -73,7 +73,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 * ws_url: The full URL to your CONTENTdm server's web services API endpoint.
 * mapping_csv_path: The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
 * include_migrated_from_uri: If set to 'true', adds an `<identifier>` element to the object's MODS XML that indicates the source object's reference URL in CONTENTdm. An example of this element is `<identifier type="uri" invalid="yes" displayLabel="Migrated From">http://content.lib.sfu.ca/cdm/ref/collection/CT_1930-34/id/17583</identifier>`
-* repeatable_wrapper_elements:
+* repeatable_wrapper_elements: By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
 
 #### Example
 ```
