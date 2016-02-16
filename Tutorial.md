@@ -15,8 +15,10 @@ The last thing you need to do is [download](https://www.dropbox.com/s/30jeudn9cv
 To get ready to start the tutorial,
 
 1. unzip the file
-2. copy the files that aren't images (tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv) into the same directory where MIK is installed, and
-3. edit tutorial_config.ini to define your input and output directories.
+2. move (not copy) the files that aren't images (tutorial_config.ini, tutorial_mappings.csv, and tutorial_metadata.csv) into the same directory where MIK is installed
+3. edit tutorial_config.ini to define your output and input directories.
+
+The input directory will be the place where the image files that were in the zip file are located.
 
 We will cover editing tutorial_config.ini file in detail in Step 3, below.
 
@@ -77,7 +79,7 @@ MIK uses a "toolchain", which is a group of MIK components that are brought toge
 
 The .ini file below is the one that we'll be using in this tutorial. Even though this section is titled "Create and .ini file", you will only need to edit this one to run MIK, not create a new one. Specifically, you will need to change
 
-1. the path to your input directory,
+1. the path to your input directory (where the image files that were in the sample data zip file are),
 1. the path to your output directory,
 1. the path to your log file.
 
