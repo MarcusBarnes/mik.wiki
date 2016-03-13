@@ -108,7 +108,7 @@ input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
 ; Use an empty value for 'input_directories' option if you are retrieving your OBJ files from CONTENTdm.
 ; input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
 ; You can also set 'input_directories' to false, like this:
-input_directories = []
+; input_directories = []
 ```
 
 Note that if you are migrating objects from CONTENTdm that use "master" files stored on a local filesystem that you want to use as the Islandora objects' OBJ datastreams, you must enable and configure the [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator. If you are not using files on a local filesystem, you do not need to use this manipulator. [todo: add explanation of how to configure not using the manipulator.]
