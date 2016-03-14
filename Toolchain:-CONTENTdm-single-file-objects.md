@@ -91,7 +91,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 
 * class: Must be 'CdmSingleFile'.
 * input_directories:  A multivalued list of full paths to the directories where the content files are located. The files should be named as described in the "Preparing the content files" section above. Note that the more specific the paths in this option, the faster MIK will be; using multiple specific paths instead of a single high-level directory path here is recommended.
-  * Use an empty value for `input_directories` if you want this toolchain to retrieve the OBJ datastream file from CONTENTdm.
+  * Comment out, remove, or use an empty value for `input_directories` if you want this toolchain to retrieve the OBJ datastream file from CONTENTdm.
 * temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * ws_url: The full URL to your CONTENTdm server's web services API endpoint.
 * utils_url: The full URL to your CONTENTdm server's web "utilities" directory. More information is available in the API entries listed under the "CONTENTdm Website API Reference — utils" section of the [CONTENTdm API documentation](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference.en.html).
@@ -107,8 +107,7 @@ temp_directory = "/tmp/vanpunk_temp"
 input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
 ; Use an empty value for 'input_directories' option if you are retrieving your OBJ files from CONTENTdm.
 ; input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
-; You can also set 'input_directories' to false, like this:
-; input_directories = []
+; Or, comment out or remove the input_directories line.
 ```
 
 Note that if you are migrating objects from CONTENTdm that use "master" files stored on a local filesystem that you want to use as the Islandora objects' OBJ datastreams, you must enable and configure the [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator. If you are not using files on a local filesystem, you do not need to use this manipulator. [todo: add explanation of how to configure not using the manipulator.]
