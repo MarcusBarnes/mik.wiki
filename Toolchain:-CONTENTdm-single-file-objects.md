@@ -106,7 +106,7 @@ utils_url = "http://content.lib.sfu.ca/utils/"
 temp_directory = "/tmp/vanpunk_temp"
 input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
 ; Use an empty value for 'input_directories' option if you are retrieving your OBJ files from CONTENTdm.
-; input_directories[] = "/home/mark/Downloads/punk_poster_tiffs"
+; input_directories =
 ; Or, comment out or remove the input_directories line.
 ```
 
