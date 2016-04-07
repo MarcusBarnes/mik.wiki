@@ -18,7 +18,7 @@ metadatamanipulators[] = "NormalizeDate|Date|dateCreated"
 
 This manipulator takes two parameters:
 
-* The first parameter is the name of the date field in the raw metadata that you want to check for formatting. In the example above, that field is 'Date'.
+* The first parameter is the name of the date field in the raw metadata that you want to check for formatting. In the example above, that field is 'Date'. For CONTENTdm metadata, the field should usually be 'date'.
 * The second parameter is the name of the child of `<originInfo>` that you want to add the reformatted date to. In the example above, that element is `dateCreated`. Allowed child elements are `dateIssued`, `dateCreated`, `dateCaptured`, `dateValid`, `dateModified`, `copyrightDate`, and `dateOther`. The value of this parameter must correspond to the snippet in the entry for the source metadata date element in your mappings file.
 
 # Functionality
