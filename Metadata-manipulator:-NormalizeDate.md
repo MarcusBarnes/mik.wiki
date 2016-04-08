@@ -11,7 +11,7 @@ Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.) 
 To register this manipulator in your toolchain, add an entry similar to the following to the "[MANIPULATORS]" section of your .ini file:
 
 ```
-metadatamanipulators[] = "NormalizeDate|Date|dateCreated"
+metadatamanipulators[] = "NormalizeDate|Date|dateIssued"
 ```
 
 # Parameters
