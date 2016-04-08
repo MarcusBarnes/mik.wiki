@@ -11,16 +11,17 @@ Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.) 
 To register this manipulator in your toolchain, add an entry similar to the following to the "[MANIPULATORS]" section of your .ini file:
 
 ```
-metadatamanipulators[] = "NormalizeDate|Date|dateIssued"
+metadatamanipulators[] = "NormalizeDate|Date|dateIssued|m"
 ```
 
 # Parameters
 
-This manipulator takes two parameters:
+This manipulator takes three parameters:
 
-* The first parameter is the name of the date field in the raw metadata that you want to check for formatting. In the example above, that field is 'Date'. For CONTENTdm metadata, the field should usually be 'date' (lowercase d).
+* The first parameter (required) is the name of the date field in the raw metadata that you want to check for formatting. In the example above, that field is 'Date'. For CONTENTdm metadata, the field should usually be 'date' (lowercase d).
   * What does 'usually' mean? In CONTENTdm toolchains, the field is identified by its internal name, or in CONTENTdm jargon, 'nickname'. If the human-readable field name in CONTENTdm is 'Date', the nickname should be 'date'. Try this to see if it works. If it doesn't look at the raw metadata that is written to your toolchain's temp directory, or use a utility like [cdminspect](https://github.com/mjordan/cdminspect) to view all of the field nicknames for your collection.
-* The second parameter is the name of the child of `<originInfo>` that you want to add the reformatted date to. In the example above, that element is `dateCreated`. Allowed child elements are `dateIssued`, `dateCreated`, `dateCaptured`, `dateValid`, `dateModified`, `copyrightDate`, and `dateOther`. The value of this parameter must correspond to the snippet in the entry for the source metadata date element in your mappings file.
+* The second parameter (required) is the name of the child of `<originInfo>` that you want to add the reformatted date to. In the example above, that element is `dateCreated`. Allowed child elements are `dateIssued`, `dateCreated`, `dateCaptured`, `dateValid`, `dateModified`, `copyrightDate`, and `dateOther`. The value of this parameter must correspond to the snippet in the entry for the source metadata date element in your mappings file.
+* The third parameter (optional) takes the value 'm' to indicate that for date patterns that may be interpreted as either having the day first or the month first (e.g., 10/12/1978) the month is to be interpreted as the first part of the date value. The default (i.e., when the 'm' parameter is not included) is to interpret the first part of the date as the day. 
 
 # Functionality
 
