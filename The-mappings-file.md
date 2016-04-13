@@ -34,7 +34,7 @@ Subject,<subject><topic>%value%</topic></subject>
 Description,<abstract>%value%</abstract>
 Date,<originInfo><dateIssued>%value%</dateIssued></originInfo>
 Language,<language><languageTerm>%value%</languageTerm></language>
-Duration,<physicalDescription><extent>%value%><extent><physicalDescription
+Duration,<physicalDescription><extent>%value%><extent><physicalDescription>
 Rights,<accessCondition>%value%</accessCondition>
 Type,<genre>Interviews (Sound recordings)</genre>
 ```
@@ -48,7 +48,7 @@ Subject,<subject><topic>%value%</topic></subject>
 Description,<abstract>%value%</abstract>
 Date,"<keyDate=""yes""><originInfo><dateIssued encoding=""w3cdtf"" keyDate=""yes"">%value%</dateIssued></originInfo>"
 Language,"<language><languageTerm type=""code"" authority=""iso639-2b"">%value%</languageTerm></language>"
-Duration,<physicalDescription><extent>%value%><extent><physicalDescription
+Duration,<physicalDescription><extent>%value%><extent><physicalDescription>
 Rights,"<accessCondition type=""use and reproduction"">%value%</accessCondition>"
 Type,"<genre authority=""lcsh"">Interviews (Sound recordings)</genre>"
 Type of resource,<typeOfResource>sound recording-nonmusical</typeOfResource>
@@ -96,3 +96,20 @@ null3,<identifier type="uuid"/>
 The first two rows in the mappings file will add the `<accessCondition>` and `<note type="additional physical form">` elements to the MODS file included in each ingest package. Some metadata manipulators use the null mappings to define a template used in adding dynamically generated values (like [UUIDs](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)) to MODS documents; the third row in the example above illustrates this.
 
 The markup created by mapping from null source elements cannot contain the special `%value` placeholder used in other mappings - the markup is the same for every XML file. If you want to modify the markup based on some property of the object being created, you will need to use a metadata manipulator.
+
+### Comments in mappings files
+
+MIK ignores any row in a mappings file that starts with a hash mark (`#`). For example, in the following mappings file:
+
+```csv
+Title,<titleInfo><title>%value%</title></titleInfo>
+Creator,<name><namePart>%value%</namePart></name>
+Subject,<subject><topic>%value%</topic></subject>
+Description,<abstract>%value%</abstract>
+Date,<originInfo><dateIssued>%value%</dateIssued></originInfo>
+Language,<language><languageTerm>%value%</languageTerm></language>
+# Duration,<physicalDescription><extent>%value%><extent><physicalDescription>
+Rights,<accessCondition>%value%</accessCondition>
+Type,<genre>Interviews (Sound recordings)</genre>
+```
+the Duration mapping is ignored. This might be useful if you want to add comments to a mappings file, or temporarily remove a row while debugging or testing.
