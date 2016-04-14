@@ -94,7 +94,8 @@ You can stuff whatever you want in an `<extension>` element as long as it's XML.
   </subject>
 </mods>
 ```
+To include this data in our MODS, we used the [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData) metadata manipulator.
 
-As an added bonus, the XML elements you put within `<extension>` can be used in Islandora Solr metadata displays and advanced search forms. 
+As an added bonus, the XML elements you put within `<extension>` can be used in Islandora Solr metadata displays and advanced search forms.
 
 [Cookbook table of contents](The-MIK-Cookbook)
