@@ -12,6 +12,7 @@
 * [Calling an external service to improve your metadata](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Calling-an-external-service-to-improve-your-metadata)
 * [Analyzing the values in a CONTENTdm collection's fields to prepare for using metadata manipulators](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators)
 * [Troubleshooting common problems with mappings files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Troubleshooting-common-problems-with-mappings-files)
+* [Mapping data to MODS that doesn't map nicely]
 
 ## Creating Islandora derivatives using MIK
 
