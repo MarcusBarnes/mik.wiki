@@ -14,7 +14,7 @@ Requirements of the CSV file used as the input for this toolchain are that
 * one of the fields contains the name of the Directory where the issue's page files are located (which columns is defined in the [FILE_GETTER] section's "file_name_field" configuration  setting, as described below).
 
 
-Sample metadata CSV file:
+Sample metadata CSV file, each row describing a single newspaper issue:
 
 ```
 Identifier,Directory,Issue Title,Date
