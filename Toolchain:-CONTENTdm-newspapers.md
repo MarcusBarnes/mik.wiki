@@ -1,6 +1,6 @@
 ## Overview
 
-This toolchain allows the creation of Islandora import packages consisting of newspaper issues. The resulting Islandora import packages can then be ingested into Islandora using the [Islandora Nerwspaper Batch](https://github.com/Islandora/islandora_newspaper_batch) module.
+This toolchain allows the creation of Islandora import packages consisting of newspaper issues by retrieving issue metadata and content files directly from CONTENTdm. This content can then be merged with master images for the newspaper pages. The resulting Islandora import packages can then be ingested into Islandora using the [Islandora Nerwspaper Batch](https://github.com/Islandora/islandora_newspaper_batch) module.
 
 This toolchain can be configured so that all the datasteams other than page-level OBJ files are retrieved from CONTENTdm. The Islandora Newspaper Batch module will load files in the page-level directories that have names that correspond to datastream IDs. This, in combination with enabling Islandora's "Defer derivative generation during ingest" setting, can speed ingestion of newspaper content substantially.
 
