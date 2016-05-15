@@ -1,6 +1,8 @@
-Metadata mappings must contain a mapping to the MODS `<dateIssued>` element, which will contain the issue's data of publication:
+Metadata mappings for all toolchains that create newspaper content model output to be ingested into Islandora must contain a mapping to the MODS `<dateIssued>` element, which will contain the issue's data of publication:
 
+```
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
+```
 
 
 Input directory should contain master files for a single newspaper.
