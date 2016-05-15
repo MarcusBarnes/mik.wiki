@@ -1,8 +1,74 @@
+Sample .ini file
+
+```
+; MIK configuration file for generating Islandora newspaper ingest packages
+; from a CSV metadata file and locally stored TIFFs.
+
+[CONFIG]
+config_id = CSVNewspapersTest
+last_updated_on = "2016-05-14"
+last_update_by = "mjordan@sfu.ca"
+
+[FETCHER]
+class = Csv
+input_file = '/home/mark/Downloads/non_cdm_newspaper_samples.csv'
+temp_directory = "/tmp/csv_newspapers_temp"
+record_key = Identifier
+
+[METADATA_PARSER]
+class = mods\CsvToMods
+mapping_csv_path = 'csv_newspapers_test_mappings.csv'
+temp_directory = "/tmp/csv_newspapers_temp"
+
+[FILE_GETTER]
+class = CsvNewspapers
+temp_directory = "/tmp/csv_newspapers_temp"
+// input_directory = "/home/mark/Downloads/non_cdm_newspaper_samples/berliner"
+input_directory = "/home/mark/Downloads/flat"
+file_name_field = Directory
+
+[WRITER]
+class = CsvNewspapers
+output_directory = "/tmp/csv_newspapers_output"
+metadata_filename = MODS.xml
+; datasteams[] = MODS
+
+[MANIPULATORS]
+metadatamanipulators[] = "FilterModsTopic|subject"
+
+[LOGGING]
+path_to_log = "/tmp/csv_newspapers_output/mik.log"
+path_to_manipulator_log = "/tmp/csv_newspapers_output/mik_manipulator.log"
+```
+
+Sample mappings file:
+
+```
+"Title","<titleInfo><title>%value%</title></titleInfo>",   
+"Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
+"Publisher","<originInfo><publisher>%value%</publisher></originInfo>",
+"null0","<accessCondition type='use and reproduction'>%value%</accessCondition>",
+"null1","<genre authority='lcgft'>newspapers</genre>",
+"Identifier","<identifier type='local'>%value%</identifier>",
+"null2","<typeOfResource>text</typeOfResource>",
+```
+
+Sample metadata CSV file (2 rows only):
+
+```
+Identifier,Directory,Title,Publisher,Date,Subjects
+B0001,1883-04-05,"Berliner, April 5, 1883","Berliner Inc.",1883-04-05,"Newspapers -- Canada;Newspapers -- Ontario"
+B0002,1883-04-12,"Berliner, April 12, 1883","Berliner Inc.",1883-04-12,"Newspapers -- Canada;Newspapers -- Ontario"
+```
+
+
+
 Metadata mappings for all toolchains that create newspaper content model output to be ingested into Islandora must contain a mapping to the MODS `<dateIssued>` element, which will contain the issue's data of publication:
 
 ```
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
 ```
+
 
 
 Input directory should contain master files for a single newspaper.
