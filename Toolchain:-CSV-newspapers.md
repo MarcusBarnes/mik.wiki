@@ -9,10 +9,10 @@ Sample metadata CSV file:
 
 ```
 Identifier,Directory,Issue Title,Date
-np-NL-0001,1883-04-05,"New Londoner, April 5, 1883",1883-04-05
-np-NL-0002,1883-04-12,"New Londoner, April 12, 1883",1883-04-12
-np-NL-0003,1883-04-19,"New Londoner, April 19, 1883",1883-04-19
-np-NL-0004,1883-04-26,"New Londoner, April 26, 1883",1883-04-26
+NL0001,1883-04-05,"New Londoner, April 5, 1883",1883-04-05
+NL0002,1883-04-12,"New Londoner, April 12, 1883",1883-04-12
+NL0003,1883-04-19,"New Londoner, April 19, 1883",1883-04-19
+NL0004,1883-04-26,"New Londoner, April 26, 1883",1883-04-26
 ```
 
 Sample mappings file:
@@ -22,7 +22,7 @@ Sample mappings file:
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
 "Publisher","<originInfo><publisher>Heatley & Sons</publisher></originInfo>",
 "Identifier","<identifier type='local'>%value%</identifier>",
-"null0","<accessCondition type='use and reproduction'>Public domain.</accessCondition>",
+"null0","<accessCondition type='use and reproduction'>Public domain</accessCondition>",
 "null1","<genre authority='lcgft'>newspapers</genre>",
 "null2","<typeOfResource>text</typeOfResource>",
 "null3",<subject authority='lcsh'><geographic>Toronto (Ont.)--Newspapers</geographic></subject>",
@@ -41,7 +41,7 @@ The input directory must contain master files for a single newspaper.
 
 Allowed extensions for page files are 'tiff', 'tif', or 'jp2'.
 
-Each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separate (-) segment of the filename. Leading zeros in page numbers are stripped. For example, two different types of page filename that follow this pattern are:
+Each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separated segment of the filename. Leading zeros in page numbers are stripped. For example, two different types of page filename that follow this pattern are:
 
 ```
 1910-01-01
@@ -57,7 +57,7 @@ and
 Both issue-level directories are valid since:
 
 * The issue's content is in a directory named using the issue publication date in yyyy-mm-dd format,
-* the segments of the page filenames are separated by hyphens, and
+* the segments of the page filenames are separated by hyphens (-), and
 * the last segment of each filename contains the page number.
 
 The issue-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting). A flat arrangement of issue-level directories is allowed, as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Examples of valid issue-level directories (page files are not shown) are:
@@ -120,6 +120,7 @@ last_update_by = "mj"
 class = Csv
 input_file = '/home/mark/Downloads/non_cdm_newspaper_samples.csv'
 temp_directory = "/tmp/csv_newspapers_temp"
+; The column heading in the CSV file that contains the name of the unique ID for each row.
 record_key = Identifier
 
 [METADATA_PARSER]
