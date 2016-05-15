@@ -38,7 +38,7 @@ Input directory should contain master files for a single newspaper.
 
 Page files have extensions 'tiff', 'tif', or 'jp2'.
 
-Issue content (page files) must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be used in the filename so that it is separated from the rest of the filename by a dash (-). The issue-level directories do not need to be arranged in any particular order, but they do need within the same top-level directory. A flat arrangement of issue-level directories is OK as is a hierarchical one, as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Leading zeros in page numbers are stripped.
+Each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separate segment of the filename, separated from the rest of the filename by a hyphen (-) and is the final segment of the page filename. For example, two different types of page filename following this pattern are:
 
 ```
 1910-01-01
@@ -50,6 +50,52 @@ or
 1910-01-01
   1910-01-01-01.tif
   1910-01-01-02.tif
+```
+Both are valid since:
+
+* The issue's content is in a directory named using the issue publication date in yyyy-mm-dd format,
+* the segments of the page filenames are separated by hyphens, and
+* the last segment of each filename contains the page number.
+
+The issue-level directories do not need to be arranged in any particular order, but they do need within the same top-level directory. A flat arrangement of issue-level directories is OK as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Leading zeros in page numbers are stripped.
+
+Hierarchical:
+```
+.
+├── 1883
+│   ├── 1883-04
+│   │   ├── 1883-04-05
+│   │   ├── 1883-04-12
+│   │   ├── 1883-04-19
+│   │   └── 1883-04-26
+│   └── 1883-05
+│       ├── 1883-05-03
+│       ├── 1883-05-10
+│       └── 1883-05-17
+└── 1884
+    ├── 1884-01
+    │   ├── 1884-01-03
+    │   ├── 1884-01-10
+    │   ├── 1884-01-17
+    │   ├── 1884-01-24
+    │   └── 1884-01-31
+    └── 1884-02
+        ├── 1884-02-07
+        ├── 1884-02-14
+        ├── 1884-02-21
+        └── 1884-02-28
+```
+
+Flat:
+
+```
+.
+├── 1884-01-17
+├── 1884-01-24
+├── 1884-01-31
+├── 1884-02-14
+├── 1884-02-21
+└── 1884-02-28
 ```
 
 ## Preparing the configuration file
