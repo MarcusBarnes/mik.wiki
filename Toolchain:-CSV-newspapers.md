@@ -34,30 +34,30 @@ Metadata mappings for all toolchains that create newspaper content model output 
 
 ## Preparing the master page images
 
-Input directory should contain master files for a single newspaper.
+The input directory must contain master files for a single newspaper.
 
-Page files have extensions 'tiff', 'tif', or 'jp2'.
+Allowed extensions for page files are 'tiff', 'tif', or 'jp2'.
 
-Each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separate segment of the filename, separated from the rest of the filename by a hyphen (-) and is the final segment of the page filename. For example, two different types of page filename following this pattern are:
+Each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separate (-) segment of the filename. Leading zeros in page numbers are stripped. For example, two different types of page filename that follow this pattern are:
 
 ```
 1910-01-01
   page-01.tif
   page-02.tif
 ```
-or 
+and
 ```
 1910-01-01
   1910-01-01-01.tif
   1910-01-01-02.tif
 ```
-Both are valid since:
+Both issue-level directories are valid since:
 
 * The issue's content is in a directory named using the issue publication date in yyyy-mm-dd format,
 * the segments of the page filenames are separated by hyphens, and
 * the last segment of each filename contains the page number.
 
-The issue-level directories do not need to be arranged in any particular order, but they do need within the same top-level directory. A flat arrangement of issue-level directories is OK as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Leading zeros in page numbers are stripped.
+The issue-level directories do not need to be arranged in any particular way, but they do need within the same top-level directory. A flat arrangement of issue-level directories is OK as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Examples of valid issue-level directories (page files are not shown) are:
 
 Hierarchical:
 ```
@@ -109,7 +109,7 @@ Sample .ini file
 [CONFIG]
 config_id = CSVNewspapersTest
 last_updated_on = "2016-05-14"
-last_update_by = "mjordan@sfu.ca"
+last_update_by = "mj"
 
 [FETCHER]
 class = Csv
@@ -125,12 +125,14 @@ temp_directory = "/tmp/csv_newspapers_temp"
 [FILE_GETTER]
 class = CsvNewspapers
 temp_directory = "/tmp/csv_newspapers_temp"
-// input_directory = "/home/mark/Downloads/non_cdm_newspaper_samples"
+input_directory = "/home/mark/Downloads/non_cdm_newspaper_samples"
+; The column heading in the CSV file that contains the name of the directory where the page files for the issue are.
 file_name_field = Directory
 
 [WRITER]
 class = CsvNewspapers
 output_directory = "/tmp/csv_newspapers_output"
+; Must be MODS.xml
 metadata_filename = MODS.xml
 ; datastreams[] = MODS
 
@@ -141,9 +143,6 @@ metadatamanipulators[] = "FilterModsTopic|subject"
 path_to_log = "/tmp/csv_newspapers_output/mik.log"
 path_to_manipulator_log = "/tmp/csv_newspapers_output/mik_manipulator.log"
 ```
-
-
-
 
 ## Creating page-level MODS.xml files
 
