@@ -5,24 +5,27 @@ This toolchain allows the creation of Islandora import packages consisting of ne
 ## Preparing the metadata
 
 
-Sample metadata CSV file (2 rows only):
+Sample metadata CSV file:
 
 ```
-Identifier,Directory,Title,Publisher,Date,Subjects
-B0001,1883-04-05,"New Londoner, April 5, 1883","Heatley & Sons",1883-04-05,"Newspapers -- Canada;Newspapers -- Ontario"
-B0002,1883-04-12,"New Londoner, April 12, 1883","Heatley & Sons",1883-04-12,"Newspapers -- Canada;Newspapers -- Ontario"
+Identifier,Directory,Issue Title,Date
+np-NL-0001,1883-04-05,"New Londoner, April 5, 1883",1883-04-05
+np-NL-0002,1883-04-12,"New Londoner, April 12, 1883",1883-04-12
+np-NL-0003,1883-04-19,"New Londoner, April 19, 1883",1883-04-19
+np-NL-0004,1883-04-26,"New Londoner, April 26, 1883",1883-04-26
 ```
 
 Sample mappings file:
 
 ```
-"Title","<titleInfo><title>%value%</title></titleInfo>",   
+"Issue Title","<titleInfo><title>%value%</title></titleInfo>",   
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
-"Publisher","<originInfo><publisher>%value%</publisher></originInfo>",
-"null0","<accessCondition type='use and reproduction'>%value%</accessCondition>",
-"null1","<genre authority='lcgft'>newspapers</genre>",
+"Publisher","<originInfo><publisher>Heatley & Sons</publisher></originInfo>",
 "Identifier","<identifier type='local'>%value%</identifier>",
+"null0","<accessCondition type='use and reproduction'>Public domain.</accessCondition>",
+"null1","<genre authority='lcgft'>newspapers</genre>",
 "null2","<typeOfResource>text</typeOfResource>",
+"null3",<subject authority='lcsh'><geographic>Toronto (Ont.)--Newspapers</geographic></subject>",
 ```
 
 Metadata mappings for all toolchains that create newspaper content model output to be ingested into Islandora must contain a mapping to the MODS `<dateIssued>` element, which will contain the issue's data of publication:
@@ -57,11 +60,11 @@ Both issue-level directories are valid since:
 * the segments of the page filenames are separated by hyphens, and
 * the last segment of each filename contains the page number.
 
-The issue-level directories do not need to be arranged in any particular way, but they do need within the same top-level directory. A flat arrangement of issue-level directories is OK as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Examples of valid issue-level directories (page files are not shown) are:
+The issue-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting). A flat arrangement of issue-level directories is allowed, as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Examples of valid issue-level directories (page files are not shown) are:
 
 Hierarchical:
 ```
-.
+input_directory
 ├── 1883
 │   ├── 1883-04
 │   │   ├── 1883-04-05
@@ -89,9 +92,11 @@ Hierarchical:
 Flat:
 
 ```
-.
-├── 1884-01-17
-├── 1884-01-24
+input_directory
+├── 1883-04-05
+├── 1883-04-12
+├── 1883-05-03
+├── 1883-05-10
 ├── 1884-01-31
 ├── 1884-02-14
 ├── 1884-02-21
