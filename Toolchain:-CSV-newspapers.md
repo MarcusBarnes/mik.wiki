@@ -29,3 +29,10 @@ Option to create page-level MODS files, the purpose of which is to provide a des
 "Title","<titleInfo><title>%value%</title></titleInfo>",
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
 ```
+
+Generation of page-level MODS.xml files is enabled by default. To disable it, add the following entry to your .ini file:
+
+```
+[WRITER]
+generate_page_modsxml = false
+```
