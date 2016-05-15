@@ -4,6 +4,15 @@ This toolchain allows the creation of Islandora import packages consisting of ne
 
 ## Preparing the metadata
 
+Requirements of the CSV file used as the input for this toolchain are that
+
+* the first row of the CSV file contains column labels/headings
+  * all column headings must be unique, and the heading row cannot contain any empty headings
+* the records are separated by a single type of field delimiter (as defined in the [FETCHER] section's "field_delimiter" configuration setting, as described below)
+* each record in the CSV file corresponds to one newspaper issue
+* one of the fields contains a unique identifier for each row in the file (in the [FETCHER] section's "record_key" configuration  setting, as described below), and
+* one of the fields contains the name of the Directory where the issue's page files are located (which columns is defined in the [FILE_GETTER] section's "file_name_field" configuration  setting, as described below).
+
 
 Sample metadata CSV file:
 
