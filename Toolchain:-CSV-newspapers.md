@@ -1,3 +1,8 @@
+Metadata mappings must contain a mapping to the MODS `<dateIssued>` element, which will contain the issue's data of publication:
+
+"Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
+
+
 Input directory should contain master files for a single newspaper.
 
 Page files have extensions 'tiff', 'tif', or 'jp2'.
@@ -14,4 +19,11 @@ or
 1910-01-01
   1910-01-01-01.tif
   1910-01-01-02.tif
+```
+
+Option to create page-level MODS files, the purpose of which is to provide a descriptive title for each page and also to provide a `<dataIssued>` value to be used in searches. The creation of page-level MODS documents assumes that the parent (i.e., issue) MODS contains a `<titleInfo><title>` element and a `<originInfo><dateIssued>` element, e.g.:
+
+```
+"Title","<titleInfo><title>%value%</title></titleInfo>",
+"Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
 ```
