@@ -9,8 +9,8 @@ Sample metadata CSV file (2 rows only):
 
 ```
 Identifier,Directory,Title,Publisher,Date,Subjects
-B0001,1883-04-05,"Berliner, April 5, 1883","Berliner Inc.",1883-04-05,"Newspapers -- Canada;Newspapers -- Ontario"
-B0002,1883-04-12,"Berliner, April 12, 1883","Berliner Inc.",1883-04-12,"Newspapers -- Canada;Newspapers -- Ontario"
+B0001,1883-04-05,"The New Londoner, April 5, 1883","Heatley & Sons",1883-04-05,"Newspapers -- Canada;Newspapers -- Ontario"
+B0002,1883-04-12,"The New Londoner, April 12, 1883","Heatley & Sons",1883-04-12,"Newspapers -- Canada;Newspapers -- Ontario"
 ```
 
 Sample mappings file:
