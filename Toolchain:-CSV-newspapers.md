@@ -79,15 +79,14 @@ temp_directory = "/tmp/csv_newspapers_temp"
 [FILE_GETTER]
 class = CsvNewspapers
 temp_directory = "/tmp/csv_newspapers_temp"
-// input_directory = "/home/mark/Downloads/non_cdm_newspaper_samples/berliner"
-input_directory = "/home/mark/Downloads/flat"
+// input_directory = "/home/mark/Downloads/non_cdm_newspaper_samples"
 file_name_field = Directory
 
 [WRITER]
 class = CsvNewspapers
 output_directory = "/tmp/csv_newspapers_output"
 metadata_filename = MODS.xml
-; datasteams[] = MODS
+; datastreams[] = MODS
 
 [MANIPULATORS]
 metadatamanipulators[] = "FilterModsTopic|subject"
