@@ -2,7 +2,7 @@
 
 This toolchain allows the creation of Islandora import packages consisting of a single object file (image, PDF, video file, audio file, etc.), where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The resulting Islandora import packages can then be ingested into Islandora using the standard [Islandora Batch](https://github.com/Islandora/islandora_batch) module.
 
-The only restrictions on the CSV file used as the input for this toolchain are that
+Requirements of the CSV file used as the input for this toolchain are that
 
 * the first row of the CSV file contains column labels/headings
   * all column headings must be unique, and the heading row cannot contain any empty headings
