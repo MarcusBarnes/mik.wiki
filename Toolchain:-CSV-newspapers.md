@@ -9,8 +9,8 @@ Sample metadata CSV file (2 rows only):
 
 ```
 Identifier,Directory,Title,Publisher,Date,Subjects
-B0001,1883-04-05,"The New Londoner, April 5, 1883","Heatley & Sons",1883-04-05,"Newspapers -- Canada;Newspapers -- Ontario"
-B0002,1883-04-12,"The New Londoner, April 12, 1883","Heatley & Sons",1883-04-12,"Newspapers -- Canada;Newspapers -- Ontario"
+B0001,1883-04-05,"New Londoner, April 5, 1883","Heatley & Sons",1883-04-05,"Newspapers -- Canada;Newspapers -- Ontario"
+B0002,1883-04-12,"New Londoner, April 12, 1883","Heatley & Sons",1883-04-12,"Newspapers -- Canada;Newspapers -- Ontario"
 ```
 
 Sample mappings file:
@@ -147,11 +147,25 @@ path_to_manipulator_log = "/tmp/csv_newspapers_output/mik_manipulator.log"
 
 ## Creating page-level MODS.xml files
 
-Option to create page-level MODS files, the purpose of which is to provide a descriptive title for each page and also to provide a `<dataIssued>` value to be used in searches. The creation of page-level MODS documents assumes that the parent (i.e., issue) MODS contains a `<titleInfo><title>` element and a `<originInfo><dateIssued>` element, e.g.:
+The CSV metadata file contains rows describing issues, not pages. However, MIK provides and option to generate page-level MODS files, the purpose of which is to provide a descriptive title for each page and also to provide a `<dataIssued>` value to be used in searches. These page-level MODS files combine metadata from the parent issue with the page's specific page number. Specifically, MIK assumes that the parent (i.e., issue) MODS contains a `<titleInfo><title>` element and a `<originInfo><dateIssued>` element, e.g.:
 
 ```
 "Title","<titleInfo><title>%value%</title></titleInfo>",
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
+```
+
+A sample page-level MODS.xml file generated using this option is:
+
+```xml
+<?xml version="1.0"?>
+<mods xmlns="http://www.loc.gov/mods/v3" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <titleInfo>
+    <title>New Londoner, February 28, 1884, page 1</title>
+  </titleInfo>
+  <originInfo>
+    <dateIssued encoding="w3cdtf">1884-02-28</dateIssued>
+  </originInfo>
+</mods>
 ```
 
 Generation of page-level MODS.xml files is enabled by default. To disable it, add the following entry to your .ini file:
