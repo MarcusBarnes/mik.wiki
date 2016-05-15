@@ -71,7 +71,7 @@ Both issue-level directories are valid since:
 
 The issue-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting). A flat arrangement of issue-level directories is allowed, as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Examples of valid issue-level directories (page files are not shown) are:
 
-Hierarchical:
+Hierarchical, with issue-level directories organized by year, then month:
 ```
 input_directory
 ├── 1883
@@ -98,7 +98,7 @@ input_directory
         └── 1884-02-28
 ```
 
-Flat:
+Flat, with issue-level directories all in one directory:
 
 ```
 input_directory
