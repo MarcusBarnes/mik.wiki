@@ -220,6 +220,7 @@ fetchermanipulators[] = "SpecificSet|newspapers.txt"
 metadatamanipulators[] = "FilterModsTopic|subject"
 metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddCsvData"
+```
 
 ### The LOGGING section
 This section of the CSV toolchain's configuration file contains the following entries:
