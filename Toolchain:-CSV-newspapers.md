@@ -8,13 +8,12 @@ Requirements of the CSV file used as the input for this toolchain are that
 
 * the first row of the CSV file contains column labels/headings
   * all column headings must be unique, and the heading row cannot contain any empty headings
-* the records are separated by a single type of field delimiter (as defined in the [FETCHER] section's "field_delimiter" configuration setting, as described below)
+* the records are separated by a single type of field delimiter (the record separator is defined in the [FETCHER] section's "field_delimiter" configuration setting, as described below)
 * each record in the CSV file corresponds to one newspaper issue
-* one of the fields contains a unique identifier for each row in the file (in the [FETCHER] section's "record_key" configuration  setting, as described below), and
-* one of the fields contains the name of the Directory where the issue's page files are located (which columns is defined in the [FILE_GETTER] section's "file_name_field" configuration  setting, as described below).
+* one of the fields contains a unique identifier for each row in the file (this column is defined in the [FETCHER] section's "record_key" configuration  setting, as described below), and
+* one of the fields contains the name of the Directory where the issue's page files are located (this column is defined in the [FILE_GETTER] section's "file_name_field" configuration  setting, as described below).
 
-
-Sample metadata CSV file, each row describing a single newspaper issue:
+A sample metadata CSV file, each row describing a single newspaper issue looks like this:
 
 ```
 Identifier,Directory,Issue Title,Date
@@ -24,12 +23,14 @@ NL0003,1883-04-19,"New Londoner, April 19, 1883",1883-04-19
 NL0004,1883-04-26,"New Londoner, April 26, 1883",1883-04-26
 ```
 
+The columns in this CSV file are specific to each newspaper issue. Metadata that is the same for all issues should be added using the [metadata mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file). Here is a mappings file using column headings from the CSV metadata file above:
+
 Sample mappings file:
 
 ```
 "Issue Title","<titleInfo><title>%value%</title></titleInfo>",   
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
-"Publisher","<originInfo><publisher>Heatley & Sons</publisher></originInfo>",
+"Publisher","<originInfo><publisher>Heatley & Sons</publisher></originInfo>,
 "Identifier","<identifier type='local'>%value%</identifier>",
 "null0","<accessCondition type='use and reproduction'>Public domain</accessCondition>",
 "null1","<genre authority='lcgft'>newspapers</genre>",
@@ -37,14 +38,15 @@ Sample mappings file:
 "null3",<subject authority='lcsh'><geographic>Toronto (Ont.)--Newspapers</geographic></subject>",
 ```
 
-Metadata mappings for all toolchains that create newspaper content model output to be ingested into Islandora must contain a mapping to the MODS `<dateIssued>` element, which will contain the issue's data of publication:
+Note that metadata mappings for all toolchains that create newspaper content-model output to be ingested into Islandora must contain a mapping to the MODS `<dateIssued>` element, which will contain the issue's data of publication in yyyy-mm-dd format
 
 ```
 "Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
 ```
 
-
 ## Preparing the master page images
+
+In addition to issue-level metadata, you must prepare the corresponding newspaper page images for use with MIK. The way these images are arranged is important because MIK uses information embedded in directory and file names to identify which image corresponds to which newspaper page.
 
 The input directory must contain master files for a single newspaper.
 
@@ -114,49 +116,122 @@ input_directory
 
 ## Preparing the configuration file
 
-Sample .ini file
+All MIK configuration files are standard INI files which contain the following sections: [CONFIG], [FETCHER], [METADATA_PARSER], [FILE_GETTER], [WRITER], [MANIPULATORS], and [LOGGING]. Entries are required unless indicated otherwise below.
 
+Commented lines begin with a semicolon. Values that contain whitespace or special characters (equals, semicolon, etc.) should be wrapped in double quotation marks. If in doubt, use the quotation marks. The order of the sections and the entries within each section do not matter.
+
+
+### The CONFIG section
+
+Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the [LOGGING] section's `path_to_log` setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime). Therefore, all entries in this section are optional.
+
+#### Example
 ```
-; MIK configuration file for generating Islandora newspaper ingest packages
-; from a CSV metadata file and locally stored TIFFs.
-
 [CONFIG]
 config_id = CSVNewspapersTest
 last_updated_on = "2016-05-14"
 last_update_by = "mj"
 
+### The FETCHER section
+
+This section of the configuration file must contain the following entries:
+
+* class: Must be 'Csv'.
+* input_file: Full path to the CSV file that contains the data describing the objects you are ingesting into Islandora
+* temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
+* field_delimiter: Optional; default is a comma (`,`). The string or character used in the CSV file to delimit fields. To read a tab-delimited file, use an actual tab character enclosed in quotation marks, not \t.
+* field_enclosure: Optional; default is double quotation mark (`"`). The string or character used in the CSV file to wrap values of fields that contain spaces.
+* escape_character: Optional; default is backslash (`\`). The string or character used in the CSV file to escape field delimiters or field enclosure characters within field values.
+* use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
+* record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
+
+### Example
+```
 [FETCHER]
 class = Csv
-input_file = '/home/mark/Downloads/non_cdm_newspaper_samples.csv'
+input_file = '/home/mark/Downloads/csv_newspaper_samples.csv'
 temp_directory = "/tmp/csv_newspapers_temp"
 ; The column heading in the CSV file that contains the name of the unique ID for each row.
 record_key = Identifier
+```
 
+### The METADATA_PARSER section
+This section of the CSV newspaper toolchain's configuration file contains the following entries:
+
+* class: Must be 'mods\CsvToMods'.
+* mapping_csv_path: The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
+* repeatable_wrapper_elements: By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
+
+#### Example
+```
 [METADATA_PARSER]
 class = mods\CsvToMods
-mapping_csv_path = 'csv_newspapers_test_mappings.csv'
-temp_directory = "/tmp/csv_newspapers_temp"
+mapping_csv_path = "cartoons_mappings.csv"
+```
 
+### The FILE_GETTER section
+This section of the CSV toolchain's configuration file contains the following entries:
+
+* class: Must be 'CsvNewspapers'.
+* input_directory: The full path to the directory where the page files are located. The files should be named as described in the "Preparing the content files" section above.
+* temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
+* file_name_field: The column label identifying the field that contains the name of the directory that corresponds to each issue.
+
+### Example
+
+```
 [FILE_GETTER]
 class = CsvNewspapers
 temp_directory = "/tmp/csv_newspapers_temp"
 input_directory = "/home/mark/Downloads/non_cdm_newspaper_samples"
 ; The column heading in the CSV file that contains the name of the directory where the page files for the issue are.
 file_name_field = Directory
+```
+
+### The WRITER section
+This section of the CSV Newspapers toolchain's configuration file contains the following entries:
+
+* class: Must be 'CsvNewspapers'.
+* output_directory: The full path to the directory where output packages are written.
+* generate_page_modsxml: Optional. Set to `false` if you do not want MIK to generate page-level MODS.xml files. Additional detail is provided below.
+* metadata_filename: Must be 'MODS.xml'.
+* postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
+* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create a MODS.xml file for each issue (and optionally for each page) plus ann OBJ.tiff (or other extension) file for each page. If included, only the indicated datastream files will be generated. Useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each issue.
+
+### Example
 
 [WRITER]
 class = CsvNewspapers
 output_directory = "/tmp/csv_newspapers_output"
+postwritehooks[] = "php extras/scripts/postwritehooks/validate_mods.php"
+postwritehooks[] = "php extras/scripts/postwritehooks/object_timer.php"
 ; Must be MODS.xml
 metadata_filename = MODS.xml
 ; datastreams[] = MODS
 
-[MANIPULATORS]
-metadatamanipulators[] = "FilterModsTopic|subject"
+### The MANIPULATORS section
+This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
 
+#### Example
+```
+[MANIPULATORS]
+; fetchermanipulators[] = "RandomSet|50"
+fetchermanipulators[] = "SpecificSet|newspapers.txt"
+metadatamanipulators[] = "FilterModsTopic|subject"
+metadatamanipulators[] = "AddUuidToMods"
+metadatamanipulators[] = "AddCsvData"
+
+### The LOGGING section
+This section of the CSV toolchain's configuration file contains the following entries:
+
+* path_to_log: The full path to the standard log generated by MIK.
+* path_to_manipulator_log: The full path to the log that the manipulators write status and error messages to.
+
+#### Example
+```
 [LOGGING]
-path_to_log = "/tmp/csv_newspapers_output/mik.log"
-path_to_manipulator_log = "/tmp/csv_newspapers_output/mik_manipulator.log"
+path_to_log = "/tmp/csv_newspapers_output"/mik.log"
+path_to_manipulator_log = "/tmp/csv_newspapers_output/manipulator.log"
 ```
 
 ## Creating page-level MODS.xml files
