@@ -23,7 +23,7 @@ NL0003,1883-04-19,"New Londoner, April 19, 1883",1883-04-19
 NL0004,1883-04-26,"New Londoner, April 26, 1883",1883-04-26
 ```
 
-The columns in this CSV file are specific to each newspaper issue. Metadata that is the same for all issues should be added using the [metadata mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file). Here is a mappings file using column headings from the CSV metadata file above:
+The columns in this CSV file are specific to each newspaper issue. Metadata that is the same for all issues should be added using null mappings in the [metadata mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file). Here is a mappings file using column headings from the CSV metadata file above:
 
 Sample mappings file:
 
@@ -46,13 +46,12 @@ Note that metadata mappings for all toolchains that create newspaper content-mod
 
 ## Preparing the master page images
 
-In addition to issue-level metadata, you must prepare the corresponding newspaper page images for use with MIK. The way these images are arranged is important because MIK uses information embedded in directory and file names to identify which image corresponds to which newspaper page.
+In addition to issue-level metadata, you must prepare the corresponding newspaper page images for use with MIK. The way these images are arranged is important because MIK uses information embedded in directory and file names to identify which image corresponds to which newspaper page. Some general requirements for how you prepare the page image files are:
 
-The input directory must contain master files for a single newspaper.
+* The input directory must contain master files for a single newspaper.
+* Allowed extensions for page image files are 'tiff', 'tif', or 'jp2'.
 
-Allowed extensions for page files are 'tiff', 'tif', or 'jp2'.
-
-Each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separated segment of the filename. Leading zeros in page numbers are stripped. For example, two different types of page filename that follow this pattern are:
+In addition, each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separated segment of the filename. Leading zeros in page numbers are stripped. Two examples of issue-level directories and files that follow these requirements are:
 
 ```
 1910-01-01
