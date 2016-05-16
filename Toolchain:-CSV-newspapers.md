@@ -23,7 +23,7 @@ NL0003,1883-04-19,"New Londoner, April 19, 1883",1883-04-19
 NL0004,1883-04-26,"New Londoner, April 26, 1883",1883-04-26
 ```
 
-The columns in this CSV file are specific to each newspaper issue. Metadata that is the same for all issues should be added using null mappings in the [metadata mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file). Here is a mappings file using column headings from the CSV metadata file above:
+The columns in this CSV file identifies metadata that is specific to each newspaper issue, whereas metadata that is the same for all issues should be added using null mappings in the [metadata mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file). Here is a mappings file using column headings from the CSV metadata file above:
 
 Sample mappings file:
 
