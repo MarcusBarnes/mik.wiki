@@ -131,6 +131,7 @@ Key-value pairs of configuration entries in this section are simply written to t
 config_id = CSVNewspapersTest
 last_updated_on = "2016-05-14"
 last_update_by = "mj"
+```
 
 ### The FETCHER section
 
@@ -200,6 +201,7 @@ This section of the CSV Newspapers toolchain's configuration file contains the f
 
 ### Example
 
+```
 [WRITER]
 class = CsvNewspapers
 output_directory = "/tmp/csv_newspapers_output"
@@ -208,6 +210,7 @@ postwritehooks[] = "php extras/scripts/postwritehooks/object_timer.php"
 ; Must be MODS.xml
 metadata_filename = MODS.xml
 ; datastreams[] = MODS
+```
 
 ### The MANIPULATORS section
 This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
