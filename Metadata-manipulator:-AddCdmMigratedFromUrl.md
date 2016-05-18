@@ -15,7 +15,7 @@ To register this manipulator in your toolchain, add the following line to the "[
 Also note that the mappings file must contain a row that adds the following element to your MODS: `<identifier type='uri' and invalid='yes'/>`, e.g.,
 
 ```
-null5,<identifier type='uri' and invalid='yes'/>
+null5,<identifier type='uri' invalid='yes'/>
 ```
 
 # Parameters
