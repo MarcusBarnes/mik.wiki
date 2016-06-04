@@ -4,7 +4,7 @@ The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) prov
 
 `php cdminspect --inspect=nicknames --alias=vanpunk`
 
-This command will produce a list of fields and their nicknames:
+The result is a list of fields and their nicknames:
 
 ```
 Field nicknames for Vancouver Punk Rock Collection
