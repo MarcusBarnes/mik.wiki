@@ -13,6 +13,7 @@
 * [Analyzing the values in a CONTENTdm collection's fields to prepare for using metadata manipulators](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators)
 * [Troubleshooting common problems with mappings files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Troubleshooting-common-problems-with-mappings-files)
 * [Mapping data to MODS that doesn't map nicely](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Mapping-data-to-MODS-that-doesn't-map-nicely)
+* [Viewing a CONTENTdm collection's metadata field nicknames](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames)
 
 ## Creating Islandora derivatives using MIK
 
