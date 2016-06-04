@@ -41,3 +41,5 @@ CONTENTdm number => dmrecord
 CONTENTdm file name => find
 ```
 The human-readable metadata field label is on the left, and the field's nickname is on the right.
+
+[Cookbook table of contents](The-MIK-Cookbook)
