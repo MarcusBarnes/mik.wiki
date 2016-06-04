@@ -1,4 +1,4 @@
-CONTENTdm nicknames (or 'nicks') are the internal names that it assigns to metadata fields. Nicknames are used in several places in MIK, such as described in K issues #167 and #225, and in the [NormalizeDate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate) metadata manipulator.
+CONTENTdm nicknames (or 'nicks') are the internal names that it assigns to metadata fields. Nicknames are used in several places in MIK, such as in the [NormalizeDate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate) metadata manipulator.
 
 The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) provides a way to view a collection's nicknames. For example, to get a list of the field nicknames for the collection with the alias 'vanpunk', run this command:
 
