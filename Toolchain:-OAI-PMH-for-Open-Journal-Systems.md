@@ -51,7 +51,7 @@ temp_directory = "/tmp/oaitest_temp"
 This section of the toolchain's configuration file contains the following entries:
 
 * class: Must be 'dc\OaiToDc'.
-* xslt_path: Full or relative (the the mik script) path to the XSLT file used to transform the Dublin Core metadata retrieved during the OAI-PMH harvest into MODS. Use "extras/scripts/oai_to_dc.xsl" unless you want to write your own custom XSLT stylesheet.
+* xslt_path: Full or relative (the the mik script) path to the XSLT file used to transform the Dublin Core metadata retrieved during the OAI-PMH harvest into MODS. Use "extras/scripts/oai_to_dc.xsl" unless you want to use your own custom XSLT stylesheet.
 
 #### Example
 ```
