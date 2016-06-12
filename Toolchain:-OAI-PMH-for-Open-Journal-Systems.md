@@ -4,6 +4,8 @@ This toolchain allows the creation of Islandora import packages consisting of me
 
 This toolchain creates valid Islandora import packages but is also intended as a demonstration the creation of toolchains for platforms that support OAI-PMH. Currently the toolchain is limited to retrieving one PDF file for each OJS article. It does not retrieve supplementary files attached to articles, but could be made to do so if someone wanted to use the toolchain in production.
 
+Filegetter and writer classes for other platforms that support OAI-PMH should be relatively easy to swap out for existing the OJS-specific classes. Use cases are welcome.
+
 ## Preparing the content files
 
 All content added to Islandora import packages by this toolchain comes from the remote OJS instance, so there is no need to prepare content.
