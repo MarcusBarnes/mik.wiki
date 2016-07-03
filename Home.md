@@ -14,6 +14,8 @@
     * CSV
       * [CSV single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects)
       * [CSV newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-newspapers)
+     * OAI-PMH
+       * [Open Journal Systems](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-Open-Journal-Systems)
   * [Manipulators](https://github.com/MarcusBarnes/mik/wiki/Manipulators)
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
