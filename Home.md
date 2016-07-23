@@ -16,7 +16,7 @@
       * [CSV newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-newspapers)
      * OAI-PMH
        * [OAI-PMH for Open Journal Systems](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-Open-Journal-Systems)
-       * [OAI PMH for repositories that identify resource files in an record element](https://github.com/MarcusBarnes/mik/wiki/OAI-PMH-for-repositories-that-identify-resource-files-in-an-record-element)
+       * [OAI PMH for repositories that identify resource files in a record element](https://github.com/MarcusBarnes/mik/wiki/OAI-PMH-for-repositories-that-identify-resource-files-in-a-record-element)
   * [Manipulators](https://github.com/MarcusBarnes/mik/wiki/Manipulators)
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
