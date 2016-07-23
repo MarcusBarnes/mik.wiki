@@ -77,13 +77,13 @@ temp_directory = "/tmp/oaitest_temp"
 ### The WRITER section
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* class: Must be 'OaipmhOjsPdf'.
+* class: Must be 'Oaipmh'.
 * output_directory: The full path to the directory where output packages are written.
 
 #### Example
 ```
 [WRITER]
-class = OaipmhOjsPdf
+class = Oaipm
 output_directory = "/tmp/oaitest_output"
 ```
 
