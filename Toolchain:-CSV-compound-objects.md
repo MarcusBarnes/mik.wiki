@@ -1,10 +1,10 @@
 ## Overview
 
-This toolchain allows the creation of Islandora import packages consisting of compound object, where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The toolchian allows metadata describing the compound object as a whole and, optionally, metadata describing individual child objects. The resulting Islandora import packages can then be ingested into Islandora using the Islandora Compound Batch module.
+This toolchain allows the creation of Islandora import packages consisting of compound objects where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The toolchian allows metadata describing the compound object as a whole and, optionally, metadata describing individual child objects. The resulting Islandora import packages can then be ingested into Islandora using the Islandora Compound Batch module.
 
-Only flat compound objects are supported. Compound objects may have any number of children, but all children must be immediate ancestors of the compound object. In other words, nested or hierarchical structures are not supported.
+Currently, this toolchain only works with flat compound objects. Compound objects may have any number of children, but all children must be immediate ancestors of the compound object. In other words, nested or hierarchical structures are not supported.
 
-Requirements of the CSV file used as the input for this toolchain are that
+Requirements of the CSV file used as the input for this toolchain are:
 
 * the first row of the CSV file contains column labels/headings
 * all column headings must be unique, and the heading row cannot contain any empty headings
@@ -18,7 +18,7 @@ Records that contain line returns are allowed in the CSV file, as long as those 
 
 ## Preparing the content files
 
-Within the input directory, each set of files that make up one compound object must be organized within a subdirectory. Within each compound object subdirectory, child files must be named such that the last segment of their filenames contains a sortable "sequence" string ("01", "02", etc.). The delimiter that separates this sequence string from the rest of the filename can be defined in the .ini file, but it defaults to an underscore ('_'). 
+Within the input directory, each set of files that makes up one compound object must be organized within a subdirectory. Within each compound object subdirectory, child files must be named such that the last segment of their filenames contains a sortable "sequence" string ("01", "02", etc.). The delimiter that separates this sequence string from the rest of the filename can be defined in the .ini file, but it defaults to an underscore ('_'). 
 
 ```
 input_directory/
@@ -31,10 +31,9 @@ input_directory/
 │   ├── image_03.tif
 │   └── image_04.tif
 └── compounddobject3
-    ├── image_01.tif
-    └── image_02.tif
+    ├── image_this_is_ok_01.tif
+    └── this_too_02.tif
 ```
-etc.
 
 The full path to the input directory must be specified in the [FILE_GETTER] section's `input_directory` value.
 
@@ -42,14 +41,14 @@ The full path to the input directory must be specified in the [FILE_GETTER] sect
 
 ```
 Identifier,Child,Directory,Title,Date,Description
-cpd1,,compunddobject1,Title 1,2016-08-05,"I am the first compound object."
-cpd2,,compunddobject1,Title 2,2016-08-05,"I am the second compound object."
-cpd2,01,compunddobject1,"Title 2 - First image",2016-08-05,"The first image in Compound 2"
-cpd2,02,compunddobject1,"Title 2 - Second image",2016-08-05,"The second image in Compound 2"
-cpd3,,compunddobject1,Compound 3,2016-08-05,"I am the third compound object."
+1,,compunddobject1,Title 1,2016-08-05,"I am the first compound object."
+2,,cmpunddobject1,Title 2,2016-08-05,"I am the second compound object."
+3,01,compunddobject1,"Title 2 - First image",2016-08-05,"The first image in Compound 2"
+4,02,compunddobject1,"Title 2 - Second image",2016-08-05,"The second image in Compound 2"
+5,,compunddobject1,Compound 3,2016-08-05,"I am the third compound object."
 ```
 
-In this example, child objects with sequence numbers "01" and "02" in their filenames have their own rows in the metadata file, so they will be full MODS.xml files. All other child objects will get minimal MODS.xml files containing only a title, which is derived from the parent compound object's metadata and the child's sequence in the compound object.
+In this example, two of the chidren of the compound object `cpd2` have their own rows in the metadata file (as indicated by the values in the `Child` column and the parent's input directory in the `Directory` column), so they will have full MODS.xml files generated for them containing the values in the remaining columns. All other child objects will get minimal MODS.xml files containing only a title, which is derived from a template containing the parent compound object's title and the child's sequence in the parent compound object.
 
 ## Preparing the configuration file
 
@@ -64,8 +63,8 @@ Key-value pairs of configuration entries in this section are simply written to t
 #### Example
 ```
 [CONFIG]
-config_id = cartoons_job_2
-last_updated_on = "2015-12-20"
+config_id = csvexample
+last_updated_on = "2016-08-20"
 last_update_by = "Mark Jordan"
 ```
 ### The FETCHER section
@@ -87,7 +86,7 @@ This section of the configuration file must contain the following entries:
 ```
 [FETCHER]
 class = Csv
-input_file = "/home/tmp/mik_csv_input.csv"
+input_file = "/tmp/mik_csv_input.csv"
 temp_directory = "/tmp/csv_temp"
 field_delimiter = ","
 record_key = Identifier
@@ -98,7 +97,7 @@ This section of the CSV toolchain's configuration file contains the following en
 
 * class: Must be 'mods\CsvToMods'.
 * mapping_csv_path: The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
-* repeatable_wrapper_elements: By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
+* repeatable_wrapper_elements: Optional; by default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
 
 #### Example
 ```
@@ -109,7 +108,7 @@ mapping_csv_path = "cartoons_mappings.csv"
 ### The FILE_GETTER section
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* class: Must be 'CsvSingleFile'.
+* class: Must be 'CsvCompound'.
 * input_directory: The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
 * temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * compound_directory_field: The column label indicating the column containing each compound object's child files.
@@ -117,31 +116,30 @@ This section of the CSV toolchain's configuration file contains the following en
 #### Example
 ```
 [FILE_GETTER]
-class = CsvSingleFile
-input_directory = "/home/mark/Downloads/cartoons_tiffs"
-temp_directory = "/tmp/cartoons_temp"
+class = CsvCompound
+input_directory = "/tmp/csv_compound_example_tiffs"
+temp_directory = "/tmp/csv_example_temp"
 compound_directory_field = Directory
 ```
 ### The WRITER section
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* class: Must be 'CsvSingleFile'.
+* class: Must be 'CsvCompound'.
 * output_directory: The full path to the directory where output packages are written.
-* preserve_content_filenames: Optional. If given a value of `true`, and if the [FILGETTER] `input_directory` value and the [WRITER] `output_directory` are the same, MIK will write the metadata file for each object to the specified directory with a filename corresponding to the matching content file and not copy any content files. In other words, MIK will not copy any content files and will generate metadata files only.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
 * child_title: A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%` For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; for example, a value of "Page %sequence_number%" would produce child object titles like "Page 5".
-* child_sequence_separator: The string (usually one character) that is used in child object filenames to delimit the child's sequence number within the compound object. Defaults to an underscore ('_'). The sequence number must be the last segment in the child filename.
+* child_sequence_separator: Optional; the string (usually one character) that is used in child object filenames to delimit the child's sequence number within the compound object. Defaults to an underscore ('_'). The sequence number must be the last segment in the child filename.
 
 #### Example
 ```
 [WRITER]
-class = CsvSingleFile
-preserve_content_filenames = true
-output_directory = "/tmp/cartoons_output"
+class = CsvCompound
+output_directory = "/tmp/csv_compound_example_output"
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
 ; During testing, we're just interested in MODS
-; datastreams[] = "MODS"
+; datastreams[] = OBJ
+datastreams[] = MODS
 ```
 ### The MANIPULATORS section
 This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
@@ -164,6 +162,6 @@ This section of the CSV toolchain's configuration file contains the following en
 #### Example
 ```
 [LOGGING]
-path_to_log = "/tmp/cartoons_output/mik.log"
-path_to_manipulator_log = "/tmp/cartoons_output/manipulator.log"
+path_to_log = "/tmp/csv_compound_example_output/mik.log"
+path_to_manipulator_log = "/tmp/csv_compound_example_outputmanipulator.log"
 ```
