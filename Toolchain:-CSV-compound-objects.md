@@ -1,6 +1,6 @@
 ## Overview
 
-This toolchain allows the creation of Islandora import packages consisting of compound object, where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The toolchian allows metadata describing the compound object as a whole and metadata describing individual child objects. The resulting Islandora import packages can then be ingested into Islandora using the Islandora Compound Batch module.
+This toolchain allows the creation of Islandora import packages consisting of compound object, where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The toolchian allows metadata describing the compound object as a whole and, optionally, metadata describing individual child objects. The resulting Islandora import packages can then be ingested into Islandora using the Islandora Compound Batch module.
 
 Only flat compound objects are supported. Compound objects may have any number of children, but all children must be immediate ancestors of the compound object. In other words, nested or hierarchical structures are not supported.
 
@@ -80,16 +80,18 @@ This section of the configuration file must contain the following entries:
 * escape_character: Optional; default is backslash (`\`). The string or character used in the CSV file to escape field delimiters or field enclosure characters within field values.
 * use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
 * record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
+* child_key: The column label identifying the field that contains the sequence number of the child object that the row's metadata applies to. Leave blank in rows that apply to parent compound objects.
 
 #### Example
 
 ```
 [FETCHER]
 class = Csv
-input_file = "/home/mark/Downloads/cartoons.csv"
-temp_directory = "/tmp/cartoons_temp"
+input_file = "/home/tmp/mik_csv_input.csv"
+temp_directory = "/tmp/csv_temp"
 field_delimiter = ","
-record_key = "CartoonID"
+record_key = Identifier
+child_key = Child
 ```
 ### The METADATA_PARSER section
 This section of the CSV toolchain's configuration file contains the following entries:
@@ -110,7 +112,7 @@ This section of the CSV toolchain's configuration file contains the following en
 * class: Must be 'CsvSingleFile'.
 * input_directory: The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
 * temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
-* file_name_field: The column label identifying the field that contains the name of the file that corresponds to each record.
+* compound_directory_field: The column label indicating the column containing each compound object's child files.
 
 #### Example
 ```
@@ -118,7 +120,7 @@ This section of the CSV toolchain's configuration file contains the following en
 class = CsvSingleFile
 input_directory = "/home/mark/Downloads/cartoons_tiffs"
 temp_directory = "/tmp/cartoons_temp"
-file_name_field = File
+compound_directory_field = Directory
 ```
 ### The WRITER section
 This section of the CSV toolchain's configuration file contains the following entries:
@@ -128,6 +130,8 @@ This section of the CSV toolchain's configuration file contains the following en
 * preserve_content_filenames: Optional. If given a value of `true`, and if the [FILGETTER] `input_directory` value and the [WRITER] `output_directory` are the same, MIK will write the metadata file for each object to the specified directory with a filename corresponding to the matching content file and not copy any content files. In other words, MIK will not copy any content files and will generate metadata files only.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
+* child_title: A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%` For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; for example, a value of "Page %sequence_number%" would produce child object titles like "Page 5".
+* child_sequence_separator: The string (usually one character) that is used in child object filenames to delimit the child's sequence number within the compound object. Defaults to an underscore ('_'). The sequence number must be the last segment in the child filename.
 
 #### Example
 ```
