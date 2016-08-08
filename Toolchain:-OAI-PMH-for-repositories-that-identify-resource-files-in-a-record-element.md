@@ -6,6 +6,8 @@ The toolchain creates valid Islandora import packages for platforms that include
 
 OAI-PMH provides a standardized mechanism for harvesting metadata about items but not for identifying files that make up the item. However, some OAI-PMH compliant repositories follow a convention where they put the direct link to the PDF or other resource file in a specific field in the OAI Dublin Core. For example, BePress' [Digital Commons platform](http://digitalcommons.bepress.com/cgi/viewcontent.cgi?article=1087&context=reference) puts it in the second `<dc:identifier>` element. The [RIOXX Application. Profile](http://www.rioxx.net/profiles/v2-0-final/) also specifies that the sole dc:identifier must contain a URL to the resource. This toolchain uses an XPath expression included in the .ini file to locate the resource file, and if one if found, it retrieves the file and adds it to the Islandora import package.
 
+This toolchain has not been tested widely, but if you want to use it and it doesn't meet your needs, please open an issue.
+
 ## Preparing the content files
 
 All content added to Islandora import packages by this toolchain comes from the remote repository, so there is no need to prepare content.
