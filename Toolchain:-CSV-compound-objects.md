@@ -22,15 +22,15 @@ Within the input directory, each set of files that make up one compound object m
 
 ```
 input_directory/
-├── compunddobject1
+├── compounddobject1
 │   ├── image_01.tif
 │   └── image_02.tif
-├── compunddobject2
+├── compounddobject2
 │   ├── image_01.tif
 │   ├── image_02.tif
 │   ├── image_03.tif
 │   └── image_04.tif
-└── compunddobject3
+└── compounddobject3
     ├── image_01.tif
     └── image_02.tif
 ```
