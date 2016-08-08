@@ -39,6 +39,8 @@ The full path to the input directory must be specified in the [FILE_GETTER] sect
 
 ## Preparing the CSV metadata file
 
+The CSV input file is similar to the one used by the [CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects), except that it adds a few additional required columns. A very simple example CSV file that contains rows describing both compound-level objects and child-level objects is:
+
 ```
 Identifier,Child,Directory,Title,Date,Description
 1,,compunddobject1,Title 1,2016-08-05,"I am the first compound object."
@@ -48,7 +50,7 @@ Identifier,Child,Directory,Title,Date,Description
 5,,compunddobject1,Compound 3,2016-08-05,"I am the third compound object."
 ```
 
-In this example, two of the chidren of the compound object `cpd2` have their own rows in the metadata file (as indicated by the values in the `Child` column and the parent's input directory in the `Directory` column), so they will have full MODS.xml files generated for them containing the values in the remaining columns. All other child objects will get minimal MODS.xml files containing only a title, which is derived from a template containing the parent compound object's title and the child's sequence in the parent compound object.
+In this example, two of the chidren of the compound object with the identifier `2` have their own rows in the metadata file (as indicated by the values in the `Child` column and the parent's input directory in the `Directory` column), so they will have full MODS.xml files generated for them containing the values in the remaining columns. All other child objects will get minimal MODS.xml files containing only a title, which is derived from a template containing the parent compound object's title and the child's sequence in the parent compound object.
 
 ## Preparing the configuration file
 
@@ -128,7 +130,7 @@ This section of the CSV toolchain's configuration file contains the following en
 * output_directory: The full path to the directory where output packages are written.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
-* child_title: A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%` For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; for example, a value of "Page %sequence_number%" would produce child object titles like "Page 5".
+* child_title: A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%`. For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; a value of "Page %sequence_number%" would produce child object titles like "Page 5".
 * child_sequence_separator: Optional; the string (usually one character) that is used in child object filenames to delimit the child's sequence number within the compound object. Defaults to an underscore ('_'). The sequence number must be the last segment in the child filename.
 
 #### Example
@@ -165,3 +167,34 @@ This section of the CSV toolchain's configuration file contains the following en
 path_to_log = "/tmp/csv_compound_example_output/mik.log"
 path_to_manipulator_log = "/tmp/csv_compound_example_outputmanipulator.log"
 ```
+
+## Creating child-level MODS XML files
+
+As described above, if child objects have rows in the CSV file that indicate their sequence within the parent compound object, they will have full MODS XML files generated for them that are identical to the MODS files generated for compound objects. If child objects do not have their own rows in the CSV file, they will get a miminal MODS XML file based on the following template:
+
+```xml
+<mods xmlns="http://www.loc.gov/mods/v3" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <titleInfo>
+    <title>{$child_title}</title>
+  </titleInfo>
+</mods>
+```
+
+This template only produces a simple title for the child object. However, the CSV Compound toolchain provides a way to control what the value of `$child_title` is for each child object by allowing you to define three aspects of the child title:
+
+1. whether or not the parent compound object's title is included in the child's title
+1. whether or not the child's sequence within the parent compound object is included in the child's title
+1. some additional text that you want connecting these two bits of information within the child's title.
+
+These three aspects of the child's title are configured within the .ini file in the `[WRITER]child_title` option. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%`. For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; for example, a value of "Page %sequence_number%" would produce child object titles like "Page 5".
+
+Some sample values for the `[WRITER]child_title` option are:
+
+* `%parent_title%, page %sequence_number%`
+  * Would produce titles like "View of Burnaby Mountain, page 4", assuming the parent object's title is "View of Burnaby Mountain"
+* `%parent_title%, part %sequence_number%`
+  * Would produce titles like "Video of people at a boat show, part 2", assuming the parent object's title is "Video of people at a boat show"
+* `%sequence_number%`
+  * Would produce titles like "2", because neither the `%parent_title%` nor the `%sequence_number%` are included.
+
+In general, it is a good idea to include both `%parent_title%` and `%sequence_number%` since doing so give child objects titles that make more sense in search results (for example) than titles like "Part 2" or just "2".
