@@ -16,22 +16,40 @@ Records that contain line returns are allowed in the CSV file, as long as those 
 
 ## Preparing the content files
 
+Within the input directory, each set of files that make up one compound object must be organized within a subdirectory. Within each compound object subdirectory, child files must be named such that the last segment of their filenames contains a sortable "sequence" string ("01", "02", etc.). The delimiter that separates this sequence string from the rest of the filename can be defined in the .ini file, but it defaults to an underscore ('_'). 
+
 ```
-input_directory
-├── cpdobject1
+input_directory/
+├── compunddobject1
 │   ├── image_01.tif
 │   └── image_02.tif
-├── cpdobject2
+├── compunddobject2
 │   ├── image_01.tif
 │   ├── image_02.tif
 │   ├── image_03.tif
 │   └── image_04.tif
-└── cpd0bject3
+└── compunddobject3
     ├── image_01.tif
     └── image_02.tif
 ```
+etc.
 
-The full path to this directory must be specified in the [FILE_GETTER] section's `input_directory` value.
+The full path to the input directory must be specified in the [FILE_GETTER] section's `input_directory` value.
+
+## Preparing the CSV metadata file
+
+compound_directory_field = Directory
+
+```
+Identifier,Child,Directory,Title,Date,Description
+cpd1,,compunddobject1,Title 1,2016-08-05,"I am the first compound object."
+cpd2,,compunddobject1,Title 2,2016-08-05,"I am the second compound object."
+cpd2,01,compunddobject1,"Title 2 - First image",2016-08-05,"The first image in Compound 2"
+cpd2,02,compunddobject1,"Title 2 - Second image",2016-08-05,"The second image in Compound 2"
+cpd3,,compunddobject1,Compound 3,2016-08-05,"I am the third compound object."
+```
+
+In this example, child objects with sequence numbers "01" and "02" in their filenames have their own rows in the metadata file, so they will be full MODS.xml files. All other child objects will get minimal MODS.xml files containing only a title, which is derived from the parent compound object's metadata and the child's sequence in the compound object.
 
 ## Preparing the configuration file
 
