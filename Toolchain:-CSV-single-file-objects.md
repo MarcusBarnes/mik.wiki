@@ -13,6 +13,8 @@ Requirements of the CSV file used as the input for this toolchain are that
 
 Records that contain line returns are allowed in the CSV file, as long as those fields are enclosed (wrapped) in double quotation marks or some other valid enclosure characters.
 
+A sample CSV metadata file is available in the [MIK Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial).
+
 ## Preparing the content files
 
 This toolchain requires that the TIFF, PDF, video, audio, etc. files that will be prepared for ingesting into Islandora are all in a single flat directory:
