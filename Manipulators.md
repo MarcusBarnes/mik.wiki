@@ -28,6 +28,7 @@ Documentation for the following metadata manipulators is available:
 * [Add UUID to MODS](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)
 * [Filter MODS Topic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
 * [Normalize Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
+* [Simple Replace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
 
 ### File getter manipulators
 
