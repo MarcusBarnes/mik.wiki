@@ -28,13 +28,13 @@ This manipulator splits a string (on semicolons) containing multiple subjects in
 
 `"People; Bodies of water; Beaches"`
 
-will produce MODS markup like this:
+will produce MODS markup :
 
 ```xml
-  <subject authority="lcsh">
-    <topic>People</topic>
-    <topic>Bodies of water</topic>
-    <topic>Beaches</topic>
-  </subject>
+<subject>
+  <topic>People</topic>
+  <topic>Bodies of water</topic>
+  <topic>Beaches</topic>
+</subject>
 ```
 
