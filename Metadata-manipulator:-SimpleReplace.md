@@ -21,6 +21,12 @@ Some additional examples include:
 * `metadatamanipulators[] = "SimpleReplace|/<roleTerm\stype=\"text\">photographer/|<roleTerm type=\"text\">Creator"`
 * `metadatamanipulators[] = 'SimpleReplace|/<identifier\stype="local"\sdisplayLabel="Local\sidentifier">image(\d\d)<\/identifier>/|<identifier type="local" displayLabel="Local number">Number $1</identifier>'`
 
+Because MIK uses the pipe (`|`) as a delimiter between manipulator parameters, that character cannot be used in replacement patterns. To work around this, you can apply multiple instances of the SimpleReplace manipulator to account for multiple replacement matches. For example, if you wanted to replace both "TO" and "toronto" with "Toronto", you would use this configuration:
+
+```
+metadatamanipulators[] = "SimpleReplace|/TO/|Toronto"
+metadatamanipulators[] = "SimpleReplace|/toronto/|Toronto"
+```
 
 # Parameters
 
