@@ -24,10 +24,12 @@ Some additional examples include:
 
 # Parameters
 
-This manipulator takes twoparameters:
+This manipulator takes two parameters:
 
 * The first parameter (required) is the pattern to match on. This pattern is a PHP [Perl Compatible Regular Expression](http://php.net/manual/en/pcre.pattern.php), without any leading or trailing quotation marks.
 * The second parameter (required) is the replacement text.
+
+Backreferences (e.g., `$1`, `$2`, etc.) are allowed.
 
 # Functionality
 
