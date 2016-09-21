@@ -16,6 +16,12 @@ e.g. in my use case:
 
 `metadatamanipulators[] = "SimpleReplace|/<title>Page/|<title>Part"`
 
+Some additional examples include:
+
+* `metadatamanipulators[] = "SimpleReplace|/<roleTerm\stype=\"text\">photographer/|<roleTerm type=\"text\">Creator"
+* `metadatamanipulators[] = 'SimpleReplace|/<identifier\stype="local"\sdisplayLabel="Local\sidentifier">image(\d\d)<\/identifier>/|<identifier type="local" displayLabel="Local number">Number $1</identifier>'`
+
+
 # Parameters
 
 This manipulator takes twoparameters:
