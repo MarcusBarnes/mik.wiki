@@ -1,4 +1,10 @@
-Manipulators are like plugins for MIK that let you perform tasks at specific times in the MIK execution lifecycle, or to change how fetchers, file getters, and metadata parsers work. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the `[MANIPULATORS]` section, and may take parameters.
+Manipulators are MIK plugins that let you perform tasks at specific times in the MIK execution lifecycle, or to change how fetchers, file getters, and metadata parsers work. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the `[MANIPULATORS]` section, and may take parameters. The signatures for manipulators identify the group they are in, followed by an equal sign, followed by the manipulator's parameters, which are delimited by the pipe symbol (`|`). The first parameter is always the name of the manipulator. For example, in the following example, the "NormalizeDate" manipulator is being registered, taking the parameters "Date", "dateIssued", and "m": 
+
+```
+[MANIPULATORS]
+metadatamanipulators[] = "NormalizeDate|Date|dateIssued|m"
+```
+Each manipulator has its own wiki page, which explains its function and parameters. Below is an overview of the most popular manipulators.
 
 ### Fetcher manipulators
 
@@ -32,7 +38,10 @@ Documentation for the following metadata manipulators is available:
 
 ### File getter manipulators
 
-File getter manipulators let you modify or refine information about where MIK can find certain types of files. For example, in a CONTENTdm toolchain, you might want to tell MIK to get the master TIFF files for a collection of images in a specific directory on a file server. The file getter manipulators currently available include [CONTENTdm Single File](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) and [CONTENTdm Filter Newspaper Master Paths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths).
+File getter manipulators let you modify or refine information about where MIK can find certain types of files. For example, in a CONTENTdm toolchain, you might want to tell MIK to get the master TIFF files for a collection of images in a specific directory on a file server. The file getter manipulators currently available include:
+
+* [CONTENTdm Single File](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
+* [CONTENTdm Filter Newspaper Master Paths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths).
 
 ### File manipulators
 
