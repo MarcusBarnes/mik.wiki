@@ -4,7 +4,7 @@ This metadata manipulator splits a string delimited by semicolons (`;`) and adds
 
 # Toolchains
 
-Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.).
+Can be used within any MODS toolchain.
 
 # Configuration
 
