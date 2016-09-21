@@ -8,11 +8,11 @@ Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.) 
 
 # Configuration
 
-To register this manipulator in your toolchain, add an entry similar to the following to the "[MANIPULATORS]" section of your .ini file:
+To register this manipulator in your toolchain, add an entry similar to the following to the "[MANIPULATORS]" section of your .ini file. The manipulator's configuration signature is
 
 `metadatamanipulators[] = "SimpleReplace|/pattern/|replacement text"`
 
-e.g. in my use case:
+For example, to replace the word "Page" with the word "Part" if it immediately follows the MODS markup `<title>`, use this configuration:
 
 `metadatamanipulators[] = "SimpleReplace|/<title>Page/|<title>Part"`
 
