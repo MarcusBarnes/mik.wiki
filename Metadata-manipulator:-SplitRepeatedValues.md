@@ -1,0 +1,41 @@
+# Overview
+
+This metadata manipulator splits a source metadata value on a character (for example a semicolon) and creates a corresonding MODS element for each resuslting value as defined in the metadata mappings file. For example, using the mapping `Subjects,"<subject><topic>%value%</topic></subject>"`, it will convert the value "Boats; Havana; water" into
+
+```xml
+  <subject>
+    <topic>Boats</topic>
+    <topic>Havana</topic>
+    <topic>water</topic>
+  </subject>
+```
+
+# Toolchains
+
+Can be used within any MODS toolchain.
+
+# Configuration
+
+To register this manipulator in your toolchain, add the following line to the "[MANIPULATORS]" section of your .ini file:
+
+```metadatamanipulators[] = "SplitRepeatedValues|Subjects|/subject/topic|;"```
+
+In this example, the metadata mappings file must contain a row defining the `<subject>` container element, e.g.,
+
+```
+Subjects,<subject><topic>%value%</topic></subject>
+```
+
+# Parameters
+
+This manipulator takes three required parameters:
+
+* The first parameter is the name of the source field in your metadata mapping.
+* The second parameter is an XPath expression identifying the MODS element that is the target for the mapping.
+* The third parameter is the character that delimits the repeated values in the source metadata.
+
+# Functionality
+
+This manipulator splits the source value on the delimiter character and creates a separate MODS element for each of the repeated values as illustrated above.
+
+Note that it may be necessary to add the "repeatable_wrapper_element" option to your .ini file for elements that have a parent wrapper element; for example, if you are splitting data that will be placed in separate '<name><namePart>' elements, you may need to add `repeatable_wrapper_element[] = name` to the [METADATA_PARSER] section of your .ini file.
