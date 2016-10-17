@@ -9,6 +9,7 @@ This metadata manipulator splits a source metadata value on a character (for exa
     <topic>water</topic>
   </subject>
 ```
+This manipulator is a more general alternative to the [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic) manipulator.
 
 # Toolchains
 
@@ -40,4 +41,8 @@ This manipulator splits the source value on the delimiter character and creates 
 
 Note that it may be necessary to add the "repeatable_wrapper_element" option to your .ini file for elements that have a parent wrapper element; for example, if you are splitting data that will be placed in separate '<name><namePart>' elements, you may need to add `repeatable_wrapper_element[] = name` to the [METADATA_PARSER] section of your .ini file.
 
-This manipulator is a more general alternative to the [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic) manipulator.
+Also note that this metadata manipulator will not work with mappings to MODS elements that do not come from source metadata. In other words, it won't work with mappings like this:
+
+```null3,"<extension><snowflakes type=""Types of snowflakes"">Column; Plain; Irregular</snowflakes></extension>"```
+
+You would need to use a separate mapping for each type of snowflake.
