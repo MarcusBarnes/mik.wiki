@@ -39,3 +39,5 @@ This manipulator takes three required parameters:
 This manipulator splits the source value on the delimiter character and creates a separate MODS element for each of the repeated values as illustrated above.
 
 Note that it may be necessary to add the "repeatable_wrapper_element" option to your .ini file for elements that have a parent wrapper element; for example, if you are splitting data that will be placed in separate '<name><namePart>' elements, you may need to add `repeatable_wrapper_element[] = name` to the [METADATA_PARSER] section of your .ini file.
+
+This manipulator is a more general alternative to the [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic) manipulator.
