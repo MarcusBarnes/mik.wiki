@@ -6,7 +6,7 @@ If used with MIK's `--limit` parameter, the number of items in the randomized se
 
 # Toolchains
 
-Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.).
+Can be used within any toolchain (i.e., is not specific to CONTENTdm, CSV, etc.).
 
 # Configuration
 
