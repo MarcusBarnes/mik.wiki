@@ -8,7 +8,7 @@ OAI-PMH provides a standardized mechanism for harvesting metadata about items bu
 
 By default, this toolchain writes the Dublin Core metadata records retrieved from the OAI gateway. These can be loaded into Islandora, but if you want to transform the Dublin Core into MODS for loading into Islandora, you can do so by using a post-write hook script as illustrated below in the `[WRITER]` section.
 
-This toolchain has not been tested widely, so if you want to use it and it doesn't meet your needs, please open an issue.
+This toolchain has not been tested with a wide variety of OAI-PMH repositories, so if you want to use it and it doesn't meet your needs, please open an issue.
 
 ## Preparing the content files
 
