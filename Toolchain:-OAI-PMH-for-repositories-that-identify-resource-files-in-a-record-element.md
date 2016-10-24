@@ -83,12 +83,14 @@ This section of the CSV toolchain's configuration file contains the following en
 
 * class: Must be 'Oaipmh'.
 * output_directory: The full path to the directory where output packages are written.
+* postwritehooks[]: Repeated entries for each post-write hook script that applies. Currently, there is only one (shown in the example below), that applies an XSLT stylesheet to the OAI_DC metadata to transform it into MODS.
 
 #### Example
 ```
 [WRITER]
 class = Oaipm
 output_directory = "/tmp/oaitest_output"
+postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/oai_dc_to_mods.php"
 ```
 
 ### The MANIPULATORS section
