@@ -83,7 +83,7 @@ This section of the CSV toolchain's configuration file contains the following en
 
 * class: Must be 'Oaipmh'.
 * output_directory: The full path to the directory where output packages are written.
-* postwritehooks[]: Repeated entries for each post-write hook script that applies. Currently, there is only one (shown in the example below), that applies an XSLT stylesheet to the OAI_DC metadata to transform it into MODS.
+* postwritehooks[]: Repeated entries for each post-write hook script used in this toolchain. Currently, MIK ships with only one post-write script (shown in the example below), which applies an XSLT stylesheet to the OAI_DC metadata to transform it into MODS. This script overwrites the source Dublin Core XML file but creates a backup before doing so.
 
 #### Example
 ```
