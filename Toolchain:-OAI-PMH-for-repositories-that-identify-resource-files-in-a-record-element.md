@@ -6,7 +6,7 @@ The toolchain creates valid Islandora import packages for platforms that include
 
 OAI-PMH provides a standardized mechanism for harvesting metadata about items but not for identifying files that make up the item. However, some OAI-PMH compliant repositories follow a convention where they put the direct link to the PDF or other resource file in a specific field in the OAI Dublin Core. For example, BePress' [Digital Commons platform](http://digitalcommons.bepress.com/cgi/viewcontent.cgi?article=1087&context=reference) puts it in the second `<dc:identifier>` element. The [RIOXX Application. Profile](http://www.rioxx.net/profiles/v2-0-final/) also specifies that the sole dc:identifier must contain a URL to the resource. This toolchain uses an XPath expression included in the .ini file to locate the resource file, and if one if found, it retrieves the file and adds it to the Islandora import package.
 
-By default, this toolchain writes the entire Dublin Core metadata record retrieved from the OAI gateway. These can be loaded into Islandora, but if you want to transform these records into MODS for loading into Islandora, you can do so by using a post-write hook script as illustrated below in the `[WRITER]` section.
+By default, this toolchain writes the Dublin Core metadata records retrieved from the OAI gateway. These can be loaded into Islandora, but if you want to transform the Dublin Core into MODS for loading into Islandora, you can do so by using a post-write hook script as illustrated below in the `[WRITER]` section.
 
 This toolchain has not been tested widely, so if you want to use it and it doesn't meet your needs, please open an issue.
 
