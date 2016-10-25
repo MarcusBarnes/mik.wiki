@@ -94,13 +94,19 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/oai_dc_to_mods.ph
 ```
 
 ### The MANIPULATORS section
-This toolchain currently does not use any manipulators. Leave this section of the .ini file empty.
-
-If you have have a use case, please file an issue.
+This toolchain can use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) and [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulators. If you have have a use case for additional manipulators, please file an issue.
 
 #### Example
 ```
 [MANIPULATORS]
+fetchermanipulators[] = "RandomSet|10"
+; fetchermanipulators[] = "SpecificSet|kora_specific_set.txt"
+```
+The input file for the Specific Set manipulator must contain OAI-PMH identifiers in the same form that the OAI provider supplies them, e.g., colons may be URL escaped, as in this example:
+
+```
+oai%3Akora.kpu.ca%3Afacultypub-1089
+oai%3Akora.kpu.ca%3Ascusc-1043
 ```
 
 ### The LOGGING section
