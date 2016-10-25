@@ -15,6 +15,7 @@ Fetcher manipulators are cumulative. In other words, if your toolchain uses more
 In addition to the two fetcher manipulators mentioned above, MIK provides some others:
 
 * [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
+* [Random Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
 * [Range Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RangeSet)
 * [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
 * [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
