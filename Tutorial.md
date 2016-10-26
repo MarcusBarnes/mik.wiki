@@ -54,7 +54,7 @@ You can prepare your CSV metadata files in any application that can save data in
 
 The mapping file contains two columns - in fact, it is also a CSV file. The column on the left identifies the field names in the "source" metadata record, and the column on the right defines the "target" MODS XML snippet that takes the value of the corresponding source field. Some important things about the snippets:
 
-* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config=foo.ini --checkconfig=snippets` command. This command does not validate your snippets against a schema.
+* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config foo.ini --checkconfig snippets` command. This command does not validate your snippets against a schema.
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS XML. In plain English, they can only contain elements listed as "top-level" in the [MODS guidelines](https://www.loc.gov/standards/mods/userguide/generalapp.html), but the elements can include any child elements that MODS allows.
 * The first row of your mapping file should not contain any column headings.
 * Snippets can contain the special `%value%` placeholder. MIK replaces this string is with the value of the source metadata field. For example, if your metadata has a Title field and its value is "Amsterdam waterfront" and Title is mapped to the MODS snippet `<titleInfo><title>%value%</title></titleInfo>`, the resulting MODS markup will look like `<titleInfo><title>Amsterdam waterfront</title></titleInfo>`.
@@ -161,7 +161,7 @@ As you can see, MIK provides some simple feedback indicating whether it encounte
 ### Activity: Test your configuration
 
 ```
-php mik --config=tutorial_config.ini --checkconfig=all
+php mik --config tutorial_config.ini --checkconfig all
 ```
 
 ## Step 5: Run MIK to create your import packages
@@ -187,7 +187,7 @@ The XML files are MODS documents, which MIK has created from the original CSV me
 ### Activity: Create your Islandora import packages
 
 ```
-php mik --config=tutorial_config.ini
+php mik --config tutorial_config.ini
 ```
 If running MIK didn't cause any error messages to appear, and you see the message indicating where your packages are, you are done using MIK! The final two steps in the tutorial are less about MIK than about the content you created using MIK.
 
