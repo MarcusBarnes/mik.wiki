@@ -1,3 +1,5 @@
+> This guide is still being developed. Let us know if you have any questions!
+
 # Overview
 
 MIK can be extended by using standard object-oriented PHP development techniques. The various components pictured in the overview diagram represent groups of object-oriented PHP code:
