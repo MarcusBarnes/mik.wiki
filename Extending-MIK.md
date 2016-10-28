@@ -14,4 +14,8 @@ Before you consider writing code to extend MIK, determine if what you want to do
 
 ## Writing post-write hook scripts
 
+[Highlight LSU's work here.]
+
 ## Writing fetchers, file getters, metadata manipulators, and writers
+
+[Use example of CSV to JSON toolchain.]
