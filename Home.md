@@ -22,4 +22,4 @@
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
 * [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
-* Extending MIK
+* [Extending MIK](https://github.com/MarcusBarnes/mik/wiki/Extending-MIK)
