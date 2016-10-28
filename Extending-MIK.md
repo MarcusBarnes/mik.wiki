@@ -101,3 +101,7 @@ Before you consider writing code to extend MIK, determine if what you want to do
 ## Writing fetchers, file getters, metadata manipulators, and writers
 
 [Use example of CSV to JSON toolchain.]
+
+## Writing tests
+
+Easy for CSV, hard for toolchains that interact with remote systems like CONTENTdm and OAI-PMH providers.
