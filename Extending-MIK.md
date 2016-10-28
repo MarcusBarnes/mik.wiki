@@ -12,6 +12,8 @@ Before you consider writing code to extend MIK, determine if what you want to do
 
 ## Writing manipulators
 
+[We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117]
+
 ## Writing post-write hook scripts
 
 [Highlight LSU's work here.]
