@@ -30,6 +30,7 @@
 
 * [Importing your packages into Islandora](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Importing-your-packages-into-Islandora)
 * [Running MIK on Windows](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Windows)
+* [Running MIK on OS X](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Mac-OS-X)
 * Automating content-creation / ingestion workflows
 * Processing large numbers of objects
 
