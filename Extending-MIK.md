@@ -96,6 +96,8 @@ Before you consider writing code to extend MIK, determine if what you want to do
 
 ## Writing post-write hook scripts
 
+Overview of post-write hook scripts is at https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks.
+
 [Highlight LSU's work here.]
 
 ## Writing fetchers, file getters, metadata manipulators, and writers
