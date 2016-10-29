@@ -47,7 +47,7 @@ Commented lines begin with a semicolon. Values that contain whitespace or specia
 
 ### The SYSTEM section
 
-This section of the configuration file must contain the following entries:
+This section of the configuration file sets or overrides configuration settings for PHP and the various third-party PHP components used by MIK. It can contain the following entries:
 
 * date_default_timezone: Optional. Provide a default timezone if date.timezone is null in the the PHP INI. You will know if you need to use this setting because Monolog will throw MIK exceptions and halt MIK. Set to one of the valid PHP timezone values listed at http://php.net/manual/en/timezones.php.
 * verify_ca: Optional. OSX's default PHP configuration use Apple's Secure Transport rather than OpenSSL, causing issues with Certificate Authority verification in Guzzle requests against websites that use HTTPS. This setting allows Guzzle to override CA verification. Note: if you set this to `false`, you are bypassing HTTPS encryption between MIK and the remote website. Use at your own risk. You will know if you need to use this setting because Guzzle will write entries in your mik.log complaining about CA verification. Default is `true`; set to `false` to ignore CA verification.
