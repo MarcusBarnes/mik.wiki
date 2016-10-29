@@ -6,7 +6,7 @@ MIK can be extended by using standard object-oriented PHP development techniques
 
 ![MIK details](https://dl.dropboxusercontent.com/u/1015702/linked_to/MIK_overview.png)
 
-For example, there are a group of fetcher classes, a group of metadata parser classes, a group of writers, etc.
+For example, there are a group of fetcher classes, a group of metadata parser classes, a group of writers, etc. A representation of the class layout (with some classes removed for brevity) is:
 
 ```
 mik/src
@@ -18,15 +18,8 @@ mik/src
 │   └── MikErrorException.php
 ├── fetchermanipulators
 │   ├── CdmByDmDate.php
-│   ├── CdmCompound.php
-│   ├── CdmNoParent.php
-│   ├── CdmSingleFileByExtension.php
-│   ├── CsvSingleFileByExtension.php
-│   ├── CsvSingleFileByFilename.php
 │   ├── Fetchermanipulator.php
-│   ├── FilterInputByPath.php
 │   ├── RandomSet.php
-│   ├── RangeSet.php
 │   └── SpecificSet.php
 ├── fetchers
 │   ├── Cdm.php
@@ -39,30 +32,17 @@ mik/src
 │   └── Filegettermanipulator.php
 ├── filegetters
 │   ├── CdmBooks.php
-│   ├── CdmCompound.php
-│   ├── CdmNewspapers.php
-│   ├── CdmPhpDocuments.php
-│   ├── CdmSingleFile.php
-│   ├── CsvCompound.php
 │   ├── CsvNewspapers.php
-│   ├── CsvSingleFile.php
 │   ├── FileGetter.php
-│   ├── OaipmhOjsPdf.php
 │   └── OaipmhXpath.php
 ├── filemanipulators
 │   ├── FileManipulator.php
 │   └── ThumbnailFromCDM.php
 ├── metadatamanipulators
-│   ├── AddContentdmData.php
-│   ├── AddCsvData.php
-│   ├── AddUuidToMods.php
-│   ├── FilterModsTopic.php
 │   ├── MetadataManipulator.php
-│   ├── MJTest.php
 │   ├── NormalizeDate.php
 │   ├── PiratizeAbstract.php
-│   ├── SimpleReplace.php
-│   └── UppercaseString.php
+│   └── SimpleReplace.php
 ├── metadataparsers
 │   ├── dc
 │   │   ├── CdmToDc.php
@@ -74,13 +54,7 @@ mik/src
 │       ├── CsvToMods.php
 │       └── Mods.php
 └── writers
-    ├── CdmBooks.php
     ├── CdmCompound.php
-    ├── CdmNewspapers.php
-    ├── CdmPhpDocuments.php
-    ├── CdmSingleFile.php
-    ├── CsvCompound.php
-    ├── CsvNewspapers.php
     ├── CsvSingleFile.php
     ├── Oaipmh.php
     └── Writer.php
