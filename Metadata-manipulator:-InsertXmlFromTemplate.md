@@ -91,4 +91,6 @@ Unlike with CSV metadata, where the variables used in the templates are column h
 </relatedItem>
 ```
 
-The most common way of determining what the nicknames for specific fields are is to use the CONTENTdm Collection Inspector (see [this Cookbook recipe](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames) for more information). You can also look at the raw CONTENTdm metadata stored in your tookchain's `temp_directory` .ini setting. However, this metadata is stored as a serialized PHP array and may not prove very useful when determining the nicknames to use in your template. The nicknames commonly look like "title", "creato", "subjec", "date", "identi", and "rights", but they can vary depending on what the corresponding human-readable labels are.
+The most common way of determining what the nicknames for specific fields are is to use the CONTENTdm Collection Inspector (see [this Cookbook recipe](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames) for more information).
+
+You can also look at the raw CONTENTdm metadata stored in your tookchain's `temp_directory` .ini setting. However, this metadata is stored as a serialized PHP array and may not prove very useful when determining the nicknames to use in your template. The nicknames commonly look like "title", "creato", "subjec", "date", "identi", and "rights", but they can vary depending on what the corresponding human-readable labels are.
