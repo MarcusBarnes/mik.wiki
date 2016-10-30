@@ -76,7 +76,7 @@ Scholarships/Awards Recipients,"<extension><scholarship_award_recipients type=""
 Notes,<note>%value%</note>
 ```
 
-### Ignoring source metadata elements that you don't want in your MODS, and adding MODS elements that don't exist in your source metadata
+### Ignoring source metadata elements that you don't want in your MODS
 
 If a source metadata field is not represented in your mappings file, MIK ignores it. So for example, if:
 
@@ -86,7 +86,9 @@ If a source metadata field is not represented in your mappings file, MIK ignores
 
 MIK doesn't add that metadata to the MODS documents it creates.
 
-However, you can add snippets that don't correspond to a source field name. If you want to add target elements to your Islandora metadata that don't have a corresponding source element, you can do so by using `null` plus an integer as the source field name placeholder, as illustrated below: 
+### Using "null mappings" to add MODS elements that don't exist in your source metadata
+
+You can add MODS snippets that don't correspond to a source field name using "null mappings". If you want to add target elements to your Islandora metadata that don't have a corresponding source element, you can do so by using `null` plus an integer as the source field name placeholder, as illustrated below: 
 
 ```
 null0,<accessCondition>This resource is in the Public Domain.</accessCondition>
