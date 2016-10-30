@@ -74,9 +74,62 @@ Overview of post-write hook scripts is at https://github.com/MarcusBarnes/mik/wi
 
 [Highlight LSU's work here.]
 
-## Writing fetchers, file getters, metadata manipulators, and writers
+## Writing fetchers, file getters, metadata parsers, and writers
 
-[Use example of CSV to JSON toolchain.]
+MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. To illustrate how this would work, there are sample components of a CSV to JSON toolchain that work with existing CSV components. The sample components are:
+
+* src/metadataparsers/json/Json.php
+* src/metadataparsers/json/CsvToJson.php
+* src/metadatamanipulators/SplitRepeatedValuesInJson.php
+* src/writers/CsvSingleFileJson.php
+
+We do not need to write fetcher and file getter classes for this CSV to JSON toolchain because the existing CSV fetcher and single-file file getter can be used. The ability to reuse these components is evident in the sample .ini file for our new toolchain:
+
+```
+; MIK configuration file for the demonstration CSV to JSON toolchain.
+
+: This toolchain is intended to illustrate how to extend MIK to create
+; output that differs from Islandora ingest packages. In this case, the
+: metadata files are in serialized JSON format, not XML. Uses the existing
+; Csv fetcher and CsvSingleFile filegetter.
+
+; This toolchain is not intended to be used in production.
+
+[SYSTEM]
+
+[CONFIG]
+config_id = MIK CSV to JSON test
+last_updated_on = "2016-10-27"
+last_update_by = "Mark Jordan"
+
+[FETCHER]
+class = Csv
+input_file = "tutorial_metadata.csv"
+temp_directory = "/tmp/csv_to_json_temp"
+record_key = Identifier
+
+[METADATA_PARSER]
+class = json\CsvToJson
+; No mappings file; CSV column headings are used as the keys in the JSON.
+
+[FILE_GETTER]
+class = CsvSingleFile
+input_directory = "/home/mark/Downloads/mik_tutorial_data"
+temp_directory = "/tmp/csv_to_json_temp"
+file_name_field = File
+
+[WRITER]
+class = CsvSingleFileJson
+output_directory = "/tmp/csv_to_json_output"
+preserve_content_filenames = true
+
+[MANIPULATORS]
+metadatamanipulators[] = "SplitRepeatedValuesInJson|Subjects|;"
+
+[LOGGING]
+path_to_log = "/tmp/csv_to_json_output/mik.log"
+path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
+```
 
 ## Writing tests
 
