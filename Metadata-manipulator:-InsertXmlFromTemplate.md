@@ -55,7 +55,7 @@ can generate a MODS fragment like
    </location>
 </relatedItem>
 ```
-The strings between the `{{ }}` characters are field names from CSV file, e.g.:
+In Twig templates, the double curly brackets are called "delimiters" and the string between them is a "variable". In the implementation of Twig templates used in this metadata manipulator, the variables are field names from your CSV metadata file, e.g.:
 
 ```
 "Title","Description","RelatedTitle","RelatedIdentifier","RelatedUrl"
@@ -69,5 +69,20 @@ Note that you may need to include the following option in your .ini file's `[MET
 repeatable_wrapper_elements[] = titleInfo
 ```
 
-
 This manipulator invokes the specified Twig template and interpolates the fields' values.
+
+# Using this manipulator with CONTENTdm toolchains
+
+Unlike with CSV metadata, where the variables used in the templates are column headings, when used with CONTENTdm toolchains, the variables are the internal "nicknames" that CONTENTdm assigns to fields. For example, the example template above, used with a CONTENTdm toolchain, might look like this:
+
+```xml
+<relatedItem type="host">
+   <titleInfo>
+      <title>{{ titler }}</title>
+   </titleInfo>
+   <identifier type="local">{{ identir }}</identifier>
+   <location>
+      <url>{{ identiu }}</url>
+   </location>
+</relatedItem>
+```
