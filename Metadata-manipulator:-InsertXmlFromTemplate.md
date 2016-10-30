@@ -10,7 +10,7 @@ Can be used with CSV and CONTENTdm toolchains that output MODS.
 
 To register this manipulator in your toolchain, add an entry similar to the following to the "[MANIPULATORS]" section of your .ini file. The manipulator's configuration signature is:
 
-`metadatamanipulators[] = "InsertXmlFromTemplate|Publisher|/tmp/twigtemplates/publisher.xml"``
+`metadatamanipulators[] = "InsertXmlFromTemplate|Publisher|/tmp/twigtemplates/related_item.xml"``
 
 
 # Parameters
