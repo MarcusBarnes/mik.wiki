@@ -1,6 +1,6 @@
 # Overview
 
-This metadata manipulator generates MODS XML from external templates.
+This metadata manipulator generates MODS XML from external [Twig](http://twig.sensiolabs.org/) templates.
 
 # Toolchains
 
