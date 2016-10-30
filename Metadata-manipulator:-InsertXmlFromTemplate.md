@@ -61,7 +61,7 @@ can generate a MODS fragment like
    </location>
 </relatedItem>
 ```
-This manipulator invokes the specified Twig template and interpolates the fields' values. In Twig templates, the double curly brackets are called "delimiters" and the string between them is a "variable". In the implementation of Twig templates used in this metadata manipulator, the variables are column headings from your CSV metadata file, e.g.:
+This manipulator invokes the specified Twig template and interpolates values from your source metadata to generate MODS XML fragments. In Twig templates, the double curly brackets are called "delimiters" and the string between them is a "variable". In the implementation of Twig templates used in this metadata manipulator, the variables are column headings from your CSV metadata file, e.g.:
 
 ```
 "Title","Description","RelatedTitle","RelatedIdentifier","RelatedUrl"
