@@ -72,7 +72,7 @@ Before you consider writing code to extend MIK, determine if what you want to do
 
 Overview of post-write hook scripts is at https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks.
 
-[Highlight LSU's work here.]
+Developers at Louisiana State University Library have contributed a post-write hook script that uses the [Saxon](http://www.saxonica.com/html/documentation/about/whatis.html) XSLT processor to apply some XSLT 2.0 stylesheets to MODS XML files. They have provided a brief [overview](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.md). The [script itself](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.php) is fairly simple, but it applies a wide range of cleanup stylesheets to the MODS files.
 
 ## Writing fetchers, file getters, metadata parsers, and writers
 
