@@ -64,6 +64,8 @@ mik/src
 
 Before you consider writing code to extend MIK, determine if what you want to do can be accomplished via settings in your .ini file.
 
+In particular, MIK's manipulators, which are registered in an .ini file's `[MANIPULATORS]` section, can add a lot of extra functionality to toolchains. Many manipulators take parameters, which lets you further customize them. The [overview](https://github.com/MarcusBarnes/mik/wiki/Manipulators) provides links to the wiki pages for some manipulators. Take a look in the source code directories for the [fetcher manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/fetchermanipulators) and [metadata manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/metadatamanipulators).
+
 ## Writing manipulators
 
 [We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117]
