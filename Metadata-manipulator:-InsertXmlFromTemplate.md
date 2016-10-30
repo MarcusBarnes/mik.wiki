@@ -20,13 +20,17 @@ This manipulator takes two parameters:
 * The first parameter (required) is the name of the source field from your mappings file that the manipulator will be applied to. Null mappings are allowed.
 * The second parameter (required) is the absolute path to the Twig template you want to apply to the field.
 
-The source field name used in as the first parameter is used simply to ensure that the manipulator is executed. Unlike standard MIK field mappings, which populate a simple MODS snippet with the source field's value, the source field's value may not be used in the template (that is up to you). An example mapping used for this manipulator is:
+The source field name used in as the first parameter is used simply to ensure that the manipulator is executed. Unlike standard MIK field mappings, which populate a simple MODS snippet with the source field's value, the source field's value may or may not be used in the template (that is up to you). If it is used, it is not represented by the  `%value%` token used in simple mappings, it will be represented using a variable based on its field name, as described below.
+
+Null mappings (described in more detail in the MIK wiki's [Mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) page) are convenient for use with this manipulator. An example null mapping used for this manipulator is:
 
 ```
 null3,"<relatedItem></relatedItem>
 ```
+In your .ini file, you would need to specify `null3` as the first parameter, like this:
 
-Null mappings (described in more detail in the MIK wiki's [Mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) page) are convenient for use with this manipulator.
+`metadatamanipulators[] = "InsertXmlFromTemplate|null3|/tmp/twigtemplates/related_item.xml"``
+
 
 # Functionality
 
