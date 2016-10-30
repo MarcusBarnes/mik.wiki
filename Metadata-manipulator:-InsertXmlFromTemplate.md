@@ -17,7 +17,7 @@ To register this manipulator in your toolchain, add an entry similar to the foll
 
 This manipulator takes two parameters:
 
-* The first parameter (required) is the name of the source field from your mappings file that the manipulator will be applied to. `null` fields are allowed.
+* The first parameter (required) is the name of the source field from your mappings file that the manipulator will be applied to. Null mappings are allowed.
 * The second parameter (required) is the absolute path to the Twig template you want to apply to the field.
 
 The source field name used in as the first parameter is used simply to ensure that the manipulator is executed. Unlike standard MIK field mappings, which populate a simple MODS snippet with the source field's value, the source field's value may not be used in the template (that is up to you). An example mapping used for this manipulator is:
@@ -25,6 +25,8 @@ The source field name used in as the first parameter is used simply to ensure th
 ```
 null3,"<relatedItem></relatedItem>
 ```
+
+Null mappings (described in more detail in the MIK wiki's [Mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) page) are convenient for use with this manipulator.
 
 # Functionality
 
