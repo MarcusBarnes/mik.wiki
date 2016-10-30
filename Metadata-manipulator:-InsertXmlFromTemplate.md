@@ -17,17 +17,57 @@ To register this manipulator in your toolchain, add an entry similar to the foll
 
 This manipulator takes two parameters:
 
-* The first parameter (required) is the pattern to match on. This pattern is a PHP [Perl Compatible Regular Expression](http://php.net/manual/en/pcre.pattern.php), without any leading or trailing quotation marks.
-* The second parameter (required) is the replacement text.
+* The first parameter (required) is the name of the source field from your mappings file that the manipulator will be applied to. `null` fields are allowed.
+* The second parameter (required) is the absolute path to the Twig template you want to apply to the field.
 
-Backreferences (e.g., `$1`, `$2`, etc.) are allowed.
+The source field name used in as the first parameter is used simply to ensure that the manipulator is executed. Unlike standard MIK field mappings, which populate a simple MODS snippet with the source field's value, the source field's value may not be used in the template (that is up to you). An example mapping used for this manipulator is:
+
+```
+null3,"<relatedItem></relatedItem>
+```
 
 # Functionality
 
-Unlike other metadata manipulators that apply to MODS toolchains, this metadata manipulator does not manipulate the PHP DOM. Instead, it performs `preg_replace()` operations directly to the incoming XML fragment. Therefore, to make matches (and corresponding replacements) as precise as possible, you should include in your pattern any contextual string data that will limit the search and replace to only the elements you want to modify. In the example above, `Page` will only be replaced with `Part` if it occurs immediately following the `<title>` markup.
+The [Twig](http://twig.sensiolabs.org/) templating engine provides a flexible way to interpolate values into XML templates. For example, a template like this:
 
-If this manipulator modifies an XML fragment, it writes an entry to the manipulator log indicating the record key plus the before and after fragment, like this:
+```xml
+<relatedItem type="host">
+   <titleInfo>
+      <title>{{ RelatedTitle }}</title>
+   </titleInfo>
+   <identifier type="local">{{ RelatedIdentifier }}</identifier>
+   <location>
+      <url>{{ RelatedUrl }}</url>
+   </location>
+</relatedItem>
+```
+
+can generate a MODS fragment like
+
+```xml
+  <relatedItem type="host">
+   <titleInfo>
+      <title>A Complete Guide to Kittens</title>
+   </titleInfo>
+   <identifier type="local">kitteng-5601</identifier>
+   <location>
+      <url>https://kittenguide.com</url>
+   </location>
+</relatedItem>
+```
+The strings between the `{{ }}` characters are field names from CSV file, e.g.:
 
 ```
-[2016-09-20 14:53:02] config.INFO: SimpleReplace {"Record key":"90","Input":"<titleInfo><title>Page 1</title></titleInfo>","Modified version":"<titleInfo><title>Part 1</title></titleInfo>"} []
+"Title","Description","RelatedTitle","RelatedIdentifier","RelatedUrl"
+"A very cute cat","This cat is so cute I had to submit it for inclusion in the Complete Guide.","A Complete Guide to Kittens","kitteng-5601","https://kittenguide.com"
 ```
+
+Note that you may need to include the following option in your .ini file's `[METADATA_PARSER]` section if you template contains elements that are used elsewhere in the MODS file, such as is the case with the example above with `<titleInfo>`:
+
+```
+[METADATA_PARSER]
+repeatable_wrapper_elements[] = titleInfo
+```
+
+
+This manipulator invokes the specified Twig template and interpolates the fields' values.
