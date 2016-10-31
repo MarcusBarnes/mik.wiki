@@ -99,10 +99,4 @@ path_to_log = "/tmp/mik.csv.log"
 path_to_manipulator_log = '/tmp/mik_manipulator.log'
 ```
 
-Full documentation for .ini files used in the following toolchains is available:
-
-* [CONTENTdm newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-newspapers)
-* [CONTENTdm single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-single-file-objects)
-* [CONTENTdm compound PDF documents](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-compound-PDFs)
-* CONTENTdm books
-* [CSV single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects)
+Full documentation for .ini files used in MIK's toolchains is available from the list at https://github.com/MarcusBarnes/mik/wiki.
