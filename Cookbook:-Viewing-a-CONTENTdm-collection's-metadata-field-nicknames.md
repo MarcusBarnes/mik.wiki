@@ -42,4 +42,6 @@ CONTENTdm file name => find
 ```
 The human-readable metadata field label is on the left, and the field's nickname is on the right.
 
+If you don't want to install and run the CONTENTdm Collection Inspector, you can look at the raw CONTENTdm metadata that MIK retrieves from CONTENTdm. This metadata is available in your tookchain's temp_directory .ini setting. However, this metadata is stored as a serialized PHP array and may not prove very useful when determining the nicknames to use in your template. The nicknames commonly look like "title", "creato", "subjec", "date", "identi", and "rights", but they can vary depending on what the corresponding human-readable labels are.
+
 [Cookbook table of contents](The-MIK-Cookbook)
