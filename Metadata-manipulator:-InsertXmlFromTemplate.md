@@ -51,14 +51,14 @@ The [Twig](http://twig.sensiolabs.org/) templating engine provides a flexible wa
 can generate a MODS fragment like
 
 ```xml
-  <relatedItem type="host">
-   <titleInfo>
-      <title>A Complete Guide to Kittens</title>
-   </titleInfo>
-   <identifier type="local">kitteng-5601</identifier>
-   <location>
-      <url>https://kittenguide.com</url>
-   </location>
+<relatedItem type="host">
+  <titleInfo>
+     <title>A Complete Guide to Kittens</title>
+  </titleInfo>
+  <identifier type="local">kitteng-5601</identifier>
+  <location>
+     <url>https://kittenguide.com</url>
+  </location>
 </relatedItem>
 ```
 This manipulator invokes the specified Twig template and interpolates values from your source metadata to generate MODS XML fragments. In Twig templates, the double curly brackets are called "delimiters" and the string between them is a "variable". In the implementation of Twig templates used in this metadata manipulator, the variables are column headings from your CSV metadata file, e.g.:
@@ -67,6 +67,8 @@ This manipulator invokes the specified Twig template and interpolates values fro
 "Title","Description","RelatedTitle","RelatedIdentifier","RelatedUrl"
 "A very cute cat","This cat is so cute I had to submit it for inclusion in the Complete Guide.","A Complete Guide to Kittens","kitteng-5601","https://kittenguide.com"
 ```
+Templates should have a top-level MODS element as their outer-most element, but can include arbitrarily complex markup inside the top level. Twig [features](http://twig.sensiolabs.org/doc/templates.html) such as control structures, functions, and whitespace control are availble; the only caveat is that variables passed into templates by this metadata manipulator are always strings, so Twig control structures that apply to iterators such as `{% for item in navigation %}` won't be useful.
+
 # Using this manipulator with CONTENTdm toolchains
 
 Unlike with CSV metadata, where the variables used in the templates are column headings, when used with CONTENTdm toolchains, the variables are the internal "nicknames" that CONTENTdm assigns to fields. For example, the example template above, used with a CONTENTdm toolchain, might look like this:
