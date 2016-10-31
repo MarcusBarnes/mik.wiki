@@ -1,6 +1,6 @@
 ## Overview
 
-This toolchain allows the creation of Islandora import packages consisting of compound objects where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The toolchian allows metadata describing the compound object as a whole and, optionally, metadata describing individual child objects. The resulting Islandora import packages can then be ingested into Islandora using the Islandora Compound Batch module.
+This toolchain allows the creation of Islandora import packages consisting of compound objects where the metadata describing a set of objects is in a Comma Separated Value (CSV) file. The toolchian allows metadata describing the compound object as a whole and, optionally, metadata describing individual child objects. The resulting Islandora import packages can then be ingested into Islandora using the [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module.
 
 Currently, this toolchain only works with flat compound objects. Compound objects may have any number of children, but all children must be immediate ancestors of the compound object. In other words, nested or hierarchical structures are not supported.
 
