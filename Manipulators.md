@@ -37,6 +37,15 @@ Documentation for the following metadata manipulators is available:
 * [Normalize Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
 * [Simple Replace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
 
+Note that the data altered by one metadata manipulator can itself be manipulated by other manipulators. Manipulators run in the order they appear in the .ini file. For example, in the following configuration, any occurrences of 'colour' will end up being replaced with 'hue', since the output of the first one becomes the input of the second. 
+
+```
+[MANIPULATORS]
+metadatamanipulators[] = "SimpleReplace|/colour/|color"
+metadatamanipulators[] = "SimpleReplace|/color/|hue"
+```
+This example uses two instances of the SimpleReplace metadata manipulator, but this behavior applies across all metadata manipulators.
+
 ### File getter manipulators
 
 File getter manipulators let you modify or refine information about where MIK can find certain types of files. For example, in a CONTENTdm toolchain, you might want to tell MIK to get the master TIFF files for a collection of images in a specific directory on a file server. The file getter manipulators currently available include:
