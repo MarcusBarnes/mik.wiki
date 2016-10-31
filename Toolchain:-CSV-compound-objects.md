@@ -39,15 +39,15 @@ The full path to the input directory must be specified in the [FILE_GETTER] sect
 
 ## Preparing the CSV metadata file
 
-The CSV input file is similar to the one used by the [CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects), except that it adds a few additional required columns. A very simple example CSV file that contains rows describing both compound-level objects and child-level objects is:
+The CSV input file is similar to the one used by the [CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects), except that it adds a few additional required columns. A very simple example CSV file, corresponding to the input directory example above, that contains rows describing both compound-level objects and child-level objects is:
 
 ```
 Identifier,Child,Directory,Title,Date,Description
-1,,compunddobject1,Title 1,2016-08-05,"I am the first compound object."
-2,,cmpunddobject1,Title 2,2016-08-05,"I am the second compound object."
-3,01,compunddobject1,"Title 2 - First image",2016-08-05,"The first image in Compound 2"
-4,02,compunddobject1,"Title 2 - Second image",2016-08-05,"The second image in Compound 2"
-5,,compunddobject1,Compound 3,2016-08-05,"I am the third compound object."
+1,,compounddobject1,Compound 1,2016-08-05,"I am the first compound object."
+2,,compounddobject2,Compound 2,2016-08-05,"I am the second compound object."
+3,01,compounddobject2,"Compound 2 - First image",2016-08-05,"The first image in Compound 2"
+4,02,compounddobject2,"Compound 2 - Second image",2016-08-05,"The second image in Compound 2"
+5,,compounddobject3,Compound 3,2016-08-05,"I am the third compound object."
 ```
 
 In this example, two of the chidren of the compound object with the identifier `2` have their own rows in the metadata file (as indicated by the values in the `Child` column and the parent's input directory in the `Directory` column), so they will have full MODS.xml files generated for them containing the values in the remaining columns. All other child objects will get minimal MODS.xml files containing only a title, which is derived from a template containing the parent compound object's title and the child's sequence in the parent compound object.
