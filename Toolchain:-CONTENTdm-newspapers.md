@@ -144,9 +144,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 * class: Must be 'CdmNewspapers'.
 * output_directory: The full path to the directory where output packages are written.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
-* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
-
-
+* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated; if not included, all datastreams will be created. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
 
 #### Example
 ```
@@ -158,7 +156,12 @@ metadata_filename = 'MODS.xml'
 postwritehooks[] = "php extras/scripts/postwritehooks/validate_mods.php"
 postwritehooks[] = "php extras/scripts/postwritehooks/generate_fits.php"
 postwritehooks[] = "php extras/scripts/postwritehooks/object_timer.php"
-; datastreams[] = MODS
+datastreams[] = MODS
+datastreams[] = OBJ
+; datastreams[] = JP2
+; datastreams[] = TN
+; datastreams[] = JPEG
+; datastreams[] = OCR
 ```
 ### The MANIPULATORS section
 This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
