@@ -136,3 +136,5 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 ## Writing tests
 
 Easy for CSV, hard for toolchains that interact with remote systems like CONTENTdm and OAI-PMH providers.
+
+End-to-end test for the CsvToJson toolchain is in `tests/CsvToJsonToolchainTest.php`.
