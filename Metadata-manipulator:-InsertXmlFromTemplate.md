@@ -24,13 +24,13 @@ The source field name used in as the first parameter is really just a placeholde
 
 
 ```
-null3,"<relatedItem></relatedItem>"
+Publisher,"<relatedItem></relatedItem>"
 ```
-In your .ini file, you would need to specify `null3` as the first parameter, like this:
+In your .ini file, you would need to specify `Publisher` as the first parameter, like this:
 
-`metadatamanipulators[] = "InsertXmlFromTemplate|null3|/tmp/twigtemplates/related_item.xml"``
+`metadatamanipulators[] = "InsertXmlFromTemplate|Publisher|/tmp/twigtemplates/related_item.xml"``
 
-Also, unlike other entries in a mappings file, the snippet mapped from the source field identified in the first parameter does not get inserted into the MODS document. Like the source field in this mapping, the snippet is just a placeholder. Instead of the snippet being inserted into the MODS document, the output of the template is inserted. The snippet is required only because MIK mappings can't be empty.
+Also, unlike other entries in a mappings file, the snippet mapped from the source field specified in the first parameter does not get inserted into the MODS document. Like the source field in this mapping, the snippet is just a placeholder. Instead of the snippet being inserted into the MODS document, the output of the template is inserted. The snippet is required only because MIK mappings can't be empty.
 
 
 # Functionality
