@@ -24,7 +24,7 @@ The Specific Set fetcher manipulator lets you define a list of objects to proces
 
 ### Metadata manipulators
 
-MIK offers "metadata manipulators", which are components of a toolchain that take a snippet from the mappings file and modify it before adding it to the MODS or DC XML file. You register metadata manipulators in the toolchain's .ini file (as illustrated above). One metadata manipulator you will use often is the `FilterModsTopic` manipulator, which splits repeated subject terms in your source metadata into separate MODS `<topic>` elements. Another common one is `FilterDate`, which lets you modify the format that dates are in.
+Metadata manipulators are components of a toolchain that take a snippet from the mappings file and modify it before adding it to the MODS or DC XML file. You register metadata manipulators in the toolchain's .ini file (as illustrated above). One metadata manipulator you will use often is the `FilterModsTopic` manipulator, which splits repeated subject terms in your source metadata into separate MODS `<topic>` elements. Another common one is `FilterDate`, which lets you modify the format that dates are in.
 
 An important design goal of metadata manipulators is that they let you clean up your source metadata before it gets imported into Islandora. For example, if you had a set of dates that were in US-style mm/dd/yy format and you wanted to convert them into yyyy-mm-dd format, you could do that with a metadata manipulator.
 
@@ -36,6 +36,7 @@ Documentation for the following metadata manipulators is available:
 * [Filter MODS Topic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
 * [Normalize Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
 * [Simple Replace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
+* [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
 
 Note that the data altered by one metadata manipulator can itself be manipulated by other manipulators. Manipulators run in the order they appear in the .ini file. For example, in the following configuration, any occurrences of 'colour' will end up being replaced with 'hue', since the output of the first one becomes the input of the second. 
 
