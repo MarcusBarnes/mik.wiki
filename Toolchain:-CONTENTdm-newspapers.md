@@ -74,14 +74,14 @@ last_update_by = "Mark Jordan"
 ```
 ### The FETCHER section
 
-This section of the configuration file must contain the following entries:
+This section of the configuration file contains the following entries:
 
-* class: Must be 'Cdm'.
-* alias: The CONTENTdm alias (collection string) for the source collection, without the leading `/`.
-* temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
-* ws_url: The full URL to your CONTENTdm server's web services API endpoint.
+* class: Required. Must be 'Cdm'.
+* alias: Required. The CONTENTdm alias (collection string) for the source collection, without the leading `/`.
+* temp_directory: Required. Full path to the directory where the fetchers write data for use later in the toolchain.
+* ws_url: Required. The full URL to your CONTENTdm server's web services API endpoint.
 * use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
-* record_key: Must be 'pointer'.
+* record_key: Required. Must be 'pointer'.
 
 #### Example
 
@@ -94,14 +94,15 @@ ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 record_key = pointer
 ```
 ### The METADATA_PARSER section
+
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
-* class: Must be 'mods\CdmToMods'.
-* alias: The CONTENTdm alias (collection string) for the source collection, without the leading `/`.
-* ws_url: The full URL to your CONTENTdm server's web services API endpoint.
+* class: Required. Must be 'mods\CdmToMods'.
+* alias: Required.  CONTENTdm alias (collection string) for the source collection, without the leading `/`.
+* ws_url: Required. The full URL to your CONTENTdm server's web services API endpoint.
 * mapping_csv_path: The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
-* include_migrated_from_uri: If set to 'true', adds an `<identifier>` element to the object's MODS XML that indicates the source object's reference URL in CONTENTdm. An example of this element is `<identifier type="uri" invalid="yes" displayLabel="Migrated From">http://content.lib.sfu.ca/cdm/ref/collection/CT_1930-34/id/17583</identifier>`
-* repeatable_wrapper_elements: By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
+* include_migrated_from_uri: Required. If set to 'true', adds an `<identifier>` element to the object's MODS XML that indicates the source object's reference URL in CONTENTdm. An example of this element is `<identifier type="uri" invalid="yes" displayLabel="Migrated From">http://content.lib.sfu.ca/cdm/ref/collection/CT_1930-34/id/17583</identifier>`
+* repeatable_wrapper_elements: Optional. By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
 
 
 #### Example
@@ -117,13 +118,14 @@ include_migrated_from_uri = TRUE
 repeatable_wrapper_elements[] = extension
 ```
 ### The FILE_GETTER section
+
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
-* class: Must be 'CdmNewspapers'.
-* input_directory: The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above. Note that the more specific the paths in this option, the faster MIK will be; using multiple specific paths instead of a single high-level directory path here is recommended. You can also use the [FilterCdmNewspaperMasterPaths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths) file getter manipulator to help specify the set of paths that MIK looks for master files in.
-* temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
-* ws_url: The full URL to your CONTENTdm server's web services API endpoint.
-* utils_url: The full URL to your CONTENTdm server's web "utilities" directory. More information is available in the API entries listed under the "CONTENTdm Website API Reference — utils" section of the [CONTENTdm API documentation](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference.en.html).
+* class: Required. Must be 'CdmNewspapers'.
+* input_directory: Required. The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above. Note that the more specific the paths in this option, the faster MIK will be; using multiple specific paths instead of a single high-level directory path here is recommended. You can also use the [FilterCdmNewspaperMasterPaths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths) file getter manipulator to help specify the set of paths that MIK looks for master files in.
+* temp_directory: Required. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
+* ws_url: Required. The full URL to your CONTENTdm server's web services API endpoint.
+* utils_url: Required. The full URL to your CONTENTdm server's web "utilities" directory. More information is available in the API entries listed under the "CONTENTdm Website API Reference — utils" section of the [CONTENTdm API documentation](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference.en.html).
 
 #### Example
 ```
@@ -139,10 +141,11 @@ utils_url = "http://content.lib.sfu.ca/utils/"
 ```
 
 ### The WRITER section
+
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
-* class: Must be 'CdmNewspapers'.
-* output_directory: The full path to the directory where output packages are written.
+* class: Required. Must be 'CdmNewspapers'.
+* output_directory: Required. The full path to the directory where output packages are written.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated; if not included, all datastreams will be created. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
 
@@ -164,6 +167,7 @@ datastreams[] = OBJ
 ; datastreams[] = OCR
 ```
 ### The MANIPULATORS section
+
 This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
 
 #### Example
@@ -198,10 +202,11 @@ The CdmNewspapers writer creates a basic MODS file for each newspaper page, like
 This MODS assigns the page's title, and also includes any other elements such as `<identifier>` elements containing the URL of the corresponding page in CONTENTdm or a UUID, that are added via configuration options in the .ini file.
 
 ### The LOGGING section
+
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* path_to_log: The full path to the standard log generated by MIK.
-* path_to_manipulator_log: The full path to the log that the manipulators write status and error messages to.
+* path_to_log: Required. The full path to the standard log generated by MIK.
+* path_to_manipulator_log: Required. The full path to the log that the manipulators write status and error messages to.
 
 #### Example
 ```
