@@ -140,6 +140,7 @@ This section of the CSV toolchain's configuration file contains the following en
 
 * class: Must be 'CsvCompound'.
 * output_directory: The full path to the directory where output packages are written.
+* metadata_filename: Required; the name of the metadata filename. Must be 'MODS.xml'.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
 * child_title: A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%`. For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; a value of "Page %sequence_number%" would produce child object titles like "Page 5".
@@ -150,6 +151,7 @@ This section of the CSV toolchain's configuration file contains the following en
 [WRITER]
 class = CsvCompound
 output_directory = "/tmp/csv_compound_example_output"
+metadata_filename = "MODS.xml"
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
 ; During testing, we're just interested in MODS
 ; datastreams[] = OBJ
