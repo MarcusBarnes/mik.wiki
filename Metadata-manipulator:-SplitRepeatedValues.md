@@ -31,7 +31,7 @@ Subjects,<subject><topic>%value%</topic></subject>
 
 This manipulator takes three required parameters:
 
-* The first parameter is the name of the source field in your metadata mapping. This field must exist in your source metadata; you cannot use "null" mappings (see below for more detail).
+* The first parameter is the name of the source field in your metadata mapping. For CSV toolchains, use the source field label; for CONTENTdm toolchains, use the CONTENTdm [nickname](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames) of the source field. The field must exist in your source metadata; you cannot use "null" mappings (see below for more detail).
 * The second parameter is an XPath expression identifying the MODS element that is the target for the mapping. Do not include the 'mods' namespace.
 * The third parameter is the character that delimits the repeated values in the source metadata. Any character or string that works as the first parameter of PHP's `explode()` function is allowed, except for the pipe (`|`).
 
