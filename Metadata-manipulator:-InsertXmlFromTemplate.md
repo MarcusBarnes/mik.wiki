@@ -17,12 +17,11 @@ To register this manipulator in your toolchain, add an entry similar to the foll
 
 This manipulator takes two parameters:
 
-* The first parameter (required) is the name of the source field from your mappings file that the manipulator will be applied to. Null mappings are allowed. Note that field names cannot contain spaces.
+* The first parameter (required) is the name of the source field from your mappings file that the manipulator will be applied to. Null mappings (described in more detail in the MIK wiki's [Mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) page) are allowed. Note that field names cannot contain spaces.
 * The second parameter (required) is the absolute path to the Twig template you want to apply to the field.
 
-The source field name used in as the first parameter is used simply to ensure that the manipulator is executed. Unlike standard MIK field mappings, which populate a simple MODS snippet with the source field's value using the `%value%` placeholder, the source field's value may or may not be used in the template (that is up to you). If it is used, it is not represented by the `%value%` placeholder used in simple mappings, it will be represented using a variable based on its field name, as described below.
+The source field name used in as the first parameter is really just a placeholder to ensure that the manipulator is executed. Unlike standard MIK field mappings, which populate a simple MODS snippet with the source field's value using the `%value%` placeholder, the source field's value may or may not be used in the template (that is up to you). If it is used, it is not represented by the `%value%` placeholder used in simple mappings, it will be represented using a variable based on its field name, as described below.
 
-Null mappings (described in more detail in the MIK wiki's [Mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) page) are convenient for use with this manipulator. An example null mapping used for this manipulator is:
 
 ```
 null3,"<relatedItem></relatedItem>"
@@ -30,6 +29,8 @@ null3,"<relatedItem></relatedItem>"
 In your .ini file, you would need to specify `null3` as the first parameter, like this:
 
 `metadatamanipulators[] = "InsertXmlFromTemplate|null3|/tmp/twigtemplates/related_item.xml"``
+
+Also, unlike other entries in a mappings file, the snippet does not get inserted into the MODS document. Like the source element in the mapping, the snippet is just a placeholder. Instead of the snippet being inserted into the MODS document, the output of the template is inserted. The snippet is required only because MIK mappings can't be empty.
 
 
 # Functionality
