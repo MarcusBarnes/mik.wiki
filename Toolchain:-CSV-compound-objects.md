@@ -83,17 +83,17 @@ last_update_by = "Mark Jordan"
 ```
 ### The FETCHER section
 
-This section of the configuration file must contain the following entries:
+This section of the configuration file contains the following entries:
 
-* class: Must be 'Csv'.
-* input_file: Full path to the CSV file that contains the data describing the objects you are ingesting into Islandora
-* temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
-* field_delimiter: Optional; default is a comma (`,`). The string or character used in the CSV file to delimit fields. To read a tab-delimited file, use an actual tab character enclosed in quotation marks, not \t.
-* field_enclosure: Optional; default is double quotation mark (`"`). The string or character used in the CSV file to wrap values of fields that contain spaces.
-* escape_character: Optional; default is backslash (`\`). The string or character used in the CSV file to escape field delimiters or field enclosure characters within field values.
-* use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
+* class: Required. Must be 'Csv'.
+* input_file: Required. Full path to the CSV file that contains the data describing the objects you are ingesting into Islandora
+* temp_directory: Required. Full path to the directory where the fetchers write data for use later in the toolchain.
+* field_delimiter: Optional. Default is a comma (`,`). The string or character used in the CSV file to delimit fields. To read a tab-delimited file, use an actual tab character enclosed in quotation marks, not \t.
+* field_enclosure: Optional. Default is double quotation mark (`"`). The string or character used in the CSV file to wrap values of fields that contain spaces.
+* escape_character: Optional. Default is backslash (`\`). The string or character used in the CSV file to escape field delimiters or field enclosure characters within field values.
+* use_cache: Optional. Set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
 * record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
-* child_key: The column label identifying the field that contains the sequence number of the child object that the row's metadata applies to. Leave blank in rows that apply to parent compound objects.
+* child_key: Required. The column label identifying the field that contains the sequence number of the child object that the row's metadata applies to. Leave blank in rows that apply to parent compound objects.
 
 #### Example
 
@@ -107,11 +107,12 @@ record_key = Identifier
 child_key = Child
 ```
 ### The METADATA_PARSER section
+
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* class: Must be 'mods\CsvToMods'.
-* mapping_csv_path: The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
-* repeatable_wrapper_elements: Optional; by default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
+* class: Required. Must be 'mods\CsvToMods'.
+* mapping_csv_path: Required. The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
+* repeatable_wrapper_elements: Optional. By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
 
 #### Example
 ```
@@ -120,11 +121,12 @@ class = mods\CsvToMods
 mapping_csv_path = "cartoons_mappings.csv"
 ```
 ### The FILE_GETTER section
+
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* class: Must be 'CsvCompound'.
-* input_directory: The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
-* temp_directory: Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
+* class: Required. Must be 'CsvCompound'.
+* input_directory: Required. The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
+* temp_directory: Required. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * compound_directory_field: The column label indicating the column containing each compound object's child files.
 
 #### Example
@@ -136,15 +138,16 @@ temp_directory = "/tmp/csv_example_temp"
 compound_directory_field = Directory
 ```
 ### The WRITER section
+
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* class: Must be 'CsvCompound'.
-* output_directory: The full path to the directory where output packages are written.
-* metadata_filename: Required; the name of the metadata filename. Must be 'MODS.xml'.
+* class: Required. Must be 'CsvCompound'.
+* output_directory: Required. The full path to the directory where output packages are written.
+* metadata_filename: Required. The name of the metadata filename. Must be 'MODS.xml'.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
-* child_title: A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%`. For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; a value of "Page %sequence_number%" would produce child object titles like "Page 5".
-* child_sequence_separator: Optional; the string (usually one character) that is used in child object filenames to delimit the child's sequence number within the compound object. Defaults to an underscore ('_'). The sequence number must be the last segment in the child filename.
+* child_title: Required. A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%`. For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; a value of "Page %sequence_number%" would produce child object titles like "Page 5".
+* child_sequence_separator: Optional. The string (usually one character) that is used in child object filenames to delimit the child's sequence number within the compound object. Defaults to an underscore ('_'). The sequence number must be the last segment in the child filename.
 
 #### Example
 ```
@@ -158,6 +161,7 @@ postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php
 datastreams[] = MODS
 ```
 ### The MANIPULATORS section
+
 This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
 
 #### Example
@@ -170,10 +174,11 @@ metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddCsvData"
 ```
 ### The LOGGING section
+
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* path_to_log: The full path to the standard log generated by MIK.
-* path_to_manipulator_log: The full path to the log that the manipulators write status and error messages to.
+* path_to_log: Required. The full path to the standard log generated by MIK.
+* path_to_manipulator_log: Required. The full path to the log that the manipulators write status and error messages to.
 
 #### Example
 ```
