@@ -30,7 +30,7 @@ In your .ini file, you would need to specify `null3` as the first parameter, lik
 
 `metadatamanipulators[] = "InsertXmlFromTemplate|null3|/tmp/twigtemplates/related_item.xml"``
 
-Also, unlike other entries in a mappings file, the snippet does not get inserted into the MODS document. Like the source element in the mapping, the snippet is just a placeholder. Instead of the snippet being inserted into the MODS document, the output of the template is inserted. The snippet is required only because MIK mappings can't be empty.
+Also, unlike other entries in a mappings file, the snippet mapped from the source field identified in the first parameter does not get inserted into the MODS document. Like the source field in this mapping, the snippet is just a placeholder. Instead of the snippet being inserted into the MODS document, the output of the template is inserted. The snippet is required only because MIK mappings can't be empty.
 
 
 # Functionality
