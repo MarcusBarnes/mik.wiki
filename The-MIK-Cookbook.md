@@ -13,8 +13,9 @@
 * [Analyzing the values in a CONTENTdm collection's fields to prepare for using metadata manipulators](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators)
 * [Troubleshooting common problems with mappings files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Troubleshooting-common-problems-with-mappings-files)
 * [Mapping data to MODS that doesn't map nicely](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Mapping-data-to-MODS-that-doesn't-map-nicely)
-* [Map values from multiple source metadata fields into one MODS element](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Map-values-from-multiple-source-metadata-fields-into-one-MODS-element)
+* [Mapping values from multiple source metadata fields into one MODS element](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Map-values-from-multiple-source-metadata-fields-into-one-MODS-element)
 * [Viewing a CONTENTdm collection's metadata field nicknames](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames)
+* [Using XSLT 2.0 stylesheets in post write hooks](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Using-XSLT-2.0-stylesheets-in-post-write-hooks)
 
 ## Creating Islandora derivatives using MIK
 
