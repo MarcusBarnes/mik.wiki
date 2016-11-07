@@ -27,6 +27,7 @@
 * [Removing .Thumbs.db and other operating system files from ingest packages generated with MIK](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Removing-.Thumbs.db-and-other-operating-system-files-from-ingest-packages-generated-with-MIK)
 * [Verifying that your Islandora ingest packages contain all expected files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Verifying-that-your-Islandora-ingest-packages-contain-all-expected-files)
 
+## Troubleshooting
 
 ## Miscellaneous
 
