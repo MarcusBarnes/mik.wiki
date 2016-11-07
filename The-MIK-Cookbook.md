@@ -11,7 +11,6 @@
 * [Have MIK supplement or add to metadata](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Have-MIK-supplement-or-add-to-metadata)
 * [Calling an external service to improve your metadata](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Calling-an-external-service-to-improve-your-metadata)
 * [Analyzing the values in a CONTENTdm collection's fields to prepare for using metadata manipulators](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators)
-* [Troubleshooting common problems with mappings files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Troubleshooting-common-problems-with-mappings-files)
 * [Mapping data to MODS that doesn't map nicely](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Mapping-data-to-MODS-that-doesn't-map-nicely)
 * [Mapping values from multiple source metadata fields into one MODS element](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Map-values-from-multiple-source-metadata-fields-into-one-MODS-element)
 * [Viewing a CONTENTdm collection's metadata field nicknames](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames)
@@ -28,6 +27,8 @@
 * [Verifying that your Islandora ingest packages contain all expected files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Verifying-that-your-Islandora-ingest-packages-contain-all-expected-files)
 
 ## Troubleshooting
+
+* [Troubleshooting common problems with mappings files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Troubleshooting-common-problems-with-mappings-files)
 
 ## Miscellaneous
 
