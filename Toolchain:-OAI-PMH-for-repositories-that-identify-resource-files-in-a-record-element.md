@@ -54,6 +54,7 @@ This section of the configuration file must contain the following entries:
 * class: Must be 'Oaipmh'.
 * oai_endpoint: Full URL to the source OJS instance's OAI-PMH endpoint.
 * set_spec: Optional; the set spec that limits the OAI harvest to a specific set.
+* metadata_prefix: Optional; the metadata prefix to use. Default is 'oai_dc'.
 * temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
 * use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
 
@@ -65,6 +66,7 @@ This section of the configuration file must contain the following entries:
 class = Oaipmh
 oai_endpoint = "http://kora.kpu.ca/do/oai/"
 set_spec = collection:ART
+metadata_prefix = dcq
 temp_directory = "/tmp/oaitest_temp"
 ```
 ### The METADATA_PARSER section
