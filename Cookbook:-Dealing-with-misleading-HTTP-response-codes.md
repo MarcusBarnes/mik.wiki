@@ -7,6 +7,6 @@ Some tips to help you figure out how to interpret HTTP response codes that are s
 
 In general, if you see HTTP response codes in your mik.log, verify that they are accurate by using `curl` to access the suspicious URL to see if you can replicate the error (for example, `curl -v http://example.com/path/to/something`), or by using a human web browser to see if the remote server provides a "helpful" page instead of the content or response you expect.
 
-<supp>*</supp> [CONTENTdm doesn't return a `404` when it should.](https://github.com/MarcusBarnes/mik/blob/master/src/config/Config.php#L147)
+<supp>*</supp> [CONTENTdm doesn't return a `404` when it should.](https://github.com/MarcusBarnes/mik/blob/master/src/config/Config.php#L148)
 
 [Cookbook table of contents](The-MIK-Cookbook)
