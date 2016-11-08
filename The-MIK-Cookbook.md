@@ -29,6 +29,7 @@
 ## Troubleshooting
 
 * [Troubleshooting common problems with mappings files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Troubleshooting-common-problems-with-mappings-files)
+* [Dealing with misleading HTTP response codes](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Dealing-with-misleading-HTTP-response-codes)
 
 ## Miscellaneous
 
