@@ -139,7 +139,7 @@ fetchermanipulators[] = "CdmCompound|Document-PDF"
 
 Manipulators that you may find useful with this toolchain include:
 
-* [CdmCompound filegetter manipulator](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-ContentdmCompound) (required with this toolchain)
+* [CdmCompound filegetter manipulator](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-compound-PDFs) (required with this toolchain)
 * [CdmByDmDate](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmByDmDate)
 * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 * [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
