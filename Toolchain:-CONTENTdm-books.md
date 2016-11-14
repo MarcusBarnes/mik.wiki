@@ -73,7 +73,6 @@ This section of the CONTENTdm Books toolchain's configuration file contains the 
 * include_migrated_from_uri: Required. If set to 'true', adds an `<identifier>` element to the object's MODS XML that indicates the source object's reference URL in CONTENTdm. An example of this element is `<identifier type="uri" invalid="yes" displayLabel="Migrated From">http://content.lib.sfu.ca/cdm/ref/collection/CT_1930-34/id/17583</identifier>`
 * repeatable_wrapper_elements: Optional. By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
 
-
 #### Example
 ```
 [METADATA_PARSER]
@@ -133,6 +132,8 @@ datastreams[] = JPEG
 datastreams[] = OCR
 datastreams[] = OBJ
 ```
+In some cases, you may not have the TIFF master files that correspond to the book's pages. The cookbook entry [Generating OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files) documents how to configure your `datastreams[]` list to accommodate this situation.
+
 ### The MANIPULATORS section
 
 This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
