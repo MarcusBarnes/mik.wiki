@@ -8,7 +8,7 @@
     * CONTENTdm
       * [CONTENTdm newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-newspapers)
       * [CONTENTdm single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-single-file-objects)
-      * CONTENTdm books
+      * [CONTENTdm books](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-books)
       * CONTENTdm generic compound
       * [CONTENTdm compound PDF documents](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-compound-PDFs)
     * CSV
