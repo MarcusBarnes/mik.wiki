@@ -6,6 +6,38 @@ This toolchain can be configured so that either 1) all the datasteams other than
 
 ## Preparing the content files
 
+The file getter used in the CdmBooks toolchain assumes that files that correspond to the OBJ datastream for book pages (either TIFFs, JPEG 2000, or JPEG) are organized so that all files for a book are within a single directory whose name is the CONTENTdm pointer for the book, and that each page file is named with a page sequence number appended to it (-01, -02, etc.), like this:
+
+```
+├── 1859
+│   ├── aldine_0023-01.tif
+│   ├── aldine_0023-02.tif
+│   ├── aldine_0023-03.tif
+│   ├── aldine_0023-04.tif
+│   ├── aldine_0023-05.tif
+│   ├── aldine_0023-06.tif
+│   ├── aldine_0023-07.tif
+│   ├── aldine_0023-08.tif
+│   ├── aldine_0023-09.tif
+│   ├── aldine_0023-10.tif
+│   ├── aldine_0023-11.tif
+│   └── aldine_0023-12.tif
+├── 2294
+│   ├── aldine_0045-01.tif
+│   ├── aldine_0045-02.tif
+│   ├── aldine_0045-03.tif
+│   ├── aldine_0045-04.tif
+│   ├── aldine_0045-05.tif
+│   ├── aldine_0045-06.tif
+│   ├── aldine_0045-07.tif
+│   ├── aldine_0045-08.tif
+│   ├── aldine_0045-09.tif
+│   ├── aldine_0045-10.tif
+│   ├── aldine_0045-11.tif
+    └── aldine_0045-12.tif
+```
+
+These book-level directories can be arranged in any order under the top top-level directory specified in the [FILE_GETTER] section's `input_directory` value.
 
 
 ## Preparing the configuration file
