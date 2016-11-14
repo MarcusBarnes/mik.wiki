@@ -17,6 +17,7 @@ In addition to the two fetcher manipulators mentioned above, MIK provides some o
 * [Specific Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
 * [Random Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
 * [Range Set](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RangeSet)
+* [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 * [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
 * [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
 
