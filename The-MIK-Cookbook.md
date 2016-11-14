@@ -19,6 +19,7 @@
 ## Creating Islandora derivatives using MIK
 
 * [Generating FITS XML](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
+* [Generating OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files)
 
 ## Quality assurance
 
