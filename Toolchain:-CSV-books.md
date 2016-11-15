@@ -53,7 +53,7 @@ csvbookstestinput/
     ├── owen-07.tif
     └── owen-08.tif
 ```
-Both issue-level directories are valid since:
+Both book-level directories are valid since:
 
 * The book's content is in a directory whose name exists in the CSV file's "Directory" column,
 * the segments of the page filenames are separated by hyphens (-), and
@@ -145,7 +145,7 @@ This section of the CSV Book toolchain's configuration file contains the followi
 class = CsvBooks
 temp_directory = "/tmp/csv_book_temp"
 input_directory = "/home/mark/Downloads/csv_book_samples"
-; The column heading in the CSV file that contains the name of the directory where the page files for the issue are.
+; The column heading in the CSV file that contains the name of the directory where the page files for the book are.
 file_name_field = Directory
 ```
 
@@ -157,7 +157,7 @@ This section of the CSV Book toolchain's configuration file contains the followi
 * output_directory: Required. The full path to the directory where output packages are written.
 * generate_page_modsxml: Optional. Set to `false` if you do not want MIK to generate page-level MODS.xml files. Additional detail is provided below.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
-* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create a MODS.xml file for each issue (and optionally for each page) plus ann OBJ.tiff (or other extension) file for each page. If included, only the indicated datastream files will be generated. Useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each issue.
+* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create a MODS.xml file for each page plus an OBJ.tiff (or other extension) file for each page. If included, only the indicated datastream files will be generated. Useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each page.
 
 ### Example
 
