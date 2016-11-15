@@ -14,7 +14,7 @@
     * CSV
       * [CSV single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects)
       * [CSV compound](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-compound-objects)
-      * CSV books
+      * [CSV books](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-books)
       * [CSV newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-newspapers)
      * OAI-PMH
        * [OAI-PMH for Open Journal Systems](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-Open-Journal-Systems)
