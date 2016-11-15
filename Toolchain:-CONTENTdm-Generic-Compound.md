@@ -1,20 +1,36 @@
 ## Overview
 
-Note that this documentation is not yet complete.
-
-This toolchain allows the creation of Islandora import packages consisting of compound objects retrieved from CONTENTdm. The resulting Islandora import packages can then be ingested into Islandora using the Islandora Compund Batch module.
+This toolchain allows the creation of Islandora import packages consisting of compound objects retrieved from CONTENTdm. The resulting Islandora import packages can then be ingested into Islandora using the [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module. 
 
 This toolchain generates the parent object's MODS.xml file and all child objects of a parent. For each child object, the toolchain creates a subdirectory containing  the file associated with the CONTENTdm child object and saves it as OBJ.ext (where '.ext' is the extension assigned to the file by CONTENTdm) and the child's metadata as a MODS.xml file.
 
+Note that after generating import packages with this toolchain, you must generate `structure.xml` files for your objects by running Islandora Compound Batch's `extras/scripts/create_structure_files.php`. More detail on running this script is provided on Compound Batch's README.md file.
+
 ## Preparing the content files
 
-not applicable.
+Currently, this toolchain retrieves all files from CONTENTdm. No preparation of any input files is necessary.
 
 ## Preparing the configuration file
 
-All MIK configuration files are standard INI files which contain the following sections: [CONFIG], [FETCHER], [METADATA_PARSER], [FILE_GETTER], [WRITER], [MANIPULATORS], and [LOGGING]. Entries are required unless indicated otherwise below.
+All MIK configuration files are standard INI files which contain the following sections: [SYSTEM], [CONFIG], [FETCHER], [METADATA_PARSER], [FILE_GETTER], [WRITER], [MANIPULATORS], and [LOGGING]. Entries are required unless indicated otherwise below.
 
 Commented lines begin with a semicolon. Values that contain whitespace or special characters (equals, semicolon, etc.) should be wrapped in double quotation marks. If in doubt, use the quotation marks. The order of the sections and the entries within each section do not matter.
+
+### The SYSTEM section
+
+This section of the configuration file sets or overrides configuration settings for PHP and the various third-party PHP components used by MIK. It can contain the following entries:
+
+* date_default_timezone: Optional. Provide a default timezone if date.timezone is null in the the PHP INI. You will know if you need to use this setting because Monolog will throw MIK exceptions and halt MIK. Set to one of the valid PHP timezone values listed at http://php.net/manual/en/timezones.php.
+* verify_ca: Optional. OSX's default PHP configuration use Apple's Secure Transport rather than OpenSSL, causing issues with Certificate Authority verification in Guzzle requests against websites that use HTTPS. This setting allows Guzzle to override CA verification. You will know if you need to use this setting because Guzzle will write entries in your mik.log complaining about CA verification. Set to `false` to ignore CA verification.
+
+> Note: if you set `verify_ca` to `false`, you are bypassing HTTPS encryption between MIK and the remote website. Use at your own risk.
+
+#### Example
+```
+[SYSTEM]
+date_default_timezone = 'America/Vancouver'
+verify_ca = false
+```
 
 ### The CONFIG section
 
@@ -23,7 +39,7 @@ Key-value pairs of configuration entries in this section are simply written to t
 #### Example
 ```
 [CONFIG]
-config_id = newspaper_test
+config_id = compound_test
 last_updated_on = "2016-02-01"
 last_update_by = "Mark Jordan"
 ```
@@ -43,8 +59,8 @@ This section of the configuration file must contain the following entries:
 ```
 [FETCHER]
 class = Cdm
-alias = ctimes
-temp_directory = "m:\production_loads\chinesetimes\temp"
+alias = dkb
+temp_directory = "m:\production_loads\dkb_compound_test\temp"
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 record_key = pointer
 ```
@@ -63,7 +79,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 ```
 [METADATA_PARSER]
 class = mods\CdmToMods
-alias = ctimes
+alias = dkb
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 ; Path to the csv file that contains the CONTENTdm to MODS mappings.
 mapping_csv_path = 'extras/sfu/mappings_files/chinesetimes_mappings.csv'
@@ -82,12 +98,8 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 #### Example
 ```
 [FILE_GETTER]
-class = CdmNewspapers
-input_directories[] = "z:\Chinese Times"
-input_directories[] = "z:\Chinese Times\1987"
-input_directories[] = "z:\Chinese Times\1988"
-input_directories[] = "z:\Chinese Times\1989"
-alias = ctimes
+class = CdmCompound
+alias = dkb
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 utils_url = "http://content.lib.sfu.ca/utils/"
 ```
@@ -103,9 +115,9 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 #### Example
 ```
 [WRITER]
-class = CdmNewspapers
-alias = ctimes
-output_directory = "m:\production_loads\chinesetimes"
+class = CdmCompound
+alias = dkb
+output_directory = "m:\production_loads\dkb_compound_test"
 metadata_filename = 'MODS.xml'
 postwritehooks[] = "php extras/scripts/postwritehooks/validate_mods.php"
 ; generate_fits.php does not apply to the Compound toolchain
@@ -116,7 +128,7 @@ postwritehooks[] = "php extras/scripts/postwritehooks/object_timer.php"
 ### The MANIPULATORS section
 This section of the CSV toolchain's configuration file defines which manipulators should be used. Multiple manipulators can be defined for each type (fetchermanipulators, filegettermanipulators, metadatamanipulators) as illustrated below. The value of each entry is the manipulator class name plus any pip-separated parameters that the manipulator may require. Entries in this section are optional.
 
-The "CdmCompound" is not required unless you want to limit they type of compound object retrieved from CONTENTdm. Valid types are Document, Document-PDF, Document-EAD, Postcard, Picture Cube, and Monograph.
+The "CdmCompound" fetcher manipulator is not required unless you want to limit they type of compound object retrieved from CONTENTdm. Valid types are Document, Document-PDF, Document-EAD, Postcard, Picture Cube, and Monograph.
 
 #### Example
 ```
@@ -131,7 +143,7 @@ metadatamanipulators[] = "AddUuidToMods"
 
 Manipulators that you may find useful with this toolchain include:
 
-* CdmCompound
+* [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 * [CdmByDmDate](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmByDmDate)
 * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 * [FilterModsTopic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
@@ -145,6 +157,6 @@ This section of the CSV toolchain's configuration file contains the following en
 #### Example
 ```
 [LOGGING]
-path_to_log = "/tmp/newspaper_output/mik.log"
-path_to_manipulator_log = "/tmp/newspaper_output/manipulator.log"
+path_to_log = "/tmp/dkb_compound_test/mik.log"
+path_to_manipulator_log = "/tmp/dkb_compound_test/manipulator.log"
 ```
