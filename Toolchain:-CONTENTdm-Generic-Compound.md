@@ -121,7 +121,6 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 class = CdmCompound
 alias = dkb
 output_directory = "m:\production_loads\dkb_compound_test"
-metadata_filename = 'MODS.xml'
 postwritehooks[] = "php extras/scripts/postwritehooks/validate_mods.php"
 ; generate_fits.php does not apply to the Compound toolchain
 ; postwritehooks[] = "php extras/scripts/postwritehooks/generate_fits.php"
