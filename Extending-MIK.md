@@ -78,12 +78,12 @@ Developers at Louisiana State University Library have contributed a post-write h
 
 ## Writing fetchers, file getters, metadata parsers, and writers
 
-MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. To illustrate how this would work, there are sample components of a CSV to JSON toolchain that work with existing CSV components. The sample components are:
+MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. To illustrate how this would work, we provide sample components of a CSV to JSON toolchain that work with existing CSV components. The sample components are:
 
-* src/metadataparsers/json/Json.php
-* src/metadataparsers/json/CsvToJson.php
-* src/metadatamanipulators/SplitRepeatedValuesInJson.php
-* src/writers/CsvSingleFileJson.php
+* [src/metadataparsers/json/Json.php](https://github.com/MarcusBarnes/mik/blob/master/src/metadataparsers/json/Json.php)
+* [src/metadataparsers/json/CsvToJson.php](https://github.com/MarcusBarnes/mik/blob/master/src/metadataparsers/json/CsvToJson.php)
+* [src/metadatamanipulators/SplitRepeatedValuesInJson.php](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/SplitRepeatedValuesInJson.php)
+* [src/writers/CsvSingleFileJson.php](https://github.com/MarcusBarnes/mik/blob/master/src/writers/CsvSingleFileJson.php)
 
 We do not need to write fetcher and file getter classes for this CSV to JSON toolchain because the existing CSV fetcher and single-file file getter can be used. The ability to reuse these components is evident in the sample .ini file for our new toolchain:
 
