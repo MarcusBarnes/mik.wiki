@@ -35,6 +35,7 @@ Documentation for the following metadata manipulators is available:
 * [Add CSV Data](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddCsvData)
 * [Add UUID to MODS](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)
 * [Filter MODS Topic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
+* [Split Repeated Values](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues)
 * [Normalize Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
 * [Simple Replace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
 * [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
