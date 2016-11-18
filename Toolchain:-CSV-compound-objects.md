@@ -127,7 +127,7 @@ This section of the CSV toolchain's configuration file contains the following en
 * class: Required. Must be 'CsvCompound'.
 * input_directory: Required. The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
 * temp_directory: Required. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
-* compound_directory_field: The column label indicating the column containing each compound object's child files.
+* compound_directory_field: Required. The column label indicating the column containing each compound object's child files.
 
 #### Example
 ```
