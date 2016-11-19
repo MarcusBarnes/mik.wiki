@@ -2,6 +2,8 @@
 
 This metadata manipulator splits a string delimited by semicolons (`;`) and adds a corresponding `<topic>` child element under the `<subject>` container element defined in the metadata mappings file.
 
+A more general alternative to this manipulator is the [Split Repeated Values](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator, which can be applied to any MODS element and can use any character as a delimiter.
+
 # Toolchains
 
 Can be used within any MODS toolchain.
