@@ -39,7 +39,7 @@ This manipulator takes three required parameters:
 
 This manipulator splits the source value on the delimiter character and creates a separate MODS element for each of the repeated values as illustrated above. Input metadata fields that are split are logged to the location defined in `['LOGGING']['path_to_manipulator_log']`.
 
-Note that it may be necessary to add the "repeatable_wrapper_elements" option to your .ini file for elements that have a parent wrapper element; for example, if you are splitting data that will be placed in separate '<name><namePart>' elements, you may need to add `repeatable_wrapper_elements[] = name` to the [METADATA_PARSER] section of your .ini file.
+Note that it may be necessary to add the "repeatable_wrapper_elements" option to your .ini file for elements that have a parent wrapper element; for example, if you are splitting data that will be placed in separate '<name><namePart>' elements, you may need to add `repeatable_wrapper_elements[] = subject` (or whatever element you want to repeat) to the [METADATA_PARSER] section of your .ini file.
 
 Also note that this metadata manipulator will not work with "null" mappings, that is, mappings to MODS elements that do not come from source metadata. In other words, it won't work with mappings like this:
 
