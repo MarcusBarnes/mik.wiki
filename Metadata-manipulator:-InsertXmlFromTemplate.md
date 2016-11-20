@@ -66,7 +66,7 @@ This manipulator invokes the specified Twig template and interpolates values fro
 "Title","Description","RelatedTitle","RelatedIdentifier","RelatedUrl"
 "A very cute cat","This cat is so cute I had to submit it for inclusion in the Complete Guide.","A Complete Guide to Kittens","kitteng-5601","https://kittenguide.com"
 ```
-Templates should have a *top-level* MODS element as their outer-most element, but can include arbitrarily complex markup inside the top level. 
+Templates should have a single *top-level* MODS element as their outer-most element, but can include arbitrarily complex markup inside the top level. 
 
 Twig [features](http://twig.sensiolabs.org/doc/templates.html) such as control structures, functions, and whitespace control are available; the only caveat is that variables passed into templates by this metadata manipulator are always strings, so Twig control structures that apply to iterators such as `{% for item in navigation %}` won't be useful:
 
