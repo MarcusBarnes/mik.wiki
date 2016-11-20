@@ -71,14 +71,14 @@ Templates should have a top-level MODS element as their outer-most element, but 
 Twig [features](http://twig.sensiolabs.org/doc/templates.html) such as control structures, functions, and whitespace control are available; the only caveat is that variables passed into templates by this metadata manipulator are always strings, so Twig control structures that apply to iterators such as `{% for item in navigation %}` won't be useful:
 
 ```xml
-<name authority="local" type="personal">
   {% if CreatorRole %}
+  <name authority="local" type="personal">
   <role>
     <roleTerm authority="marcRelator" type="text">{{ CreatorRole }}</roleTerm>
   </role>
-  {% endif %}
   <namePart>{{ CreatorName }}</namePart>
-</name>
+  </name>
+  {% endif %}
 ```
 
 # Using this manipulator with CONTENTdm toolchains
