@@ -68,18 +68,19 @@ This manipulator invokes the specified Twig template and interpolates values fro
 ```
 Templates should have a single *top-level* MODS element as their outer-most element, but can include arbitrarily complex markup inside the top level. 
 
-Twig [features](http://twig.sensiolabs.org/doc/templates.html) such as control structures, functions, and whitespace control are available; the only caveat is that variables passed into templates by this metadata manipulator are always strings, so Twig control structures that apply to iterators such as `{% for item in navigation %}` won't be useful:
+Twig [features](http://twig.sensiolabs.org/doc/templates.html) such as control structures, functions, and whitespace control are available. For example, some of rows in your CSV input file contain yyyy-mm-dd dates (stored in the GoodDate field in your metadata) and some rows contain dates in a different format (stored in the NastyDate field), you can create a template that generates a different `<dateIssued>` element depending on which date is available:
 
 ```xml
-  {% if CreatorRole %}
-  <name authority="local" type="personal">
-  <role>
-    <roleTerm authority="marcRelator" type="text">{{ CreatorRole }}</roleTerm>
-  </role>
-  <namePart>{{ CreatorName }}</namePart>
-  </name>
-  {% endif %}
+{% if GoodDate %}
+  <originInfo><dateIssued encoding="w3cdtf" keyDate="yes">{{ GoodDate }}</dateIssued></originInfo>
+{% endif %}
+{% if NastyDate %}
+  <originInfo><dateIssued keyDate="yes">{{ NastyDate }}</dateIssued></originInfo>
+{% endif %}
 ```
+
+Note that variables passed into templates by this metadata manipulator are always strings, so Twig control structures that apply to iterators such as `{% for item in navigation %}` won't be useful.
+
 
 # Using this manipulator with CONTENTdm toolchains
 
