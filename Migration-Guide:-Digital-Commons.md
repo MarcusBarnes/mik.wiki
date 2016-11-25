@@ -18,7 +18,8 @@ Using the [OAI-PMH toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain
 Important: Be sure to use `metadata_prefix = oai_dc`, as this is the only one that includes the second `<dc:identifier>` element with the path to the downloadable file.
 
 An example working config file to download all repository files:
-`; MIK configuration file for an OAI-PMH toolchain.
+`
+; MIK configuration file for an OAI-PMH toolchain.
 
 [CONFIG]
 config_id = KORA migration
@@ -50,7 +51,8 @@ output_directory = "/tmp/oaitest_output"
 
 [LOGGING]
 path_to_log = "/tmp/oaitest_output/mik.log"
-path_to_manipulator_log = "/tmp/oaitest_output/manipulator.log"`
+path_to_manipulator_log = "/tmp/oaitest_output/manipulator.log"
+`
 
 This file will download both XML and files. You will need to split them apart and discard the XML files, as you will get better metadata from CSV. No config option exists yet to get just the files with no XML generated.
 
