@@ -6,7 +6,7 @@ When testing your metadata mappings, or testing a metadata manipulator, you may 
 [WRITER]
 datastreams[] = MODS
 ```
-That's all you need to do. When you run MIK, only the .xml files for your objects will be created, and they will contain the objects' MODS metadata.
+This entry should be the only `datastreams[]` entry. When you run MIK, only the .xml files for your objects will be created, and they will contain the objects' MODS metadata.
 
 Note that some toolchains will let you generate MODS files without having access to the source input files. For example, all of the CSV toolchains allow this by giving the "input_directory" setting  a blank value (`[FILE_GETTER]input_directory = `) and specifying MODS as the only datastream (e.g., `[WRITER]datastreams[] = MODS`) allows testing the generation of MODS without requiring access to the content files.
 
