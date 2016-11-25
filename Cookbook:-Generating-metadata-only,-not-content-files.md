@@ -10,4 +10,6 @@ That's all you need to do. When you run MIK, only the .xml files for your object
 
 Note that some toolchains will let you generate MODS files without having access to the source input files. For example, all of the CSV toolchains allow this by giving the "input_directory" setting  a blank value (`[FILE_GETTER]input_directory = `) and specifying MODS as the only datastream (e.g., `[WRITER]datastreams[] = MODS`) allows testing the generation of MODS without requiring access to the content files.
 
+In addition, the CSV Single File toolchain lets you leave the the field identified in its `[FILE_GETTER]file_name_field` blank. If you run that toolchain with blank values in this field, MIK will generate MODS files that are named using the `record_key` value for each row.
+
 [Cookbook table of contents](The-MIK-Cookbook)
