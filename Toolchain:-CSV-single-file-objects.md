@@ -103,7 +103,7 @@ mapping_csv_path = "cartoons_mappings.csv"
 This section of the CSV toolchain's configuration file contains the following entries:
 
 * class: Required. Must be 'CsvSingleFile'.
-* input_directory: Required. The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above.
+* input_directory: Required. The full path to the directory where the content files are located. The files should be named as described in the "Preparing the content files" section above. Giving this option an empty value (e.g., `input_directory = `) and specifying MODS as the only datastream (e.g., `[WRITER]datastreams[] = MODS`) allows testing the generation of MODS without requiring access to the content files.
 * temp_directory: Required. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * file_name_field: Required. The column label identifying the field that contains the name of the file that corresponds to each record.
 
