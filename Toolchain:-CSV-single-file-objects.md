@@ -121,7 +121,7 @@ The CSV column identified in `file_name_field` can take two types of values:
 1. The full name, including extension, of the file corresponding to the item described in the CSV record. The filename must be spelled correctly, including case on case-sensitive operating systems such as Linux and OSX.
   * If MIK cannot find the file named in this field, it will skip the row in the CSV input file and log the identifier of the row in both mik.log and problem_records.log.
 2. It can be empty.
-  * If it is empty and `[WRITER]require_source_file` is absent or if it is set to `false`, MIK will generate a MODS file from the CSV row and name the file using the row's identifier. Note that the value of `[WRITER]preserve_content_filenames` is ignored.
+  * If it is empty and `[WRITER]require_source_file` is absent or if it is set to `false`, MIK will generate a MODS file from the CSV row and name the file using the row's identifier (configured in `[FETCHER]record_key`). Note that the value of `[WRITER]preserve_content_filenames` is ignored.
   * If it is empty and `[WRITER]require_source_file` is set to `true`, MIK will skip the row in the CSV input file and log the identifier of the row in both mik.log and problem_records.log.
 
 
