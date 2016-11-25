@@ -19,8 +19,6 @@ Important: Be sure to use `metadata_prefix = oai_dc`, as this is the only one th
 
 An example working config file to download all repository files:
 `
-; MIK configuration file for an OAI-PMH toolchain.
-
 [CONFIG]
 config_id = KORA migration
 last_updated_on = "2016-11-23"
