@@ -18,39 +18,37 @@ Using the [OAI-PMH toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain
 Important: Be sure to use `metadata_prefix = oai_dc`, as this is the only one that includes the second `<dc:identifier>` element with the path to the downloadable file.
 
 An example working config file to download all repository files:
-`
-[CONFIG]
-config_id = KORA migration
-last_updated_on = "2016-11-23"
-last_update_by = "bw"
+`[CONFIG]`
+`config_id = KORA migration`
+`last_updated_on = "2016-11-23"`
+`last_update_by = "bw"`
 
-[SYSTEM]
-date_default_timezone = 'America/Vancouver'
-verify_ca = 0
+`[SYSTEM]`
+`date_default_timezone = 'America/Vancouver'`
+`verify_ca = 0`
 
-[FETCHER]
-class = Oaipmh
-oai_endpoint = "http://kora.kpu.ca/do/oai/"
-metadata_prefix = oai_dc
-temp_directory = "/tmp/oaitest_temp"
+`[FETCHER]`
+`class = Oaipmh`
+`oai_endpoint = "http://kora.kpu.ca/do/oai/"`
+`metadata_prefix = oai_dc`
+`temp_directory = "/tmp/oaitest_temp"`
 
-[METADATA_PARSER]
-class = dc\OaiToDc
+`[METADATA_PARSER]`
+`class = dc\OaiToDc`
 
-[FILE_GETTER]
-class = OaipmhXpath
-xpath_expression = "//dc:identifier[2]"
-temp_directory = "/tmp/oaitest_temp"
+`[FILE_GETTER]`
+`class = OaipmhXpath`
+`xpath_expression = "//dc:identifier[2]"`
+`temp_directory = "/tmp/oaitest_temp"`
 
-[WRITER]
-class = Oaipmh
-output_directory = "/tmp/oaitest_output"
+`[WRITER]`
+`class = Oaipmh`
+`output_directory = "/tmp/oaitest_output"`
 
 
-[LOGGING]
-path_to_log = "/tmp/oaitest_output/mik.log"
-path_to_manipulator_log = "/tmp/oaitest_output/manipulator.log"
-`
+`[LOGGING]`
+`path_to_log = "/tmp/oaitest_output/mik.log"`
+`path_to_manipulator_log = "/tmp/oaitest_output/manipulator.log"`
 
 This file will download both XML and files. You will need to split them apart and discard the XML files, as you will get better metadata from CSV. No config option exists yet to get just the files with no XML generated.
 
