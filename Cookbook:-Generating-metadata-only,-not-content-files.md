@@ -1,6 +1,6 @@
 This recipe applies to all toolchains.
 
-When testing your metadata mappings, or testing a metadata manipulator, you may only want to have MIK generate MODS.xml or DC.xml files for your objects. To do this, within the `[WRITER]` section of your configuration file, add a `datastreams[]` setting with the datastream ID of the metadata you want to generate, e.g.
+When testing your metadata mappings, or testing a metadata manipulator, you may only want to have MIK generate MODS XML files for your objects. To do this, within the `[WRITER]` section of your configuration file, add a `datastreams[]` setting with value 'MODS', e.g.,
 
 ```
 [WRITER]
@@ -8,6 +8,6 @@ datastreams[] = MODS
 ```
 That's all you need to do. When you run MIK, only the .xml files for your objects will be created, and they will contain the objects' MODS metadata.
 
-Note that the datastream ID (currently either MODS or DC) needs to be one that the metadata parser creates. In other words, if you are using the CdmToMods metadata parser, you can only specify "MODS" as the datastream; if you're using the CdmToDc metadata parser, you can only specify the "DC" datastream.
+Note that some toolchains will let you generate MODS files without having access to the source input files. For example, all of the CSV toolchains allow this by giving the "input_directory" setting  a blank value (`[FILE_GETTER]input_directory = `) and specifying MODS as the only datastream (e.g., `[WRITER]datastreams[] = MODS`) allows testing the generation of MODS without requiring access to the content files.
 
 [Cookbook table of contents](The-MIK-Cookbook)
