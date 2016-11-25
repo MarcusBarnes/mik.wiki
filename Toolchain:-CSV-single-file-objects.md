@@ -115,6 +115,16 @@ input_directory = "/home/mark/Downloads/cartoons_tiffs"
 temp_directory = "/tmp/cartoons_temp"
 file_name_field = File
 ```
+
+The CSV column identified in `file_name_field` can take two types of values:
+
+1. The full name, including extension, of the file corresponding to the item described in the CSV record. The filename must be spelled correctly, including case on case-sensitive operating systems such as Linux and OSX.
+  * If MIK cannot find the file named in this field, it will skip the row in the CSV input file and log the identifier of the row in both mik.log and problem_records.log.
+2. It can be empty.
+  * If it is empty and `[WRITER]require_source_file` is absent or if it is set to `false`, MIK will generate a MODS file from the CSV row and name the file using the row's identifier. Note that the value of `[WRITER]preserve_content_filenames` is ignored.
+  * If it is empty and `[WRITER]require_source_file` is set to `true`, MIK will skip the row in the CSV input file and log the identifier of the row in both mik.log and problem_records.log.
+
+
 ### The WRITER section
 
 This section of the CSV toolchain's configuration file contains the following entries:
@@ -124,6 +134,7 @@ This section of the CSV toolchain's configuration file contains the following en
 * preserve_content_filenames: Optional. If given a value of `true`, and if the [FILGETTER] `input_directory` value and the [WRITER] `output_directory` are the same, MIK will write the metadata file for each object to the specified directory with a filename corresponding to the matching content file and not copy any content files. In other words, MIK will not copy any content files and will generate metadata files only.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create all the files that the various file getter, metadata parser, and writer classes used in the toolchain can create. If included, only the indicated datastream files will be generated. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each object.
+* require_source_file. Optional. Defaults to false. If set true, MIK will skip rows in the CSV input file that have empty values in the field specified in `[FILE_GETTER]file_name_field` and log the identifiers of the rows in both mik.log and problem_records.log.
 
 #### Example
 ```
