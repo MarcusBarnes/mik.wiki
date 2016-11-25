@@ -66,7 +66,7 @@ This section of the configuration file must contain the following entries:
 class = Oaipmh
 oai_endpoint = "http://kora.kpu.ca/do/oai/"
 set_spec = collection:ART
-metadata_prefix = dcq
+metadata_prefix = oai_dc
 temp_directory = "/tmp/oaitest_temp"
 ```
 ### The METADATA_PARSER section
