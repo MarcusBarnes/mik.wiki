@@ -191,13 +191,21 @@ Only one parent element can exist in a given template - hence the seven name[x].
 
 A simple example:
 `<originInfo>`
+
 	`<dateIssued keyDate="yes">{{ publication_date }}</dateIssued>`
+
 	`{% if publisher %}`
+
 	`<publisher>{{ publisher }}</publisher>`
+
 	`{% endif %}`
+
 	`{% if city %}`
+
 	`<place>{{ city }}</place>`
+
 	`{% endif %}`
+
 `</originInfo>`
 
 Each record will have an `<originInfo>` element and a `<dateIssued>`, so this is called every time. But publisher and city are only in a few records. They are therefore enclosed in IF statements - if they exist, add them; if they don't, they're left out.
