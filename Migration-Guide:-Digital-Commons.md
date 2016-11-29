@@ -64,14 +64,15 @@ The downloaded filenames will be derived from several pieces of metadata:
 The filenames will be important when tweaking your CSV files to fit the toolchain's design.
 
 # Step 2: Export spreadsheets from Digital Commons
-From your Digital Commons site, as administrator, export the Excel files for each of your sets. (Will have to ask Linda to elaborate on this process... Including the export settings, and the process of acquiring both types of file - the one with complete metadata, and the one with the manuscript numbers which has to be merged.)
+From your Digital Commons site, as administrator, export the Excel files for each of your sets. (Linda is working on documenting her process; she will share when complete in mid-December.. Including the export settings, and the process of acquiring both types of file - the one with complete metadata, and the one with the manuscript numbers which has to be merged.)
 
 # Step 3: Edit and optimize spreadsheets #
 Digital Commons exports metadata in a few ways that are not entirely compatible with MIK and MODS. A few cleanup processes will be required.
 
-## Preliminary edits: adding, merging and renaming columns, changing formats, etc. using Excel, OpenOffice, or Google Sheets ##
+## Preliminary edits ## 
+** Adding, merging and renaming columns, changing formats, etc. using Excel, OpenOffice, or Google Sheets **
 
-## Create the filename field ##
+### Create the filename field ###
 
 From the (spreadsheet with manuscript number), copy the  Manuscript# column and insert it into your main metadata spreadsheet. Insert a new column next to that column and call it "filename".
 
@@ -108,13 +109,13 @@ where a2 and b2 are the relevant cell numbers. The IF function stops you from ad
 
 Do this for each author.
 
-** Corporate names **
+**Corporate names**
 Filter the headings and find the _is_corporate headings. Look for any that are TRUE. Apply filters.
 If you find any, create a new column, called corporate_author. (Use this title exactly if using the example mappings file.) Cut your corporate authors and paste into the new column.
 
 For multiple corporate authors in a single row, create a second column called corporate_author2. If you need more than two corporate_author columns, you will need to add them to the mappings file.
 
-### Geolocation fields ###
+### Geolocation fields
 Digital Commons gives you three sets of geolocation fields: geolocate (text), latitude (numeric), and longitude (numeric). The example mapping puts geolocate into `<subject><geographic>%value%</geographic></subject>`. Alter this if desired.
 
 Geographic coordinates are mapped to `<subject><cartographics><coordinates>%value%</coordinates></cartographics></subject>`. Because MODS puts both latitude and longitude into a single element, and because writing a Twig template to do this on the fly is too difficult, these columns need to be merged.
@@ -123,7 +124,7 @@ Geographic coordinates are mapped to `<subject><cartographics><coordinates>%valu
 2. Concatenate the values of the latitude and longitude columns: `=IF(B2="",A2,CONCATENATE(A2,", ",B2))`
 3. Copy, paste special, delete, etc. as you did merging first and middle names.
 
-### Multiple values in one field: Subjects, disciplines, etc. ###
+### Multi-value fields: Subjects, disciplines, etc.
 In Digital Commons, if you want multiple values in one field, you must enter them manually with no specifically defined delimiter required. Submitters are most likely to have used either a comma or a semicolon. This could result in a mix of delimiters used. MIK requires consistency.
 
 The sample files assume that the subjects column maps to uncontrolled author keywords (destined for `<note type="author keyword">`), and the disciplines column maps to controlled subjects (`<subject><topic>%value%</topic></subject>`). In either case, it also assumes that multiple values are delimited with a semicolon.
@@ -139,11 +140,6 @@ Merge these into distribution_license and delete cc_license.
 ## Further Refinements: Stripping HTML, changing dates to strings, and extracting more data with Open Refine ##
 
 The following can be accomplished in Excel, but it's easier if you use [Open Refine](http://openrefine.org/download.html). Create a new Open Refine project based on your spreadsheet and then do the following steps.
-
-### 
-
-(Get the manuscript number from the other spreadsheet, add the key field and filename fields, etc.)
-(special change for corporate name)
 
 # Metadata mapping
 (Add my various config, mapping, and twig files to the BC ELN sample directory, and link to them here)
