@@ -179,13 +179,56 @@ The easiest way to do this is by opening your CSV file in Open Office (NOT EXCEL
 
 Save as, overwrite, and put a copy into your MIK directory.
 
-# Metadata mapping #
+# Metadata mapping and manipulation #
 As with your input CSV, your mapping file also needs to enclose cells in double quotes. A sample mapping file is provided in the BCELN samples directory. If you use this file and follow the steps in this guide, it should work without further tweaks.
 
 The "null" entries are related to the [`InsertXmlFromTemplate[]`](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) manipulators referenced in the config file. These deal with the more complex elements, where different values from the CSV are nexted withing a set of MODS elements. This is accomplished using Twig templates.
 
 ## Twig templates and how they work
+A Twig template is an XML file that can be called by MIK and insert metadata values into the appropriate elements. This is required if different metadata values from your CSV need to be placed together under a single parent element, such as `<name>`.
 
+Only one parent element can exist in a given template - hence the seven name[x].xml templates in the sample directory. To avoid empty MODS elements in the case of the fields being empty for a given record, IF statements are used liberally.
 
+A simple example:
+`<originInfo>`
+	`<dateIssued keyDate="yes">{{ publication_date }}</dateIssued>`
+	`{% if publisher %}`
+	`<publisher>{{ publisher }}</publisher>`
+	`{% endif %}`
+	`{% if city %}`
+	`<place>{{ city }}</place>`
+	`{% endif %}`
+`</originInfo>`
 
-## Repeating elements
+Each record will have an `<originInfo>` element and a `<dateIssued>`, so this is called every time. But publisher and city are only in a few records. They are therefore enclosed in IF statements - if they exist, add them; if they don't, they're left out.
+
+A more complex example:
+`{% if author7_fname %}`
+`<name type="personal">`
+  `<namePart type="given">`
+	`{{ author7_fname }}`
+  `</namePart>`
+  `<namePart type="family">`
+    `{{ author7_lname }}`
+  `</namePart>`
+  `{% if author7_suffix %}`
+	`<termsOfAddress>{{ author7_suffix }}</termsOfAddress>`
+  `{% endif %}`
+  `<role>`
+    `<roleTerm authority="marcrelator">author</roleTerm>`
+  `</role>`
+  `{% if author7_email %}`
+    `<nameIdentifier type="email">{{ author7_email }}</nameIdentifier>`
+  `{% endif %}`
+  `{% if department %}`
+	`<affiliation>{{ department }}, {{ faculties }}, {{ author7_institution }}</affiliation>`
+  `{% elseif author7_institution %}`
+    	`<affiliation>{{ author7_institution }}</affiliation>`
+  `{% endif %} `
+`</name>`
+`{% endif %}`
+
+Although all templates are called, if the author7 fields aren't populated (i.e. there is no seventh author), this template does not do anything at all. And because each related field, like author7_email and department, could or could not be populated in a given record, each element is enclosed in an IF statement to keep the generated MODS record clean.
+
+## Splitting repeated values
+Fields that were multi-valued in the CSV file need to be split into separate MODS elements. For this we use the [SplitRepeatedValues[]](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) manipulator. Note that any element using SplitRepeatedValues needs to also be added to the list of repeatable_wrapper_elements[] under METADATA_PARSER, or they will all be put into the same parent element.
