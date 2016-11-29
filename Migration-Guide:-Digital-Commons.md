@@ -8,7 +8,7 @@ The Digital Commons migration performed for KORA (http://kora.kpu.ca) involved a
 The combination approach is favoured because:
 * Difficulty of batch exporting object files from a vendor-controlled system
 * Digital Commons's OAI-PMH feed provides a direct link to the file in the second `<dc:identifier>` element, making it easy to download files this way (this is the reason for the OAI toolchain's development)
-* Metadata provided by OAI-PMH is incomplete and difficult to process
+* Metadata provided by OAI-PMH is incomplete and difficult to transform accurately to MODS
 * Digital Commons provides its most complete metadata via Excel spreadsheet export, which can be readily converted to CSV
 
 # Step 1: Download all repository files
