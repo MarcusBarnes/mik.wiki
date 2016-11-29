@@ -179,9 +179,13 @@ The easiest way to do this is by opening your CSV file in Open Office (NOT EXCEL
 
 Save as, overwrite, and put a copy into your MIK directory.
 
-# Metadata mapping
-(Add my various config, mapping, and twig files to the BC ELN sample directory, and link to them here)
+# Metadata mapping #
+As with your input CSV, your mapping file also needs to enclose cells in double quotes. A sample mapping file is provided in the BCELN samples directory. If you use this file and follow the steps in this guide, it should work without further tweaks.
+
+The "null" entries are related to the [`InsertXmlFromTemplate[]`](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) manipulators referenced in the config file. These deal with the more complex elements, where different values from the CSV are nexted withing a set of MODS elements. This is accomplished using Twig templates.
 
 ## Twig templates and how they work
+
+
 
 ## Repeating elements
