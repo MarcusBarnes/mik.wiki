@@ -141,6 +141,44 @@ Merge these into distribution_license and delete cc_license.
 
 The following can be accomplished in Excel, but it's easier if you use [Open Refine](http://openrefine.org/download.html). Create a new Open Refine project based on your spreadsheet and then do the following steps.
 
+### Stripping HTML ###
+Some fields, such as the Abstract, contain HTML markup which you will want to remove before transforming to MODS. To do so, edit the column and apply the following transform:
+`replace(value,/<\/?\w+((\s+\w+(\s*=\s*(?:".*?"|'.*?'|[^'">\s]+))?)+\s*|\s*)\/?>/,'')`
+
+### Convert date to string ###
+While submitters most likely entered a minimal date (y-m-d, y-m, or even year-only), Digital Commons turns these into a complete timestamp. This should be converted to a string, erasing the 00:00:00, before transforming to MODS.
+
+Edit the column and apply the following:
+`toString(toDate(value),"yyyy-MM-dd")`
+
+### Extract DOI from preferred citation column ###
+If some of the preferred citations contain DOIs, it's a good idea to extract them. To do so, find the preferred_citation column, and choose "Add column based on this column". Give it the heading "doi", and apply the following transform to extract the DOI from the end:
+
+`replace((partition(value,"doi: ",omitFragment)[2]),/<\/?\w+((\s+\w+(\s*=\s*(?:".*?"|'.*?'|[^'">\s]+))?)+\s*|\s*)\/?>/,'')`
+
+Note that the string "doi: " may be different depending on how your citations are structured.
+
+### Convert commas to semicolons ###
+If you forgot this step when editing the spreadsheet directly, you can do so here with the following transform:
+`value.replace(",",";")`
+
+### Export as CSV ###
+When all your transformations are complete, export as CSV. 
+
+However - you aren't done.
+
+## Final settings for CSV ##
+MIK tends to fail if cells, or at least the header cells, are not enclosed in double quotes, and if the wrong character set is selected. Excel tends to do terrible things, which have to be fixed in more controllable software like Open Office.
+
+The easiest way to do this is by opening your CSV file in Open Office (NOT EXCEL). Use the following settings:
+
+* Character set: Unicode (UTF-8)
+* Separator options: Separated by, Comma
+* Text delimiter: `"`
+* Other options: Quoted field as text
+
+Save as, overwrite, and put a copy into your MIK directory.
+
 # Metadata mapping
 (Add my various config, mapping, and twig files to the BC ELN sample directory, and link to them here)
 
