@@ -1,4 +1,6 @@
 This page is under construction..
+# Sample files
+Refer to the files located in the [bceln sample directory](https://github.com/MarcusBarnes/mik/tree/master/extras/bceln).
 
 # Overview
 The Digital Commons migration performed for KORA (http://kora.kpu.ca) involved a combination of MIK toolchains:
@@ -17,40 +19,9 @@ Using the [OAI-PMH toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain
 
 Important: Be sure to use `metadata_prefix = oai_dc`, as this is the only one that includes the second `<dc:identifier>` element with the path to the downloadable file.
 
-An example working config file to download all repository files:
-`[CONFIG]`
-`config_id = KORA migration`
-`last_updated_on = "2016-11-23"`
-`last_update_by = "bw"`
+This sample config file will work as a basis for downloading all repository files: [kora_oai.ini](https://github.com/MarcusBarnes/mik/blob/master/extras/bceln/kora_oai.ini)
 
-`[SYSTEM]`
-`date_default_timezone = 'America/Vancouver'`
-`verify_ca = 0`
-
-`[FETCHER]`
-`class = Oaipmh`
-`oai_endpoint = "http://kora.kpu.ca/do/oai/"`
-`metadata_prefix = oai_dc`
-`temp_directory = "/tmp/oaitest_temp"`
-
-`[METADATA_PARSER]`
-`class = dc\OaiToDc`
-
-`[FILE_GETTER]`
-`class = OaipmhXpath`
-`xpath_expression = "//dc:identifier[2]"`
-`temp_directory = "/tmp/oaitest_temp"`
-
-`[WRITER]`
-`class = Oaipmh`
-`output_directory = "/tmp/oaitest_output"`
-
-
-`[LOGGING]`
-`path_to_log = "/tmp/oaitest_output/mik.log"`
-`path_to_manipulator_log = "/tmp/oaitest_output/manipulator.log"`
-
-This file will download both XML and files. You will need to split them apart and discard the XML files, as you will get better metadata from CSV. No config option exists yet to get just the files with no XML generated.
+This configuration will download both XML and files. You will need to split them apart and discard the XML files, as you will get better metadata from CSV. No config option exists yet to get just the files with no XML generated.
 
 ## Downloaded file names
 Example file name: oai_kora.kpu.ca_facultypub-1059.pdf
@@ -180,7 +151,7 @@ The easiest way to do this is by opening your CSV file in Open Office (NOT EXCEL
 Save as, overwrite, and put a copy into your MIK directory.
 
 # Metadata mapping and manipulation #
-As with your input CSV, your mapping file also needs to enclose cells in double quotes. A sample mapping file is provided in the BCELN samples directory. If you use this file and follow the steps in this guide, it should work without further tweaks.
+As with your input CSV, your mapping file also needs to enclose cells in double quotes. A [sample mapping file](https://github.com/MarcusBarnes/mik/blob/master/extras/bceln/kora_mapping.csv) is provided in the [BC ELN samples directory](https://github.com/MarcusBarnes/mik/tree/master/extras/bceln). If you use this file and follow the steps in this guide, it should work without further tweaks.
 
 The "null" entries are related to the [`InsertXmlFromTemplate[]`](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) manipulators referenced in the config file. These deal with the more complex elements, where different values from the CSV are nexted withing a set of MODS elements. This is accomplished using Twig templates.
 
@@ -189,54 +160,13 @@ A Twig template is an XML file that can be called by MIK and insert metadata val
 
 Only one parent element can exist in a given template - hence the seven name[x].xml templates in the sample directory. To avoid empty MODS elements in the case of the fields being empty for a given record, IF statements are used liberally.
 
-A simple example:
-`<originInfo>`
-
-	`<dateIssued keyDate="yes">{{ publication_date }}</dateIssued>`
-
-	`{% if publisher %}`
-
-	`<publisher>{{ publisher }}</publisher>`
-
-	`{% endif %}`
-
-	`{% if city %}`
-
-	`<place>{{ city }}</place>`
-
-	`{% endif %}`
-
-`</originInfo>`
+A simple example: [origininfo.xml](https://github.com/MarcusBarnes/mik/blob/master/extras/bceln/kora_manipulations/origininfo.xml)
 
 Each record will have an `<originInfo>` element and a `<dateIssued>`, so this is called every time. But publisher and city are only in a few records. They are therefore enclosed in IF statements - if they exist, add them; if they don't, they're left out.
 
-A more complex example:
-`{% if author7_fname %}`
-`<name type="personal">`
-  `<namePart type="given">`
-	`{{ author7_fname }}`
-  `</namePart>`
-  `<namePart type="family">`
-    `{{ author7_lname }}`
-  `</namePart>`
-  `{% if author7_suffix %}`
-	`<termsOfAddress>{{ author7_suffix }}</termsOfAddress>`
-  `{% endif %}`
-  `<role>`
-    `<roleTerm authority="marcrelator">author</roleTerm>`
-  `</role>`
-  `{% if author7_email %}`
-    `<nameIdentifier type="email">{{ author7_email }}</nameIdentifier>`
-  `{% endif %}`
-  `{% if department %}`
-	`<affiliation>{{ department }}, {{ faculties }}, {{ author7_institution }}</affiliation>`
-  `{% elseif author7_institution %}`
-    	`<affiliation>{{ author7_institution }}</affiliation>`
-  `{% endif %} `
-`</name>`
-`{% endif %}`
+A more complex example: [name7.xml](https://github.com/MarcusBarnes/mik/blob/master/extras/bceln/kora_manipulations/name7.xml)
 
-Although all templates are called, if the author7 fields aren't populated (i.e. there is no seventh author), this template does not do anything at all. And because each related field, like author7_email and department, could or could not be populated in a given record, each element is enclosed in an IF statement to keep the generated MODS record clean.
+Although all templates are called, if the author7 fields aren't populated (i.e. there is no seventh author), this template does not do anything at all. And because each related field, like author7_email and department, could or could not be populated in a given record, each child element is enclosed in an IF statement to keep the generated MODS record clean.
 
 ## Splitting repeated values
 Fields that were multi-valued in the CSV file need to be split into separate MODS elements. For this we use the [SplitRepeatedValues[]](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) manipulator. Note that any element using SplitRepeatedValues needs to also be added to the list of repeatable_wrapper_elements[] under METADATA_PARSER, or they will all be put into the same parent element.
