@@ -1,4 +1,6 @@
-MIK comes with a script (extras/scripts/check_files_php) that will verify that the Islandora ingest packages in a directory contain all the files that they should. You should run this script before you ingest the packages using the Islandora batch modules. 
+It is good practice to make sure that your content is structured properly before ingesting it into Islandora. The [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa) provides a way to do this.
+
+If you are using MIK to generate ingest packages from CONTENTdm, MIK provides a script (extras/scripts/check_files_php) that does what tool above does, plus performs some additional CONTENTdm-specific checks.
 
 The script takes several options:
 
