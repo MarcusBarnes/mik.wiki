@@ -1,4 +1,4 @@
-The MIK Metadata Mappings Helper is a simple Google spreadsheet that allows you to create mappings files. It provides a drop-down list of commonly used MODS snippets and a rudimentary tool for checking a snippet's syntax. 
+The MIK Metadata Mappings Helper is a simple Google spreadsheet that allows you to create [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file). It provides a drop-down list of commonly used MODS snippets and a rudimentary tool for checking a snippet's syntax. 
 
 The overall workflow for using the Helper are to 1) copy the spreadsheet into your own Google Drive space, 2) create some mappings, 3) check the syntax of any MODS snippets that require it, and 4) export your mappings as a CSV file for use with MIK. Detailed instructions for using the Helper are:
 
