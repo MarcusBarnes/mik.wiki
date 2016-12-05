@@ -24,7 +24,8 @@ The overall workflow for using the Helper are to 1) copy the spreadsheet into yo
 
    ![screenshot 4](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_mappings_helper/mappings_helper_screen_4.png)
 
-1. Add new source metadata fields on the left, and choose corresponding MODS snippets on the right, until you have completed your mappings. Remember, you only need to check a snippet's syntax if you modify it.
+1. Add new source metadata fields on the left, and choose corresponding MODS snippets on the right, until you have completed your mappings.
+   * Remember, you only need to check a snippet's syntax if you modify it.
 1. Once you have completed all of your mappings, export them as a CSV file:
    1. open the Google Sheets' "File" menu
    1. select "Download as...."
