@@ -10,7 +10,7 @@ The overall workflow for using the Helper is 1) copy the spreadsheet into your o
 
    ![screenshot 1](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_mappings_helper/mappings_helper_screen_1.png)
 
-1. Add your first source field in the first cell in the A column.
+1. In column A, add a source field name.
 1. In column B, type a MODS element name, or click on the down-pointing arrow to see a list of available MODS snippets. Choose the one you want.
 
    ![screenshot 2](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_mappings_helper/mappings_helper_screen_2.png)
