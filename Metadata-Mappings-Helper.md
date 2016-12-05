@@ -2,10 +2,10 @@ The MIK Metadata Mappings Helper is a simple Google spreadsheet that allows you 
 
 The overall workflow for using the Helper are to 1) copy the spreadsheet into your own Google Drive space, 2) create some mappings, 3) check the syntax of any MODS snippets that require it, and 4) export your mappings as a CSV file for use with MIK. Detailed instructions for using the Helper are:
 
-1. Visit the [MIK Mappings File Template](https://docs.google.com/spreadsheets/d/1zbiBZ8s4AUk0Q8bSinMjuKBw0KFmqM6uf54YRScZN_g/copy?usp=sharing) spreadsheet in Google Drive.
-1. When prompted to make a copy of the "MIK mappings file template", do so. You may be prompted to by some the authorization requests before you can make a copy.
-1. Wait until the small yellow "Working..." message disappears. You now have your own copy of the template that you can use to create your mappings file. The first column of the spreadsheet (column A) contains your source metadata field names; the second column (column B) contains the corresponding MODS XML snippets.
-   * You will notice that the Helper provides a sample mapping for from Title to the MODS `<titleInfo>` snippet. The down-pointing arrows at the end of the second column will display the list of available snippets. Also notice that there is a "Move to Islandora Kit" menu, which we will use in subsequent step:
+1. Visit the [MIK Mappings File Helper](https://docs.google.com/spreadsheets/d/1zbiBZ8s4AUk0Q8bSinMjuKBw0KFmqM6uf54YRScZN_g/copy?usp=sharing) spreadsheet in Google Drive.
+1. When prompted to make a copy of the "MIK mappings file helper", do so. You may be asked to accept some  authorization requests before you can make a copy.
+1. Once you make the copy, wait until the small yellow "Working..." message disappears. After it disappears, you will have your own copy of the spreadsheet that you can use to create your mappings file. The first column of the spreadsheet (column A) contains your source metadata field names; the second column (column B) contains the corresponding MODS XML snippets.
+   * You will notice that the Helper provides a sample mapping for from Title to a basic MODS `<titleInfo>` snippet. The down-pointing arrows at the end of the second column will display the list of available snippets. Also notice that there is a "Move to Islandora Kit" menu, which we will use in step 6, below:
 
    ![screenshot 1](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_mappings_helper/mappings_helper_screen_1.png)
 
@@ -25,7 +25,7 @@ The overall workflow for using the Helper are to 1) copy the spreadsheet into yo
    ![screenshot 4](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_mappings_helper/mappings_helper_screen_4.png)
 
 1. Add new source metadata fields on the left, and choose corresponding MODS snippets on the right, until you have completed your mappings. Remember, you only need to check a snippet's syntax if you modify it.
-1. Once you have created your mappings, export them as a CSV file:
+1. Once you have completed all of your mappings, export them as a CSV file:
    1. open the Google Sheets' "File" menu
    1. select "Download as...."
    1. choose "Comma-separated values"
