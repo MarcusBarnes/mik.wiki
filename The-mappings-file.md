@@ -1,8 +1,8 @@
-Metadata parsers need to know which elements in the source metadata record for an object correspond to which MODS (or Dublin Core, etc.) elements. MIK defines these mappings in a CSV file that is separate from the MIK .ini file, but is referenced in the .ini file in the `[METADATA_PARSER]` `mapping_csv_path` variable.
+MIK's CSV and CONTENTdm metadata parsers need to know which elements in the source metadata record for an object correspond to which MODS elements. MIK defines these mappings in a CSV file that is separate from the MIK .ini file, but is referenced in the .ini file in the `[METADATA_PARSER]` `mapping_csv_path` variable.
 
 The mapping file contains two columns. The one on the left identifies the field names in the "source" metadata record, and the one on the right defines the "target" XML snippet to hold the value of the corresponding source field. Two important things about the snippets:
 
-* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config=foo.ini --checkconfig=snippets` command. This command does not validate your snippets against a schema.
+* They must be well-formed XML (that is, opening and closing tags must match, and must follow rules defining XML attribute syntax). You can check the well formedness of your snippets by running the `./mik --config foo.ini --checkconfig snippets` command. This command does not validate your snippets against a schema.
 * They must include all XML from the first child of the root element down; that is, they are appended to the root element of the MODS, DC, etc. XML
 
 You can use a text editor to create your mapping file, or a spreadsheet application like Excel or Google Sheets. Note that some applications (Excel and Sheets included) will "escape" parts of a CSV file by adding an extra set of double quotation marks. They are OK; MIK can handle any valid CSV conventions. These double quotation marks do have one undesirable side effect: they will cause your snippets to fail well-formedness tests. The best way to work around this problem is to check your snippets for well formedness before saving your spreadsheet as CSV.
@@ -98,6 +98,10 @@ null3,<identifier type="uuid"/>
 The first two rows in the mappings file will add the `<accessCondition>` and `<note type="additional physical form">` elements to the MODS file included in each ingest package. Some metadata manipulators use the null mappings to define a template used in adding dynamically generated values (like [UUIDs](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)) to MODS documents; the third row in the example above illustrates this.
 
 The markup created by mapping from null source elements cannot contain the special `%value` placeholder used in other mappings - the markup is the same for every XML file. If you want to modify the markup based on some property of the object being created, you will need to use a metadata manipulator.
+
+### Complex mappings
+
+The mappings illustrated here relate the value of a single source metadata field to a single top-level MODS snippet. In this sense they are one-to-one mappings. More complex mappings, that take the values of multiple source fields and map them to a MODS structure, are also possible via a special metadata manipulator which uses a template to generate MODS structures. These templates have access to all of the source metadata for an object, and can include internal logic. If you need more than  one-to-one mappings, check out the documentation on the [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) metadata manuipulator.
 
 ### Comments in mappings files
 
