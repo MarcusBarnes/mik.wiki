@@ -29,13 +29,15 @@ Detailed instructions for using the Helper are:
 
 1. If desired, modify the snippet. You can even manually add a snippet that is not in the list. If you modify a snippet from the list or add a new one:
    * Google Sheets will indicate that you have a validation error because your snippet will no longer match an item from the list. A red triangle will appear in the upper-right corner of the cell, and you will see the message "Input must fall within the specified range". This is OK, it just indicates that your snippet is not in the controlled list.
-   * You can check the syntax of the your modified snippet by opening the "Move to Islandora Kit" menu in Google Sheets and choosing the "Check snippet syntax" command. If the Helper finds no syntax errors, it will display a dialog box indicating that the snippet is OK:
+   * You can check the syntax of the your modified snippet by making the cell containing the snippet the "current" cell (which means putting your cursor in the cell containing the snippet), and the  opening the "Move to Islandora Kit" menu in Google Sheets and choosing the "Check snippet syntax" command. If the Helper finds no syntax errors, it will display a dialog box indicating that the snippet is OK:
 
    ![screenshot 3](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_mappings_helper/mappings_helper_screen_3.png)
 
    * If the Helper did find a syntax error in your modified snippet, it will display some information on the error in a red error dialog at the top of the spreadsheet, like this (note that the black circle and explanation text are part of this screenshot, and will not appear when you use the Helper):
 
    ![screenshot 4](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_mappings_helper/mappings_helper_screen_4.png)
+
+   * The error messages that the Google Sheets XML parser provide are sometimes a bit inscrutable. At least they confirm that there is some illegal XML syntax in the snippet. Common problems to watch out for include missing opening or closing double quotation marks, missing `<` or `>` characters, or opening/closing XML tag mismatches, including improperly nested XML tags.
 
 1. Add new source metadata fields on the left, and choose corresponding MODS snippets on the right, until you have completed your mappings.
    * Remember, you only need to check a snippet's syntax if you modify one from the provided list, or if you create an entirely new snippet.
