@@ -133,7 +133,7 @@ output_directory = "/tmp/miktutorial_output"
 postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
 
 [MANIPULATORS]
-metadatamanipulators[] = "FilterModsTopic|subject"
+metadatamanipulators[] = "SplitRepeatedValues|Subjects|/subject/topic|;"
 
 [LOGGING]
 path_to_log = "/tmp/miktutorial_output/mik.log"
