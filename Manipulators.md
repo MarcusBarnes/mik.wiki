@@ -25,7 +25,7 @@ The Specific Set fetcher manipulator lets you define a list of objects to proces
 
 ### Metadata manipulators
 
-Metadata manipulators are components of a toolchain that take a snippet from the mappings file and modify it before adding it to the MODS or DC XML file. You register metadata manipulators in the toolchain's .ini file (as illustrated above). One metadata manipulator you will use often is the `FilterModsTopic` manipulator, which splits repeated subject terms in your source metadata into separate MODS `<topic>` elements. Another common one is `FilterDate`, which lets you modify the format that dates are in.
+Metadata manipulators are components of a toolchain that take a snippet from the mappings file and modify it before adding it to the MODS or DC XML file. You register metadata manipulators in the toolchain's .ini file (as illustrated above). One metadata manipulator you will use often is the `SplitRepeatedValues` manipulator, which splits repeated subjects terms and other values in your source metadata into separate MODS elements. Another common one is `FilterDate`, which lets you modify the format that dates are in.
 
 An important design goal of metadata manipulators is that they let you clean up your source metadata before it gets imported into Islandora. For example, if you had a set of dates that were in US-style mm/dd/yy format and you wanted to convert them into yyyy-mm-dd format, you could do that with a metadata manipulator.
 
@@ -34,7 +34,6 @@ Documentation for the following metadata manipulators is available:
 * [Add CONTENTdm Data](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 * [Add CSV Data](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddCsvData)
 * [Add UUID to MODS](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)
-* [Filter MODS Topic](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-FilterModsTopic)
 * [Split Repeated Values](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues)
 * [Normalize Date](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
 * [Simple Replace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
