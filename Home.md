@@ -24,3 +24,5 @@
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
 * [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
 * [Extending MIK](https://github.com/MarcusBarnes/mik/wiki/Extending-MIK) 
+* Migration Guides
+  * [Digital Commons migration guide](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Digital-Commons)
