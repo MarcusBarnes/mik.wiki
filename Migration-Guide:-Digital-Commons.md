@@ -35,7 +35,7 @@ The downloaded filenames will be derived from several pieces of metadata:
 The filenames will be important when tweaking your CSV files to fit the toolchain's design.
 
 # Step 2: Export spreadsheets from Digital Commons
-From your Digital Commons site, as administrator, export the Excel files for each of your sets. (Linda is working on documenting her process; she will share when complete in mid-December.. Including the export settings, and the process of acquiring both types of file - the one with complete metadata, and the one with the manuscript numbers which has to be merged.)
+From your Digital Commons site, as administrator, export the Excel files for each of your sets. (Specific directions to come, including the export settings, and the process of acquiring both types of file - the one with complete metadata, and the one with the manuscript numbers which has to be merged.)
 
 # Step 3: Edit and optimize spreadsheets #
 Digital Commons exports metadata in a few ways that are not entirely compatible with MIK and MODS. A few cleanup processes will be required.
