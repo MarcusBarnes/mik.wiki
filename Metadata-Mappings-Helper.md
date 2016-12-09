@@ -1,4 +1,4 @@
-MIK [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) are CSV files that contain a set of two-column rows. Each row represents a mapping from one source metadata field to MODS top-level element. The source field name is in the left-hand column and the MODS snippet is in the right-hand column. The MODS snippet may contain the placeholder `%value%`, which represents the value of the source field. An example mapping looks like this:
+MIK [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) are CSV files that contain a set of two-column rows. Each row represents a mapping from one source metadata field to MODS top-level element. The first column contains source metadata field names and the second column contains XML (called "snippets") representing MODS top-level elements. A MODS snippet may contain the placeholder `%value%`, which represents the value of the corresponding source field. An example mapping looks like this:
 
 ```
 Title,"<titleInfo><title>%value%</title></titleInfo>"
