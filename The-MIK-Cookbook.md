@@ -5,6 +5,7 @@
 
 ## Working with metadata
 
+* [Using the Metadata Mappings Helper](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Using-the-Metadata-Mappings-Helper)
 * [Generating metadata only, not content files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files)
 * [Adding new elements to metadata created by MIK](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Adding-new-elements-to-metadata-created-by-MIK)
 * [Have MIK modify or normalize metadata values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Have-MIK-modify-or-normalize-metadata-values)
