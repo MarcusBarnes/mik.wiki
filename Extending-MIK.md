@@ -137,6 +137,8 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 
 Easy for CSV, hard for toolchains that interact with remote systems like CONTENTdm and OAI-PMH providers.
 
+If writing tests that invoke the  CSV fetcher, don't forget to use the 'use_cache = false' config option. A symptom that you need to use this is if your tests appear to be using a different input CSV than the one specified.
+
 End-to-end test class for the CsvToJson toolchain (testing fetcher, metadata parser, and filegetter + writer) is in `tests/CsvToJsonToolchainTest.php`.
 
 To run the tests, in your mik directory, run:
