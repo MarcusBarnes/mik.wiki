@@ -30,3 +30,6 @@ Commencing MIK.
 Input validation (strict mode) failed; details in /tmp/foo_output/input_validator.log
 ```
 and will not generate any other output (e.g., it won't generate any Islandora ingest packages). In strict validation mode, MIK will exit with a return code of `1`, which you can detect in shell scripts.
+
+
+[Cookbook table of contents](The-MIK-Cookbook)
