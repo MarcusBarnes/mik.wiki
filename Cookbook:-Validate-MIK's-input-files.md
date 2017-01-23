@@ -1,4 +1,6 @@
-MIK offers an option to [check your .ini file's configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values), but for some toolchains, you can also validate MIK's input files for correct filenames and directory arrangement. For example, the CSV book and CSV newspaper toolchains expect that page files are named such that each page's sequence number is encoded within the page filenames. Input validation is currently only available for the CSV single file, compound, book, and newspaper toolchains.
+MIK offers an option to [check your .ini file's configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values), but for some toolchains, you can also validate MIK's input files for correct filenames and directory arrangement. For example, the CSV book and CSV newspaper toolchains expect that page files are named such that each page's sequence number is encoded within the page filenames.
+
+Input validation is currently only available for the CSV single file, compound, book, and newspaper toolchains.
 
 ## Realtime input validation
 
@@ -27,4 +29,4 @@ If strict input validation is configured, and MIK finds a validation error, it w
 Commencing MIK.
 Input validation (strict mode) failed; details in /tmp/foo_output/input_validator.log
 ```
-and will not generate any other output (e.g., it won't generate any Islandora ingest packages). In strict validation mode, MIK will exit with a return code of '1', which you can use in shell scripts to terminate any further execution.
+and will not generate any other output (e.g., it won't generate any Islandora ingest packages). In strict validation mode, MIK will exit with a return code of `1`, which you can detect in shell scripts.
