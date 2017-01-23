@@ -1,4 +1,4 @@
-MIK offers an option to [check your .ini file's configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values), but for some toolchains, you can also validate MIK's input files for correct filenames and directory arrangement. For example, the CSV book and CSV newspaper toolchains expect that page files are named such that each page's sequence number is encoded within the page filenames. Input validation is currently only available for the CSV toolchains.
+MIK offers an option to [check your .ini file's configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values), but for some toolchains, you can also validate MIK's input files for correct filenames and directory arrangement. For example, the CSV book and CSV newspaper toolchains expect that page files are named such that each page's sequence number is encoded within the page filenames. Input validation is currently only available for the CSV single file, compound, book, and newspaper toolchains.
 
 ## Realtime input validation
 
