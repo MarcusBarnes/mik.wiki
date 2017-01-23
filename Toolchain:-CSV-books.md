@@ -44,14 +44,14 @@ csvbookstestinput/
 │   ├── page-07.tif
 │   └── page-08.tif
 └── book0002
-    ├── owen-01.tif
-    ├── owen-02.tif
-    ├── owen-03.tif
-    ├── owen-04.tif
-    ├── owen-05.tif
-    ├── owen-06.tif
-    ├── owen-07.tif
-    └── owen-08.tif
+    ├── books_owen-01.tif
+    ├── books_owen-02.tif
+    ├── books_owen-03.tif
+    ├── books_owen-04.tif
+    ├── books_owen-05.tif
+    ├── books_owen-06.tif
+    ├── books_owen-07.tif
+    └── books_owen-08.tif
 ```
 Both book-level directories are valid since:
 
