@@ -38,6 +38,7 @@
 
 * [Importing your packages into Islandora](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Importing-your-packages-into-Islandora)
 * [Running MIK on Windows](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Windows)
+* [Removing .Thumbs.db from a directory tree](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Removing-.Thumbs.db-files-from-Islandora-ingest-packages)
 * [Running MIK on OS X](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Mac-OS-X)
 * [Creating Islandora collection objects corresponding to CONTENTdm collections](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Creating-Islandora-collection-objects-corresponding-to-CONTENTdm-collections)
 * Automating content-creation / ingestion workflows
