@@ -10,4 +10,6 @@ The `-d` option is required since it identifies the directory to scan. The `-l` 
 
 If you know the names of other files you want the script to delete, add them to the `$files_to_remove` array near the top of the script.
 
+If you're on Windows and prefer to use a PowerShell or cmd command to remove .Thumbs.db files, see [this cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Removing-.Thumbs.db-files-from-a-directory).
+
 [Cookbook table of contents](The-MIK-Cookbook)
