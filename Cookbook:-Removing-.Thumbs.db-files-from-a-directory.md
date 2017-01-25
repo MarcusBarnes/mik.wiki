@@ -12,4 +12,6 @@ Using the MS-DOS command prompt, from within the top-level directory, run:
 del /s /q /f /a:h Thumbs.db
 ```
 
+Also, MIK comes with a [utility script](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Removing-.Thumbs.db-and-other-operating-system-files-from-ingest-packages-generated-with-MIK) that you can use to remove .Thumbs.db files and others as well.
+
 [Cookbook table of contents](The-MIK-Cookbook)
