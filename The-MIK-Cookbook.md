@@ -2,6 +2,7 @@
 
 * [Checking your MIK configuration values](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values)
 * [Processing a random or specific set of objects](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Processing-a-random-or-specific-set-of-objects)
+* [Validating MIK's input files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files)
 
 ## Working with metadata
 
