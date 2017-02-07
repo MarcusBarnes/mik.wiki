@@ -41,3 +41,38 @@ drop_folder
 ## Islandora Import Package QA Tool
 
 ## Islandora Batch
+
+# A sample shell script
+
+```bash
+#!/bin/bash
+#######################################################################
+# Sample bash script to automate ingestion of content into Islandora. #
+#                                                                     #
+# Usage: ./sample_scripted_workflow.sh                                #
+#######################################################################
+
+# 'set -e' tells the shell script to stop running if any commands
+# within it exit with a non-0 value.
+set -e
+
+# Change into the MIK directory and run MIK. The .ini file includes
+# tells MIK to write its output to /tmp/sample_packages. Also,
+# we run MIK in 'realtime' input validation mode, so it skips
+# packages with malformed input.
+cd /path/to/mik
+php mik -c sample_config.ini
+
+# Change into the Islandora Import Package QA Tool and run it.
+# We add the --strict option so it exists with 1 if any packages
+# have errors. We tell it this so the the next step, running
+# drush to ingest the content, does not happen.
+cd /path/to/iipqa
+php iipqa --strict -m single -l /tmp/sample_iipaq.log /tmp/sample_packages
+
+# Change to the Islandora directory so we can run a batch ingest
+# using Drush.
+cd /var/wwww/html/sites/all
+drush -v -u 1 islandora_batch_scan_preprocess --content_models=islandora:sp_large_image_cmodel --parent=test:collection --parent_relationship_pred=isMemberOfCollection --type=directory --scan_target=/tmp/sample_packages
+drush -v -u 1 islandora_batch_ingest 
+```
