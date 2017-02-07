@@ -21,7 +21,7 @@ validate_input = false
 
 ## Strict input validation
 
-You can also tell MIK to validate all of its input before it starts to generate any Islandora ingest packages. This option is called "strict" validation and is useful if you want to validate your input while while you are assembling it, or if you are running MIK in an automated workflow. To enable strict input validation, add the following entry to your .ini file:
+You can also tell MIK to validate all of its input before it starts to generate any Islandora ingest packages. This option is called "strict" validation and is useful if you want to validate your input while you are assembling it, or if you are running MIK in an automated workflow. To enable strict input validation, add the following entry to your .ini file:
 
 
 ```
