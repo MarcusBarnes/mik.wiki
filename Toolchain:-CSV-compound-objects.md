@@ -151,6 +151,7 @@ This section of the CSV toolchain's configuration file contains the following en
 * child_title: Required. A string that is used as the template for child object titles. Applies to child objects that do not have their own rows in the input CSV file. Two tokens are available for use within this template, `%parent_title%` and `%sequence_number%`. For example, a value in this configuration field of "%parent_title%, page %sequence_number%" would produce titles in child objects like "View of Burnaby Mountain, side 2". The two tokens are optional; a value of "Page %sequence_number%" would produce child object titles like "Page 5".
 * child_sequence_separator: Optional. The string (usually one character) that is used in child object filenames to delimit the child's sequence number within the compound object. Defaults to an underscore ('_'). The sequence number must be the last segment in the child filename.
 * generate_child_modsxml: Optional. Set to false if you want to skip generation of MODS.xml for child objects. Useful for testing and troubleshooting. Defaults to true.
+* min_children: The minimum number of child objects allowed in compound objects. If the number of children in a compound object is less than this number, MIK will skip creating the corresponding ingest package and log that it has been skipped. Defaults to 2.
 
 #### Example
 ```
