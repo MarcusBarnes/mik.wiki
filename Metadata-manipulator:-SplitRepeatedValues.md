@@ -27,6 +27,25 @@ In this example, the metadata mappings file must contain a row defining the `<su
 Subjects,<subject><topic>%value%</topic></subject>
 ```
 
+More complex XPath expressions can be used as well. For example, this configuration:
+
+```metadatamanipulators[] = 'SplitRepeatedValues|Subjects_TGM1|/subject[@authority="lctgm"]/topic|;'```
+
+in combination with this mapping:
+
+```"Subjects_TGM1","<subject authority=""lctgm""><topic>%value%</topic></subject>"```
+
+will result in MODS output like this:
+
+```xml
+  <subject authority="lctgm">
+    <topic>Correspondence</topic>
+    <topic>Post offices</topic>
+    <topic>Postal service rates -- Canada</topic>
+  </subject>
+```
+
+
 # Parameters
 
 This manipulator takes three required parameters:
