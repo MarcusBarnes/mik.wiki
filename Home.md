@@ -23,6 +23,6 @@
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
 * [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
-* [Extending MIK](https://github.com/MarcusBarnes/mik/wiki/Extending-MIK) 
+* [Information for developers](https://github.com/MarcusBarnes/mik/wiki/Information-for-developers)
 * Migration Guides
   * [Digital Commons migration guide](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Digital-Commons)
