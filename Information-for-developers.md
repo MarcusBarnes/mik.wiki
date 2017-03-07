@@ -6,7 +6,7 @@ We want MIK to be useful to as many people as possible. MIK is designed to be ex
 
 Our [CONTRIBUTING.md](https://github.com/MarcusBarnes/mik/blob/master/CONTRIBUTING.md) file provides some general information on reporting issues, opening pull requests, etc.
 
-## Autoloading Classes
+## Autoloading classes
 
 MIK uses Composer's `vendor/autoload.php`. When creating classes (or modifying the namespaces of existing classes), you may need to regenerate the autoload files. To do this, run the following from the command-line:
 
@@ -14,7 +14,7 @@ MIK uses Composer's `vendor/autoload.php`. When creating classes (or modifying t
 
 `composer update`
 
-## Coding Standards
+## Coding standards
 
 Use the PSR-2 coding standard.  You can check your work using PHP Code Sniffer by issuing the following command from within the mik directory:
 
