@@ -49,6 +49,8 @@ This section of the configuration file must contain the following entries:
 
 * class: Must be 'Oaipmh'.
 * oai_endpoint: Full URL to the source OJS instance's OAI-PMH endpoint.
+* from: Optional; a date in either YYYY-MM-DD and YYYY-MM-DDThh:mm:ssZ format that defines the start date in a selective harvest. [Date-based harvests](https://www.openarchives.org/OAI/2.0/openarchivesprotocol.htm#Dates) are described in the OAI-PMH spec.
+* until: Optional; a date in either YYYY-MM-DD and YYYY-MM-DDThh:mm:ssZ format that defines the end date in a selective harvest.
 * set_spec: Optional; the set spec that limits the OAI harvest to a specific set.
 * temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
 * use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
