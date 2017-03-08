@@ -10,6 +10,8 @@ The source platform for this migration was a locally developed database applicat
 1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
 1. using MIK's CSV Single File toolchain to generate Islandora ingest packages.
 
+The goal of this migration guide is illustrate the how the source data was transformed into CSV suitable for passing off to MIK. Since the source platform is unique, some of its specifics won't apply to others who are undertaking a similar migration. However, the tasks involved in the migration will apply to source platform.
+
 ## Step 1: extracting data from the source database
 
 ```sql
@@ -94,7 +96,7 @@ CREATE TABLE `Subjects` (
 );
 ```
 
-Sample CSV records from the extract:
+Sample CSV records from the extract (3/11,600):
 
 ```csv
 CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,PublicationInfo,DisplayNotes,MsCCode,MD5Checksum,Subjects,Subjects_TGM1,Subjects_LCSH,File
