@@ -4,6 +4,8 @@
 
 This migration guide describes using MIK to migrate content from a locally developed, one-off database application to Islandora. The collection contained over 11,000 editorial cartoons collected by the Simon Fraser University Library since 2000 (and the collection is still growing).
 
+![Sample Cartoons entry](https://dl.dropboxusercontent.com/u/1015702/linked_to/harrop-2006-03-08.png)
+
 The source platform for this migration was a locally developed database application that provided to user interfaces: one for end users to search and browse the collection, and another for adminstrative staff to add, edit, and delete records from the database. The migration involved:
 
 1. extracting data from the source database
