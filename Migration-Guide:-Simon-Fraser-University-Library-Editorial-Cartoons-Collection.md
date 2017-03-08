@@ -109,5 +109,25 @@ Images were not stored in the db. Each cartoon record linked to a GIF version of
 
 ## Step 3: Using MIK's CSV Single File toolchain to generate Islandora ingest packages
 
-The mappings file..
+The mappings file:
+
+```csv
+CartoonText,"<titleInfo><title>%value%</title></titleInfo>"
+Cartoonist,"<name type=""personal""><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">creator</roleTerm></role><role><roleTerm type=""code"" authority=""marcrelator"">cre</roleTerm></role></name>"
+PublicationInfo,"<originInfo><publisher>%value%</publisher></originInfo>"
+Date,"<originInfo><dateIssued encoding=""w3cdtf"" keyDate=""yes"">%value%</dateIssued></originInfo>"
+Subjects,"<subject><topic>%value%</topic></subject>"
+"Subjects_LCSH","<subject authority=""lcsh""><topic>%value%</topic></subject>"
+"Subjects_TGM1","<subject authority=""lctgm""><topic>%value%</topic></subject>"
+PhysicalDescription,"<physicalDescription><extent>%value%</extent></physicalDescription>"
+CartoonKey,"<identifier type=""local"" displayLabel=""Cartoon key"">%value%</identifier>"
+MsCCode,"<identifier type=""local"" displayLabel=""SFU MsCCode"">%value%</identifier>"
+CartoonID,"<identifier type=""uri"" displayLabel=""Migrated from"" invalid=""yes"">http://edocs.lib.sfu.ca/cgi-bin/Cartoons?CartoonID=%value%</identifier>"
+DisplayNotes, "<note>%value%</note>"
+null0,"<genre authority=""gmgpc"">Editorial cartoons</genre>"
+null2,"<typeOfResource>still image</typeOfResource>"
+null4,<identifier type="uuid"/>
+null5,<extension><CSVData></CSVData></extension>
+null6, "<language><languageTerm type=""text"">English</languageTerm><languageTerm type = ""code"" authority=""iso639-2b"">eng</languageTerm></language>"
+```
 
