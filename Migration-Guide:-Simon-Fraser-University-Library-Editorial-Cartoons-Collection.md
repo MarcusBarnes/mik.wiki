@@ -14,7 +14,7 @@ The source platform for this migration was a locally developed database applicat
 
 The goal of this migration guide is illustrate the how the source data was transformed into CSV suitable for passing off to MIK. Since the source platform is unique, some of its specifics won't apply to others who are undertaking a similar migration, but the tasks involved in the migration will apply to source platform.
 
-## Step 1: extracting data from the source database
+## Step 1: Extracting data from the source database
 
 The source database was a fairly simple, mutlitable MySQL database. Below is a simplified SQL file showing the structure of the tables from which data was extracted for migration:
 
@@ -87,9 +87,14 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 5040,4-2005-03-08,"Peterson, Roy",2005-03-08,"In preparation for his visit to President Bush's Crawford, Texas ranch, Prime Minister Martin takes a crash course in executive decision making, in an attempt to cure his post-traumatic dithering disorder. ""What'll it be, dude? Soup or salad? ""…oh.. er.. um… soup! No… salad! No… uh… is there any… sovereignty involved in this… uh… decision?""","26.9 cm x 26.0 cm","Vancouver Sun",,"MsC 25.PET.17.37",32b6645b3d5cc689b0b802ff723114d0,"Martin, Paul, 1938-;Bush, George W. (George Walker), 1946-;Decision making","Prime ministers -- Canada;Restaurants;Presidents -- United States",,4-2005-03-08.tif
 ```
 
-Note that our database supported repeated subjects. Our export script delimited multiple subjects with semicolons. To generate MODS that separated each subject heading into its own element, we applied the [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create separate entries for each one of them in the MIK mappings file.
+Our source platform supported repeated subjects. To represent these repeated subjects in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied the [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create entries for each type of subject heading in the MIK mappings file.
 
-Getting data out of our legacy back end and into a CSV file was the most important task in this migration. The exact process and tools we used will not apply to migrations from other back ends. In other words, the source will differ, but the output will not: a CSV file that contains one CSV record record per object. For objects like our cartoons, which have one master TIFF per cartoon, the CSV file must include columns as documented in the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Notably, each CSV record must contain a record key (a unique identifier for each record/object, which corresponds to the MIK `record_key` field) and the name of the file to add to the Islandora ingest package (which corresponds to the MIK `file_name_field` field). The other columns in the CSV file are descriptive metadata such title, description, and publication date, which are mapped to MODS elements as describe below.
+Getting data out of our legacy back end and into a CSV file was the most important task in this migration. The exact process and tools we used will not apply to migrations from other back ends. In other words, the source will differ, but the output will not: a CSV file that contains one CSV record record per object. For objects like our cartoons, which have one master TIFF per cartoon, the CSV file must include columns as documented in the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Notably, each CSV record must contain
+
+* a record key (a unique identifier for each record/object, which corresponds to the MIK `record_key` field) and
+* the name of the file to add to the Islandora ingest package (which corresponds to the MIK `file_name_field` field).
+
+The other columns in the CSV file are descriptive metadata such title, description, and publication date, which are mapped to MODS elements as illustrated below.
 
 ## Step 2: Assembling the master TIFFs
 
