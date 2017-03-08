@@ -2,7 +2,7 @@
 
 # Overview
 
-This migration guide describes using MIK to migrate content from a locally developed, one-off database application to Islandora. The collection contained over 11,000 editorial cartoons collected by the Simon Fraser University Library over a period of about 15 years (and the collection is still growing).
+This migration guide describes using MIK to migrate content from a locally developed, one-off database application to Islandora. The collection contained over 11,000 editorial cartoons collected by the Simon Fraser University Library since 2000 (and the collection is still growing).
 
 The source platform for this migration was a locally developed database application that provided to user interfaces: one for end users to search and browse the collection, and another for adminstrative staff to add, edit, and delete records from the database. The migration involved:
 
@@ -133,7 +133,7 @@ null6, "<language><languageTerm type=""text"">English</languageTerm><languageTer
 
 The MIK config file:
 
-```
+```ini
 ; MIK configuration file for the SFU Editorial Cartoons Collection.
 
 [CONFIG]
