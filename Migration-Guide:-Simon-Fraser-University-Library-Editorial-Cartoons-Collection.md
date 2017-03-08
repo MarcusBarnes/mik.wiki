@@ -76,7 +76,7 @@ CREATE TABLE `Subjects` (
 );
 ```
 
-The Cartoons table describes the principle entity in this database, and the Subjects and Cartoonists tables are linked to the Cartoons table using basic relational database techniques. In order to normalize the multitable structure of our source data into flat CSV records, we wrote a custom script to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. The output of the script was CSV records like these three (the script generated 11,600 CSV records in total):
+The Cartoons table describes the principle entity in this database, and the Cartoonists and Subjects tables are linked to the Cartoons table using basic relational database (one-to-many and many-to-many) techniques. In order to normalize the multitable structure of our source data into flat CSV records, we wrote a custom script to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. The output of the script was CSV records like these three (the script generated 11,600 CSV records in total):
 
 ```csv
 CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,PublicationInfo,DisplayNotes,MsCCode,MD5Checksum,Subjects,Subjects_TGM1,Subjects_LCSH,File
