@@ -2,7 +2,7 @@
 
 # Overview
 
-This migration guide describes using MIK to migrate content from a locally developed, one-off database application to Islandora. The collection contained over 11,000 editorial cartoons collected by the Simon Fraser University Library since 2000 (and the collection is still growing).
+This migration guide describes using MIK to migrate content from a locally developed, one-off database application to Islandora. At the time of migration, the collection contained approximately 11,600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000 (and the collection is still growing).
 
 ![Sample Cartoons entry](https://dl.dropboxusercontent.com/u/1015702/linked_to/harrop-2006-03-08.png)
 
@@ -15,6 +15,8 @@ The source platform for this migration was a locally developed database applicat
 The goal of this migration guide is illustrate the how the source data was transformed into CSV suitable for passing off to MIK. Since the source platform is unique, some of its specifics won't apply to others who are undertaking a similar migration, but the tasks involved in the migration will apply to source platform.
 
 ## Step 1: extracting data from the source database
+
+The source database was a fairly simple, mutlitable MySQL database. Below is a simplified SQL file showing the structure of the tables from which data was extracted for migration:
 
 ```sql
 --
@@ -62,28 +64,6 @@ CREATE TABLE `CartoonsPlusSubjects` (
 );
 
 --
--- Table structure for table `SearchingData`
---
-CREATE TABLE `SearchingData` (
-  `CartoonID` int(5) unsigned NOT NULL DEFAULT '0',
-  `CartoonKey` varchar(20) NOT NULL DEFAULT '',
-  `CartoonistID` int(5) unsigned NOT NULL DEFAULT '0',
-  `CartoonistName` varchar(50) NOT NULL DEFAULT '',
-  `DateOnCartoon` varchar(15) NOT NULL DEFAULT '',
-  `CartoonText` text NOT NULL,
-  `DisplayNotes` text NOT NULL,
-  `ShowOnPublicPage` enum('Y','N') DEFAULT NULL,
-  `PublicationInfo` text,
-  `McCCode` text,
-  `Subjects` text NOT NULL,
-  PRIMARY KEY (`CartoonID`),
-  KEY `CartoonKey` (`CartoonKey`),
-  KEY `CartoonistID` (`CartoonistID`),
-  KEY `CartoonistName` (`CartoonistName`),
-  KEY `DateOnCartoon` (`DateOnCartoon`)
-);
-
---
 -- Table structure for table `Subjects`
 --
 CREATE TABLE `Subjects` (
@@ -98,9 +78,7 @@ CREATE TABLE `Subjects` (
 );
 ```
 
--wrote a script to dump the db....
-
-Sample CSV records from the extract (3/11,600):
+The Cartoons table can be considered principle entity in this database; the Subjects and Cartoonists tables are linked to the Cartoons table. We wrote a custom script to export one normalized row per cartoon into a CSV file. Some sample CSV records (3/11,600) from the extract:
 
 ```csv
 CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,PublicationInfo,DisplayNotes,MsCCode,MD5Checksum,Subjects,Subjects_TGM1,Subjects_LCSH,File
@@ -108,6 +86,8 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 8925,6-2002-09-02,"Rice, Ingrid",2002-09-02,"""The Clark trial is over and the verdict is in: Guilty of stupidity, He's complaining the $5 to $6 mil spent on the police investigation could have gone to finding missing east-side women"" ""After wasting $460 mil on 3 fast ferries no one wants? Good verdict.""","26.2 cm x 18.2 cm",,,"MsC 25.RIC.8.90",11a29d23748b964f9f013d4b048b7d75,"Clark, Glen David, 1957-;Pacificat (Ferry);Finance, Public -- British Columbia","Newspaper headlines;Trials, litigation, etc.",,6-2002-09-02.tif
 5040,4-2005-03-08,"Peterson, Roy",2005-03-08,"In preparation for his visit to President Bush's Crawford, Texas ranch, Prime Minister Martin takes a crash course in executive decision making, in an attempt to cure his post-traumatic dithering disorder. ""What'll it be, dude? Soup or salad? ""…oh.. er.. um… soup! No… salad! No… uh… is there any… sovereignty involved in this… uh… decision?""","26.9 cm x 26.0 cm","Vancouver Sun",,"MsC 25.PET.17.37",32b6645b3d5cc689b0b802ff723114d0,"Martin, Paul, 1938-;Bush, George W. (George Walker), 1946-;Decision making","Prime ministers -- Canada;Restaurants;Presidents -- United States",,4-2005-03-08.tif
 ```
+
+> Getting data out of a custom/legacy back end and into a CSV file is the most important task in this migration. The challenge is of course that it is difficult to develop generalized tools to do this, since each custom back end is... custom. 
 
 ## Step 2: Assembling the master TIFFs
 
