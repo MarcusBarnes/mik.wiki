@@ -96,7 +96,7 @@ The other columns in the CSV file are descriptive metadata such title, descripti
 
 ## Step 2: Assembling the master TIFFs
 
-The public interface to the Cartoons Collection linked to a GIF version of a master TIFF file. During this migration, however, we only migrated the master TIFFs, resulting in ingest packages that conformed to Islandora's Large Image content model. During the batch ingest, we allowed Islandora to create all the standard derivatives defined by that content model.
+The public interface to the Cartoons Collection linked to GIF versions of master TIFF files, one per cartoon. During this migration, however, we were only concerned with the master TIFFs, resulting in ingest packages that conformed to Islandora's Large Image content model. During the batch ingest, we allowed Islandora to create all the standard derivatives defined by that content model.
 
 In our case, the TIFFs were named using a field from the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. Some legacy backends may explicitly name the master file that corresponds to each object. In this case, exporting the filename directly into the CSV column identified in MIK's `file_name_field` would be best approach.
 
@@ -178,7 +178,7 @@ path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 
 ## Automated redirection from the old URLs to the new ones
 
-- not an MIK issue, other than including the migrated from URL in the MODS, but may be of interest. Maybe point to Brandon's module?
+We wanted a way to redirect users from the old URLs for the cartoons to the new ones in Islandora. To accomplish this, we included the old URLs in a MODS `<identifier>` element as illustrated in the mapping for `CartoonID` (see the mapping file, above), and wrote a custom redirector script to intercept requests to the old URLs, look up the old URL in Solr, and redirect the user to the new Islandora URL. We wrote our redirector prior to the release of Brandon Weigel's [Islandora Redirector](https://github.com/bondjimbond/islandora_url_redirector) module.
 
 ## Summary
 
