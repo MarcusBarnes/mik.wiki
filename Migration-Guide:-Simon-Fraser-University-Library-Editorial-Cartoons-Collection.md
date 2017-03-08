@@ -85,7 +85,7 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 5040,4-2005-03-08,"Peterson, Roy",2005-03-08,"In preparation for his visit to President Bush's Crawford, Texas ranch, Prime Minister Martin takes a crash course in executive decision making, in an attempt to cure his post-traumatic dithering disorder. ""What'll it be, dude? Soup or salad? ""…oh.. er.. um… soup! No… salad! No… uh… is there any… sovereignty involved in this… uh… decision?""","26.9 cm x 26.0 cm","Vancouver Sun",,"MsC 25.PET.17.37",32b6645b3d5cc689b0b802ff723114d0,"Martin, Paul, 1938-;Bush, George W. (George Walker), 1946-;Decision making","Prime ministers -- Canada;Restaurants;Presidents -- United States",,4-2005-03-08.tif
 ```
 
-Our source platform supported repeated subjects. To represent these repeated subjects in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create entries for each type of subject heading in the MIK mappings file.
+Our source platform supported repeated subjects, which were in a many-to-many relationship with cartoons. To represent these repeated subjects in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create MODS markup for each type of subject heading in the MIK mappings file, each with its own `authority` attribute value.
 
 Getting data out of our legacy database and into a CSV file was the most important task in this migration. The exact process and tools we used will not apply to migrations from other back ends, but this task is necessary for all similar migrations. In other words, the source data will differ, but the desired output will not: a CSV file that contains one CSV record record per object. For objects like our cartoons, which have one master TIFF per cartoon, the CSV file must include columns as documented in the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Notably, each CSV record must contain
 
@@ -175,6 +175,10 @@ metadatamanipulators[] = "AddCsvData"
 path_to_log = "m:\production_loads\cartoons_final\mik.log"
 path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 ```
+
+## Automated redirection from the old URLs to the new ones
+
+- not an MIK issue, other than including the migrated from URL in the MODS, but may be of interest. Maybe point to Brandon's module?
 
 ## Summary
 
