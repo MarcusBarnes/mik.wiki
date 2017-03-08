@@ -2,17 +2,17 @@
 
 # Overview
 
-This migration guide describes using MIK to migrate content from a locally developed, one-off database application to Islandora. At the time of migration, the collection contained approximately 11,600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000 (and the collection is still growing).
+This guide describes using MIK to migrate content from a legacy database application to Islandora. At the time of migration, the database contained approximately 11,600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000. The application rovided to user interfaces: one for end users to search and browse the collection, and another for adminstrative staff to add, edit, and delete records from the database. This is a sample entry in the public interface:
 
 ![Sample Cartoons entry](https://dl.dropboxusercontent.com/u/1015702/linked_to/harrop-2006-03-08.png)
 
-The source platform for this migration was a locally developed database application that provided to user interfaces: one for end users to search and browse the collection, and another for adminstrative staff to add, edit, and delete records from the database. The migration involved:
+The migration involved:
 
 1. extracting data from the source database
 1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
 1. using MIK's CSV Single File toolchain to generate Islandora ingest packages.
 
-The goal of this migration guide is illustrate the how the source data was transformed into CSV suitable for passing off to MIK. Since the source platform is unique, some of its specifics won't apply to others who are undertaking a similar migration, but the tasks involved in the migration will apply to source platform.
+The goal of this migration guide is illustrate the how we transformed the source data into CSV suitable for using as input for MIK. Since the source platform was a one-off, some of the specific details described in this guide won't apply to others who are undertaking a similar migration. However, the general tasks involved in the migration outlined in the previous paragraph will apply to source platform.
 
 ## Step 1: Extracting data from the source database
 
@@ -78,7 +78,7 @@ CREATE TABLE `Subjects` (
 );
 ```
 
-The Cartoons table describes the principle entity in this database, and the Subjects and Cartoonists tables are linked to the Cartoons table using basic relational database techniques. In order to normalize the multitable structure of our source data into flat CSV records, we wrote a custom script to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. Some sample CSV records (3/11,600) from the extract:
+The Cartoons table describes the principle entity in this database, and the Subjects and Cartoonists tables are linked to the Cartoons table using basic relational database techniques. In order to normalize the multitable structure of our source data into flat CSV records, we wrote a custom script to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. The output of the script was CSV records like these three (the script generated 11,600 CSV records in total):
 
 ```csv
 CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,PublicationInfo,DisplayNotes,MsCCode,MD5Checksum,Subjects,Subjects_TGM1,Subjects_LCSH,File
@@ -87,28 +87,30 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 5040,4-2005-03-08,"Peterson, Roy",2005-03-08,"In preparation for his visit to President Bush's Crawford, Texas ranch, Prime Minister Martin takes a crash course in executive decision making, in an attempt to cure his post-traumatic dithering disorder. ""What'll it be, dude? Soup or salad? ""…oh.. er.. um… soup! No… salad! No… uh… is there any… sovereignty involved in this… uh… decision?""","26.9 cm x 26.0 cm","Vancouver Sun",,"MsC 25.PET.17.37",32b6645b3d5cc689b0b802ff723114d0,"Martin, Paul, 1938-;Bush, George W. (George Walker), 1946-;Decision making","Prime ministers -- Canada;Restaurants;Presidents -- United States",,4-2005-03-08.tif
 ```
 
-Our source platform supported repeated subjects. To represent these repeated subjects in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied the [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create entries for each type of subject heading in the MIK mappings file.
+Our source platform supported repeated subjects. To represent these repeated subjects in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create entries for each type of subject heading in the MIK mappings file.
 
-Getting data out of our legacy back end and into a CSV file was the most important task in this migration. The exact process and tools we used will not apply to migrations from other back ends. In other words, the source will differ, but the output will not: a CSV file that contains one CSV record record per object. For objects like our cartoons, which have one master TIFF per cartoon, the CSV file must include columns as documented in the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Notably, each CSV record must contain
+Getting data out of our legacy database and into a CSV file was the most important task in this migration. The exact process and tools we used will not apply to migrations from other back ends, but this task is necessary for all similar migrations. In other words, the source data will differ, but the desired output will not: a CSV file that contains one CSV record record per object. For objects like our cartoons, which have one master TIFF per cartoon, the CSV file must include columns as documented in the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Notably, each CSV record must contain
 
-* a record key (a unique identifier for each record/object, which corresponds to the MIK `record_key` field) and
-* the name of the file to add to the Islandora ingest package (which corresponds to the MIK `file_name_field` field).
+* a unique identifier for each record/object, which corresponds to the MIK `[FETCHER] record_key` field and
+* the name of the file to add to the Islandora ingest package (which corresponds to the MIK `[FILE_GETTER] file_name_field` field).
 
 The other columns in the CSV file are descriptive metadata such title, description, and publication date, which are mapped to MODS elements as illustrated below.
 
 ## Step 2: Assembling the master TIFFs
 
-The public interface to the Cartoons Collection linked to a GIF version of a master TIFF file. In this migration, we only migrated the TIFFs. In other words, we allowed Islandora to create all the standard derivatives defined in the Large Image content model for each cartoon.
+The public interface to the Cartoons Collection linked to a GIF version of a master TIFF file. During this migration, however, we only migrated the master TIFFs, resulting in ingest packages that conformed to Islandora's Large Image content model. During the batch ingest, we allowed Islandora to create all the standard derivatives defined by that content model.
 
-In our case, the TIFFs were named using a field from the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (this field was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. Some legacy backends may explicitly name the master file that corresponds to each object. In this case, exporting the filename directly into the CSV column identified in MIK's `file_name_field` would be best approach.
+In our case, the TIFFs were named using a field from the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. Some legacy backends may explicitly name the master file that corresponds to each object. In this case, exporting the filename directly into the CSV column identified in MIK's `file_name_field` would be best approach.
 
 We stored all of the master TIFFs in a single directory, which we identified in the `[FILE_GETTER] input_directory` setting in our .ini file.
 
-Once we had our CSV dump, and we had all of the TIFF files arranged in a single directory, we were prepared to start using MIK to generate Islandora ingest packages.
+Once we had our CSV dump, and all of the TIFF files arranged in a single directory, we were prepared to start using MIK to generate Islandora ingest packages.
 
 ## Step 3: Using MIK's CSV Single File toolchain to generate Islandora ingest packages
 
-The mappings file:
+From this point on, our focus shifted from getting our data out of our legacy database to configuring MIK to use that data. This involved creating a mappings file, and testing to make sure that the mappings were correct.
+
+Our mappings file looked like this:
 
 ```csv
 CartoonText,"<titleInfo><title>%value%</title></titleInfo>"
@@ -129,8 +131,7 @@ null4,<identifier type="uuid"/>
 null5,<extension><CSVData></CSVData></extension>
 null6, "<language><languageTerm type=""text"">English</languageTerm><languageTerm type = ""code"" authority=""iso639-2b"">eng</languageTerm></language>"
 ```
-
-The MIK config file:
+Our MIK .ini file looked like this:
 
 ```ini
 ; MIK configuration file for the SFU Editorial Cartoons Collection.
@@ -176,3 +177,13 @@ metadatamanipulators[] = "AddCsvData"
 path_to_log = "m:\production_loads\cartoons_final\mik.log"
 path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 ```
+
+## Summary
+
+This migration guide documented the process Simon Fraser University Library followed to migrate a collection of content from a custom legacy platform into Islandora. While some of the specifics our our process won't apply to other migrations, the tasks anyone migrating from custom source platforms will be similar:
+
+1. extracting data from the source database
+1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
+1. using MIK's CSV Single File toolchain to generate Islandora ingest packages.
+
+Migrating complex objects such as books or newspapers instead of single-file objects will still require the same tasks. In general, once data is prepared according to the requirements of one of the MIK toolchains, using MIK to generate Islandora ingest packages is fairly straight forward.
