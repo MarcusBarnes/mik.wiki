@@ -96,6 +96,8 @@ CREATE TABLE `Subjects` (
 );
 ```
 
+-wrote a script to dump the db....
+
 Sample CSV records from the extract (3/11,600):
 
 ```csv
