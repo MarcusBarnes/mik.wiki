@@ -91,7 +91,13 @@ Getting data out of our legacy back end and into a CSV file was the most importa
 
 ## Step 2: Assembling the master TIFFs
 
-Images were not stored in the db. Each cartoon record linked to a GIF version of the master TIFF.
+The public interface to the Cartoons Collection linked to a GIF version of a master TIFF file. In this migration, we only migrated the TIFFs. In other words, we allowed Islandora to create all the standard derivatives defined in the Large Image content model for each cartoon.
+
+In our case, the TIFFs were named using a field from the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (this field was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. Some legacy backends may explicitly name the master file that corresponds to each object. In this case, exporting the filename directly into the CSV column identified in MIK's `file_name_field` would be best approach.
+
+We stored all of the master TIFFs in a single directory, which we identified in the `[FILE_GETTER] input_directory` setting in our .ini file.
+
+Once we had our CSV dump, and we had all of the TIFF files arranged in a single directory, we were prepared to start using MIK to generate Islandora ingest packages.
 
 ## Step 3: Using MIK's CSV Single File toolchain to generate Islandora ingest packages
 
