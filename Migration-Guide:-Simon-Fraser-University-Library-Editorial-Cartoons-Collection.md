@@ -131,3 +131,49 @@ null5,<extension><CSVData></CSVData></extension>
 null6, "<language><languageTerm type=""text"">English</languageTerm><languageTerm type = ""code"" authority=""iso639-2b"">eng</languageTerm></language>"
 ```
 
+The MIK config file:
+
+```
+; MIK configuration file for the SFU Editorial Cartoons Collection.
+
+[CONFIG]
+config_id = cartoons
+last_updated_on = "2017-03-01"
+last_update_by = "mj"
+
+[FETCHER]
+class = Csv
+input_file = "mikconfigs/cartoons.csv"
+temp_directory = "m:\production_loads\cartoons_final\temp"
+field_delimiter = ","
+record_key = "CartoonID"
+
+[METADATA_PARSER]
+class = mods\CsvToMods
+mapping_csv_path = "extras/sfu/mappings_files/cartoons_mappings.csv"
+
+[FILE_GETTER]
+class = CsvSingleFile
+input_directory = "m:\input\cartoons"
+temp_directory = "m:\production_loads\cartoons_final\temp"
+file_name_field = File
+
+[WRITER]
+class = CsvSingleFile
+output_directory = "m:\production_loads\cartoons_final"
+preserve_content_filenames = true
+; During testing, we're just interested in MODS
+; datastreams[] = "MODS"
+
+[MANIPULATORS]
+; fetchermanipulators[] = "RandomSet|50"
+; fetchermanipulators[] = "SpecificSet|cartoons_set.txt"
+metadatamanipulators[] = "SplitRepeatedValues|Subjects|/subject/topic|;"
+metadatamanipulators[] = 'SplitRepeatedValues|Subjects_TGM1|/subject[@authority="lctgm"]/topic|;'
+metadatamanipulators[] = "AddUuidToMods"
+metadatamanipulators[] = "AddCsvData"
+
+[LOGGING]
+path_to_log = "m:\production_loads\cartoons_final\mik.log"
+path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
+```
