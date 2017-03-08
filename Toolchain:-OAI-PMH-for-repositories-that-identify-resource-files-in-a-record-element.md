@@ -69,6 +69,8 @@ class = Oaipmh
 oai_endpoint = "http://kora.kpu.ca/do/oai/"
 set_spec = collection:ART
 metadata_prefix = oai_dc
+from = 1990-01-01
+until = 2010-12-31
 temp_directory = "/tmp/oaitest_temp"
 ```
 ### The METADATA_PARSER section
