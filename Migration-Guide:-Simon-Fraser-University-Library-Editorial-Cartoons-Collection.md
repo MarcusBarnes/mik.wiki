@@ -178,7 +178,7 @@ path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 
 ## Automated redirection from the old URLs to the new ones
 
-We wanted a way to redirect users from the old URLs for the cartoons to the new ones in Islandora. To accomplish this, we included the old URLs in a MODS `<identifier>` element as illustrated in the mapping for `CartoonID` (see the mapping file, above), and wrote a custom redirector script to intercept requests to the old URLs, look up the old URL in Solr, and redirect the user to the new Islandora URL. We wrote our redirector prior to the release of Brandon Weigel's [Islandora Redirector](https://github.com/bondjimbond/islandora_url_redirector) module.
+We wanted a way to redirect users from the old URLs for the cartoons to the new ones in Islandora. To accomplish this, we included the old URLs in a MODS `<identifier>` element as illustrated in the mapping for `CartoonID` (see the mapping file, above), and wrote a custom redirector script to intercept requests to the old URLs, look up the old URL in Solr, and redirect the user to the new Islandora URL. We wrote our redirector prior to the release of Brandon Weigel's [Islandora URL Redirector](https://github.com/bondjimbond/islandora_url_redirector) module.
 
 ## Summary
 
