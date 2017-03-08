@@ -63,6 +63,8 @@ This section of the configuration file must contain the following entries:
 class = Oaipmh
 oai_endpoint = "http://journals.sfu.ca/present/index.php/demojournal/oai"
 set_spec = demojournal:ART
+from = 1990-01-01
+until = 2010-12-31
 temp_directory = "/tmp/oaitest_temp"
 ```
 ### The METADATA_PARSER section
