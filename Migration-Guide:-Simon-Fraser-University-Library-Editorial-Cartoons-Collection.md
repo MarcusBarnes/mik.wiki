@@ -10,6 +10,8 @@ The source platform for this migration was a locally developed database applicat
 1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
 1. using MIK's CSV Single File toolchain to generate Islandora ingest packages.
 
+## Step 1: extracting data from the source database
+
 ```sql
 --
 -- Table structure for table `Cartoonists`
@@ -91,3 +93,12 @@ CREATE TABLE `Subjects` (
   PRIMARY KEY (`SubjectID`)
 );
 ```
+
+## Step 2: 1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
+
+Images were not stored in the db. Each cartoon record linked to a GIF version of the master TIFF.
+
+## Step 3: 1. using MIK's CSV Single File toolchain to generate Islandora ingest packages
+
+The mappings file..
+
