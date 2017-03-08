@@ -34,12 +34,16 @@ The downloaded filenames will be derived from several pieces of metadata:
 The filenames will be important when tweaking your CSV files to fit the toolchain's design.
 
 # Step 2: Export spreadsheets from Digital Commons
+
 From your Digital Commons site, as administrator, export the Excel files for each of your sets. 
 
 For each publication type:
+
 1. In the Manage Submissions screen for the series, choose Batch Revise Excel in the sidebar. You may select publications for export based on their status or State; for example, published items only.
+
 2. Click Generate.  A spreadsheet of the metadata will appear at the top of the “Spreadsheet History” list. (Note: In publications containing 10,000 submissions or more, exports are broken up into multiple spreadsheets of 5,000 items each.)
 3. Click the Download link to complete the export and save the file.
+
 4. Download an Administrator Report for the same series.  Tick all the relevant boxes, but primarily the Manuscript#  field. [More info at Digital Commons.](https://www.bepress.com/reference_guide_dc/overview-digital-commons-reports/)
 
 # Step 3: Edit and optimize spreadsheets #
