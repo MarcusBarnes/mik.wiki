@@ -1,6 +1,6 @@
 # Overview
 
-This guide describes using MIK to migrate content from a legacy database application to Islandora. At the time of migration, the database contained 11, 600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000. This is a sample entry in the public interface of the legacy Cartoons database:
+This guide describes using MIK to migrate content from a legacy database application to Islandora. At the time of migration, the database contained 11, 600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000. This is a sample entry in the public interface of the legacy database:
 
 ![Sample Cartoons entry](https://dl.dropboxusercontent.com/u/1015702/linked_to/harrop-2006-03-08.png)
 
@@ -10,11 +10,11 @@ The migration involved:
 1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
 1. using MIK's [CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects) to generate Islandora ingest packages.
 
-The goal of this migration guide is document how we transformed the source data into CSV suitable for using as input for MIK, and also to document our workflow during the migration. Since the source platform was a one-off, some of the specific details described in this guide will not apply to other platforms. However, the general tasks outlined in the previous paragraph will apply to any migration.
+The goal of this migration guide is to document how we transformed the source data into CSV suitable for using as input for MIK, and also to document our workflow during the migration. Since the source platform was a one-off, some of the specific details described in this guide will not apply to other platforms. However, the tasks outlined in the previous paragraph can be generalized to any migration.
 
 ## Step 1: Extracting data from the source database
 
-The source database was a fairly simple, mutlitable MySQL database. Below is a simplified SQL file showing the structure of the tables from which we extracted data for the migration:
+The source database was a fairly simple, mutlitable MySQL database. Below is an SQL file showing the structure of the tables from which we extracted data for the migration:
 
 ```sql
 --
@@ -85,7 +85,15 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 5040,4-2005-03-08,"Peterson, Roy",2005-03-08,"In preparation for his visit to President Bush's Crawford, Texas ranch, Prime Minister Martin takes a crash course in executive decision making, in an attempt to cure his post-traumatic dithering disorder. ""What'll it be, dude? Soup or salad? ""…oh.. er.. um… soup! No… salad! No… uh… is there any… sovereignty involved in this… uh… decision?""","26.9 cm x 26.0 cm","Vancouver Sun",,"MsC 25.PET.17.37",32b6645b3d5cc689b0b802ff723114d0,"Martin, Paul, 1938-;Bush, George W. (George Walker), 1946-;Decision making","Prime ministers -- Canada;Restaurants;Presidents -- United States",,4-2005-03-08.tif
 ```
 
-Our source platform supported repeated subjects headings, which were in a many-to-many relationship with cartoons. To represent these repeated subjects headings in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create MODS markup for each type of subject heading in the MIK mappings file, each with a specific `authority` attribute value, resulting in MODS that contained subject elements like this:
+Our source platform supported repeated subjects headings, which were in a many-to-many relationship with cartoons. To represent these repeated subjects headings in the CSV file, our export script delimited multiple subjects within each column with semicolons. Here is a 2-column excerpt from a record in the CSV file that illustrates this:
+
+```csv
+
+Subjects,Subjects_TGM1
+Bowlers,"Bowling;Bowling balls"
+```
+
+To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create MODS markup for each type of subject heading in the MIK mappings file, each with a specific `authority` attribute value, resulting in MODS that contained subject elements like this:
 
 ```xml
   <subject>
@@ -97,7 +105,7 @@ Our source platform supported repeated subjects headings, which were in a many-t
   </subject>
 ```
 
-Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data being migrated may differ, but the required output will not: a CSV file that contains one record per object and that adheres to MIK's requirements.
+Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data being migrated may differ, but the required output, a CSV file that contains one record per object and that adheres to MIK's requirements, will not.
 
 For objects like our cartoons, which have one master TIFF per cartoon, those requirements are documented in wiki entry for the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Speficically, each CSV record must contain:
 
@@ -110,7 +118,7 @@ The other columns in the CSV file contain descriptive metadata such title, descr
 
 The public interface to the Cartoons Collection linked to GIF versions of master TIFF files, one per cartoon. During this migration, we wanted to have Islandora create all the standard derivatives defined by the Large Image content model. Therefore, we were only concerned with migrating the master TIFFs.
 
-In our case, the TIFF files had names corresponding to values from a field in the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. If the full name of the file were stored in the source database, exporting the filename verbatim into the CSV column identified in MIK's `file_name_field` would be sufficient.
+In our case, the TIFF files had names corresponding to values from a field in the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. If the full name of the file had been stored in the source database, exporting the filename verbatim into the CSV column identified in MIK's `file_name_field` would be sufficient.
 
 We assembled all of the master TIFFs in a single directory, which we identified in the `[FILE_GETTER] input_directory` setting in our .ini file. Once we had our CSV dump, and all of the TIFF files arranged in a single directory, we were prepared to start using MIK to generate Islandora ingest packages.
 
@@ -184,13 +192,13 @@ path_to_log = "m:\production_loads\cartoons_final\mik.log"
 path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 ```
 
-Because we had a relatively large number of input objects, and because we wanted to make sure that our mappings and metadata manipulator configurations resulted in valid MODS XML files, we ran MIK a number of times so that it only generated the MODS for each object and did not copy the corresponding TIFF into the output directory. We did this by specifying `datastreams[] = "MODS"` in the `[WRITER]` section of the MIK configuration file, as illustrated above. Each time we generated the MODS files, we validated them to make sure that everything was working as expected and also opened a random sample of them in a text editor to do a visual inspection. During some of our test runs, we also generated smaller sets of test MODS XML files by uncommenting the `fetchermanipulators[] = "RandomSet|50"` option in the `[MANIPULATORS]` section, before generating all 11,000 files.
+Because we had a relatively large number of input objects, and because we wanted to make sure that our mappings and metadata manipulator configurations resulted in valid MODS XML files, we ran MIK a number of times configured so that it only generated the MODS for each object and did not copy the corresponding TIFF into the output directory. We did this by specifying `datastreams[] = "MODS"` in the `[WRITER]` section of the MIK configuration file, as illustrated above. Each time we generated the MODS files, we validated them to make sure that everything was working as expected and also opened a random sample of them in a text editor to do a visual inspection. During some of our test runs, we also generated smaller sets of test MODS XML files by uncommenting the `fetchermanipulators[] = "RandomSet|50"` option in the `[MANIPULATORS]` section, before generating all 11,000 files.
 
-Our workflow during leading up to generating the final version of our Islandora ingest packages was:
+Our workflow leading up to generating the final version of our Islandora ingest packages was:
 
-1. run MIK to produce MODS only output
+1. run MIK to generate MODS only output
 1. validate the resulting MODS files
-1. open a random sample of the files to make sure that our mappings and metadata manipulators were working as intended
+1. visually inspect a random sample of the files to make sure that our mappings and metadata manipulators were working as intended
 1. open the MIK log files to see if they contained any warnings or errors
 1. refine/adjust the mappings and metadata manipulator configurations
 1. repeat from step 1
