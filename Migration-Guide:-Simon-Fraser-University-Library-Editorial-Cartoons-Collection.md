@@ -76,7 +76,9 @@ CREATE TABLE `Subjects` (
 );
 ```
 
-The Cartoons table describes the principle entity in this database, and the Cartoonists and Subjects tables are linked to the Cartoons table using basic relational database one-to-many and many-to-many techniques. In order to flatten the relational structure of our source data into CSV records, we wrote a [custom script](https://gist.github.com/mjordan/dfccf2d1a8b7b485f1065e0e3b7e540f) to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. The output of the script was CSV records like these:
+The Cartoons table describes the principle entity in this database, and the Cartoonists and Subjects tables are linked to the Cartoons table using basic relational database one-to-many and many-to-many techniques. In order to flatten the relational structure of our source data into CSV records, we wrote a [custom script](https://gist.github.com/mjordan/dfccf2d1a8b7b485f1065e0e3b7e540f) to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. Our script also performed some cleanup of the original data on the way out. For example, it replaced some "smart quotes" with real quotation marks, removed some line breaks from field values, and removed some HTML markup that had been introduced into the origin data.
+
+The output of the script was CSV records like these:
 
 ```csv
 CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,PublicationInfo,DisplayNotes,MsCCode,MD5Checksum,Subjects,Subjects_TGM1,Subjects_LCSH,File
@@ -104,8 +106,6 @@ To generate MODS that separated each subject heading into its own element, we ap
     <topic>Bowling balls</topic>
   </subject>
 ```
-
-Our script also performed some cleanup of the original data on the way out. For example, it replaced some "smart quotes" with real quotation marks, removed some line breaks from field values, and removed some HTML markup that had been introduced into the origin data.
 
 Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data being migrated may differ, but the required output, a CSV file that contains one record per object and that adheres to MIK's requirements, will not.
 
