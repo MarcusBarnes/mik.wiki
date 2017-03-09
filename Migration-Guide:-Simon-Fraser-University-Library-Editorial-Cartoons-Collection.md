@@ -87,20 +87,20 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 
 Our source platform supported repeated subjects headings, which were in a many-to-many relationship with cartoons. To represent these repeated subjects headings in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create MODS markup for each type of subject heading in the MIK mappings file, each with its own `authority` attribute value.
 
-Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data may differ, but the required output will not: a CSV file that contains one CSV record record per object and that adheres to MIK's requirements.
+Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data being migrated may differ, but the required output will not: a CSV file that contains one record per object and that adheres to MIK's requirements.
 
 For objects like our cartoons, which have one master TIFF per cartoon, those requirements are documented in wiki entry for the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Speficically, each CSV record must contain:
 
 * a unique identifier for each record/object, which corresponds to the MIK `[FETCHER] record_key` field and
 * the name of the file to add to the Islandora ingest package (which corresponds to the MIK `[FILE_GETTER] file_name_field` field).
 
-The other columns in the CSV file contain descriptive metadata such title, description, and publication date, which are mapped to MODS elements as illustrated below.
+The other columns in the CSV file contain descriptive metadata such title, description, and publication date, which are mapped to MODS elements as illustrated in Step 3 below.
 
 ## Step 2: Assembling the master TIFFs
 
-The public interface to the Cartoons Collection linked to GIF versions of master TIFF files, one per cartoon. During this migration, however, we were only concerned with the master TIFFs, resulting in ingest packages that conformed to Islandora's Large Image content model. During the batch ingest, we allowed Islandora to create all the standard derivatives defined by that content model.
+The public interface to the Cartoons Collection linked to GIF versions of master TIFF files, one per cartoon. During this migration, we wanted to have Islandora create all the standard derivatives defined by the Large Image content model. Therefore, we were only concerned with migrating the master TIFFs.
 
-In our case, the TIFF files had names corresponding to values from a field from the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. Some legacy backends may explicitly name the master file that corresponds to each object. In this case, exporting the filename verbatim into the CSV column identified in MIK's `file_name_field` would be the preferable.
+In our case, the TIFF files had names corresponding to values from a field from the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. If the full name of the file were stored in the source database, exporting the filename verbatim into the CSV column identified in MIK's `file_name_field` would be sufficient.
 
 We stored all of the master TIFFs in a single directory, which we identified in the `[FILE_GETTER] input_directory` setting in our .ini file. Once we had our CSV dump, and all of the TIFF files arranged in a single directory, we were prepared to start using MIK to generate Islandora ingest packages.
 
@@ -164,7 +164,6 @@ preserve_content_filenames = true
 
 [MANIPULATORS]
 ; fetchermanipulators[] = "RandomSet|50"
-; fetchermanipulators[] = "SpecificSet|cartoons_set.txt"
 metadatamanipulators[] = "SplitRepeatedValues|Subjects|/subject/topic|;"
 metadatamanipulators[] = 'SplitRepeatedValues|Subjects_TGM1|/subject[@authority="lctgm"]/topic|;'
 metadatamanipulators[] = "AddUuidToMods"
@@ -175,9 +174,11 @@ path_to_log = "m:\production_loads\cartoons_final\mik.log"
 path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 ```
 
+Because we had a relatively large number of input objects, and because we wanted to make sure that our mappings and metadata manipulators resulted in valid MODS XML files, we ran MIK a number of times so that it only generated the MODS for each object and did not copy the corresponding TIFF into the output directory. We did this by specifying `datastreams[] = "MODS"` in the `[WRITER]` section of the MIK configuration file, as illustrated above. Each time we generated the MODS files, we validated them to make sure that everything was working as expected and also opened a random sample of them in a text editor to do a visual inspection. During some of our test runs, we also generated smaller sets of test MODS XML files by uncommenting the `fetchermanipulators[] = "RandomSet|50"` option in the `[MANIPULATORS]` section, before generating all 11,000 files.
+
 ## Automated redirection from the old URLs to the new ones
 
-We wanted a way to redirect users from the old URLs for the cartoons to the new ones in Islandora. To accomplish this, we included the old URL of each cartoon in a MODS `<identifier>` element as illustrated in the mapping for `CartoonID` (see the mapping file, above), and wrote a custom redirector script to intercept requests to the old URLs, look up the old URL in Solr, and redirect the user to the new Islandora URL. We wrote our redirector prior to the release of Brandon Weigel's [Islandora URL Redirector](https://github.com/bondjimbond/islandora_url_redirector) module.
+We wanted a way to redirect users from the old URLs for the cartoons to the new ones in Islandora. To accomplish this, we included the old URL of each cartoon in a MODS `<identifier>` element as illustrated in the mapping for `CartoonID` (see the mapping file, above), and wrote a custom redirector script to intercept requests to the old URLs, look up the old URL in Solr, and redirect the user to the new Islandora URL. We wrote our redirector prior to the release of Brandon Weigel's [Islandora URL Redirector](https://github.com/bondjimbond/islandora_url_redirector) module, which can handle a few different redirection use cases.
 
 ## Summary
 
