@@ -10,7 +10,7 @@ The migration involved:
 1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
 1. using MIK's [CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects) to generate Islandora ingest packages.
 
-The goal of this migration guide is illustrate the how we transformed the source data into CSV suitable for using as input for MIK. Since the source platform was a one-off, some of the specific details described in this guide won't apply to others who are undertaking a similar migration. However, the general tasks involved in the migration outlined in the previous paragraph will apply to any source platform.
+The goal of this migration guide is document how we transformed the source data into CSV suitable for using as input for MIK, and also to document our workflow during the migration. Since the source platform was a one-off, some of the specific details described in this guide will not apply to other platforms. However, the general tasks outlined in the previous paragraph will apply to any migration.
 
 ## Step 1: Extracting data from the source database
 
@@ -85,7 +85,17 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 5040,4-2005-03-08,"Peterson, Roy",2005-03-08,"In preparation for his visit to President Bush's Crawford, Texas ranch, Prime Minister Martin takes a crash course in executive decision making, in an attempt to cure his post-traumatic dithering disorder. ""What'll it be, dude? Soup or salad? ""…oh.. er.. um… soup! No… salad! No… uh… is there any… sovereignty involved in this… uh… decision?""","26.9 cm x 26.0 cm","Vancouver Sun",,"MsC 25.PET.17.37",32b6645b3d5cc689b0b802ff723114d0,"Martin, Paul, 1938-;Bush, George W. (George Walker), 1946-;Decision making","Prime ministers -- Canada;Restaurants;Presidents -- United States",,4-2005-03-08.tif
 ```
 
-Our source platform supported repeated subjects headings, which were in a many-to-many relationship with cartoons. To represent these repeated subjects headings in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create MODS markup for each type of subject heading in the MIK mappings file, each with its own `authority` attribute value.
+Our source platform supported repeated subjects headings, which were in a many-to-many relationship with cartoons. To represent these repeated subjects headings in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create MODS markup for each type of subject heading in the MIK mappings file, each with a specific `authority` attribute value, resulting in MODS that contained subject elements like this:
+
+```xml
+  <subject>
+    <topic>Bowlers</topic>
+  </subject>
+  <subject authority="lctgm">
+    <topic>Bowling</topic>
+    <topic>Bowling balls</topic>
+  </subject>
+```
 
 Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data being migrated may differ, but the required output will not: a CSV file that contains one record per object and that adheres to MIK's requirements.
 
@@ -190,7 +200,13 @@ Our workflow during leading up to generating the final version of our Islandora 
 
 ## Automated redirection from the old URLs to the new ones
 
-We wanted a way to redirect users from the old URLs for the cartoons to the new ones in Islandora. To accomplish this, we included the old URL of each cartoon in a MODS `<identifier>` element as illustrated in the mapping for `CartoonID` (see the mapping file, above), and wrote a custom redirector script to intercept requests to the old URLs, look up the old URL in Solr, and redirect the user to the new Islandora URL. We wrote our redirector prior to the release of Brandon Weigel's [Islandora URL Redirector](https://github.com/bondjimbond/islandora_url_redirector) module, which can handle a few different redirection use cases.
+We wanted a way to redirect users from the old URLs for the cartoons to the new ones in Islandora. To accomplish this, we included the old URL of each cartoon in a MODS `<identifier>` element as illustrated in the mapping for `CartoonID` (see the mapping file, above). A sample of the output from this mapping is:
+
+```xml
+  <identifier type="uri" displayLabel="Migrated from" invalid="yes">http://edocs.lib.sfu.ca/cgi-bin/Cartoons?CartoonID=2288</identifier>
+```
+
+We wrote a custom redirector script to intercept requests to the old URLs, look up the old URL in Solr, and redirect the user to the new Islandora URL. We wrote our redirector prior to the release of Brandon Weigel's [Islandora URL Redirector](https://github.com/bondjimbond/islandora_url_redirector) module, which can handle a few different redirection use cases.
 
 ## Summary
 
