@@ -76,7 +76,7 @@ CREATE TABLE `Subjects` (
 );
 ```
 
-The Cartoons table describes the principle entity in this database, and the Cartoonists and Subjects tables are linked to the Cartoons table using basic relational database one-to-many and many-to-many techniques. In order to flatten the relational structure of our source data into CSV records, we wrote a [custom script](https://gist.github.com/mjordan/dfccf2d1a8b7b485f1065e0e3b7e540f) to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. Our script also performed some cleanup of the original data on the way out. For example, it replaced "smart quotes" with non-evil quotation marks, removed some line breaks from field values, and removed some HTML markup that had been introduced into the origin data.
+The Cartoons table describes the principle entity in this database, and the Cartoonists and Subjects tables are linked to the Cartoons table using basic relational database one-to-many and many-to-many techniques. In order to flatten the relational structure of our source data into CSV records, we wrote a [custom script](https://gist.github.com/mjordan/dfccf2d1a8b7b485f1065e0e3b7e540f) to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. Our script also performed some cleanup of the original data on the way out. For example, it replaced "smart quotes" with non-evil quotation marks, removed hard line breaks from field values, and removed some HTML markup (e.g., `<br/>`) that had been introduced into the source data.
 
 The output of the script was CSV records like these:
 
