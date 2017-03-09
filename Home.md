@@ -4,7 +4,7 @@
 * [Installation](https://github.com/MarcusBarnes/mik/wiki/Installation)
 * [Configuring MIK](https://github.com/MarcusBarnes/mik/wiki/Configuring-MIK)
   * [The mappings file](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file)
-  * [Toolchains](https://github.com/MarcusBarnes/mik/wiki/Toolchains)
+  * Toolchains
     * CSV
       * [CSV single file](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects)
       * [CSV compound](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-compound-objects)
