@@ -186,6 +186,7 @@ preserve_content_filenames = true
 ; fetchermanipulators[] = "RandomSet|50"
 metadatamanipulators[] = "SplitRepeatedValues|Subjects|/subject/topic|;"
 metadatamanipulators[] = 'SplitRepeatedValues|Subjects_TGM1|/subject[@authority="lctgm"]/topic|;'
+metadatamanipulators[] = 'SplitRepeatedValues|Subjects_LCSH|/subject[@authority="lcsh"]/topic|;'
 metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddCsvData"
 
