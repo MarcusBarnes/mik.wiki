@@ -109,7 +109,7 @@ To generate MODS that separated each subject heading into its own element, we ap
 
 Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data being migrated may differ, but the required output, a CSV file that contains one record per object and that adheres to MIK's requirements, will not.
 
-For objects like our cartoons, which have one master TIFF per cartoon, those requirements are documented in wiki entry for the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Speficically, each CSV record must contain:
+For objects like our cartoons, which have one master TIFF per cartoon, those requirements are documented in the wiki entry for the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Speficically, each CSV record must contain:
 
 * a unique identifier for each record/object, which corresponds to the MIK `[FETCHER] record_key` field
 * the name of the file to add to the Islandora ingest package (which corresponds to the MIK `[FILE_GETTER] file_name_field` field).
