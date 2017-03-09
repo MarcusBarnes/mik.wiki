@@ -91,7 +91,7 @@ Getting data out of our legacy database and into a CSV file was the most importa
 
 For objects like our cartoons, which have one master TIFF per cartoon, those requirements are documented in wiki entry for the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Speficically, each CSV record must contain:
 
-* a unique identifier for each record/object, which corresponds to the MIK `[FETCHER] record_key` field and
+* a unique identifier for each record/object, which corresponds to the MIK `[FETCHER] record_key` field
 * the name of the file to add to the Islandora ingest package (which corresponds to the MIK `[FILE_GETTER] file_name_field` field).
 
 The other columns in the CSV file contain descriptive metadata such title, description, and publication date, which are mapped to MODS elements as illustrated in Step 3 below.
@@ -100,9 +100,9 @@ The other columns in the CSV file contain descriptive metadata such title, descr
 
 The public interface to the Cartoons Collection linked to GIF versions of master TIFF files, one per cartoon. During this migration, we wanted to have Islandora create all the standard derivatives defined by the Large Image content model. Therefore, we were only concerned with migrating the master TIFFs.
 
-In our case, the TIFF files had names corresponding to values from a field from the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. If the full name of the file were stored in the source database, exporting the filename verbatim into the CSV column identified in MIK's `file_name_field` would be sufficient.
+In our case, the TIFF files had names corresponding to values from a field in the database, `CartoonKey`. We populated the field in the CSV file that named each TIFF file (i.e., the field that was identified in the `[FILE_GETTER] file_name_field` setting in MIK's .ini file) by concatenating the cartoon key and the file extension `.tif`. If the full name of the file were stored in the source database, exporting the filename verbatim into the CSV column identified in MIK's `file_name_field` would be sufficient.
 
-We stored all of the master TIFFs in a single directory, which we identified in the `[FILE_GETTER] input_directory` setting in our .ini file. Once we had our CSV dump, and all of the TIFF files arranged in a single directory, we were prepared to start using MIK to generate Islandora ingest packages.
+We assembled all of the master TIFFs in a single directory, which we identified in the `[FILE_GETTER] input_directory` setting in our .ini file. Once we had our CSV dump, and all of the TIFF files arranged in a single directory, we were prepared to start using MIK to generate Islandora ingest packages.
 
 ## Step 3: Using MIK's CSV Single File toolchain to generate Islandora ingest packages
 
@@ -174,7 +174,19 @@ path_to_log = "m:\production_loads\cartoons_final\mik.log"
 path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 ```
 
-Because we had a relatively large number of input objects, and because we wanted to make sure that our mappings and metadata manipulators resulted in valid MODS XML files, we ran MIK a number of times so that it only generated the MODS for each object and did not copy the corresponding TIFF into the output directory. We did this by specifying `datastreams[] = "MODS"` in the `[WRITER]` section of the MIK configuration file, as illustrated above. Each time we generated the MODS files, we validated them to make sure that everything was working as expected and also opened a random sample of them in a text editor to do a visual inspection. During some of our test runs, we also generated smaller sets of test MODS XML files by uncommenting the `fetchermanipulators[] = "RandomSet|50"` option in the `[MANIPULATORS]` section, before generating all 11,000 files.
+Because we had a relatively large number of input objects, and because we wanted to make sure that our mappings and metadata manipulator configurations resulted in valid MODS XML files, we ran MIK a number of times so that it only generated the MODS for each object and did not copy the corresponding TIFF into the output directory. We did this by specifying `datastreams[] = "MODS"` in the `[WRITER]` section of the MIK configuration file, as illustrated above. Each time we generated the MODS files, we validated them to make sure that everything was working as expected and also opened a random sample of them in a text editor to do a visual inspection. During some of our test runs, we also generated smaller sets of test MODS XML files by uncommenting the `fetchermanipulators[] = "RandomSet|50"` option in the `[MANIPULATORS]` section, before generating all 11,000 files.
+
+Our general workflow during leading up to generating the final version of our Islandora ingest packages was:
+
+1. run MIK to produce MODS only output
+1. validate the resulting MODS files
+1. open a random sample of the files to make sure that our mappings and metadata manipulators were working as intended
+1. open the MIK log files to see if they contained any warnings or errors
+1. refine/adjust the mappings and metadata manipulator configurations
+1. repeat from step 1
+  * optionally generate only a small random set of output by uncommenting `fetchermanipulators[] = "RandomSet|50"` in the configuration file
+1. repeat steps 1-6 until happy with metadata
+1. produce complete output (including TIFFs) by uncommenting the `datastreams[] = "MODS"` configuration option
 
 ## Automated redirection from the old URLs to the new ones
 
