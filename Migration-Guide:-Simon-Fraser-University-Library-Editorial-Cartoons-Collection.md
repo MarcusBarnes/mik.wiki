@@ -1,6 +1,6 @@
 # Overview
 
-This guide describes using MIK to migrate content from a legacy database application to Islandora. At the time of migration, the database contained 11,600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000. This is a sample entry in the public interface of the legacy Cartoons database:
+This guide describes using MIK to migrate content from a legacy database application to Islandora. At the time of migration, the database contained 11, 600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000. This is a sample entry in the public interface of the legacy Cartoons database:
 
 ![Sample Cartoons entry](https://dl.dropboxusercontent.com/u/1015702/linked_to/harrop-2006-03-08.png)
 
@@ -176,7 +176,7 @@ path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
 
 Because we had a relatively large number of input objects, and because we wanted to make sure that our mappings and metadata manipulator configurations resulted in valid MODS XML files, we ran MIK a number of times so that it only generated the MODS for each object and did not copy the corresponding TIFF into the output directory. We did this by specifying `datastreams[] = "MODS"` in the `[WRITER]` section of the MIK configuration file, as illustrated above. Each time we generated the MODS files, we validated them to make sure that everything was working as expected and also opened a random sample of them in a text editor to do a visual inspection. During some of our test runs, we also generated smaller sets of test MODS XML files by uncommenting the `fetchermanipulators[] = "RandomSet|50"` option in the `[MANIPULATORS]` section, before generating all 11,000 files.
 
-Our general workflow during leading up to generating the final version of our Islandora ingest packages was:
+Our workflow during leading up to generating the final version of our Islandora ingest packages was:
 
 1. run MIK to produce MODS only output
 1. validate the resulting MODS files
