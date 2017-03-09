@@ -76,7 +76,7 @@ CREATE TABLE `Subjects` (
 );
 ```
 
-The Cartoons table describes the principle entity in this database, and the Cartoonists and Subjects tables are linked to the Cartoons table using basic relational database (one-to-many and many-to-many) techniques. In order to flatten the relational structure of our source data into CSV records, we wrote a custom script to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. The output of the script was CSV records like these:
+The Cartoons table describes the principle entity in this database, and the Cartoonists and Subjects tables are linked to the Cartoons table using basic relational database one-to-many and many-to-many techniques. In order to flatten the relational structure of our source data into CSV records, we wrote a custom script to export one normalized row per cartoon, with columns containing the linked subjects and cartoonist names. The output of the script was CSV records like these:
 
 ```csv
 CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,PublicationInfo,DisplayNotes,MsCCode,MD5Checksum,Subjects,Subjects_TGM1,Subjects_LCSH,File
@@ -87,9 +87,9 @@ CartoonID,CartoonKey,Cartoonist,Date,CartoonText,PhysicalDescription,Publication
 
 Our source platform supported repeated subjects headings, which were in a many-to-many relationship with cartoons. To represent these repeated subjects headings in the CSV file, our export script delimited multiple subjects within each column with semicolons. To generate MODS that separated each subject heading into its own element, we applied MIK's [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues) metadata manipulator. In fact, our export script separated out uncontrolled subjects, LCSH subject headings, and TGM terms into their own CSV columns so we could create MODS markup for each type of subject heading in the MIK mappings file, each with its own `authority` attribute value.
 
-Getting data out of our legacy database and into a CSV file was the most important task in this migration. The exact process and tools we used will not apply to migrations from other back ends, but this transformation task is necessary for all similar migrations. In other words, the source of the data may differ, but the desired output will not: a CSV file that contains one CSV record record per object.
+Getting data out of our legacy database and into a CSV file was the most important task in this migration. The script used to extract our data will not work for migrations from other back ends, but this transformation task is necessary for all similar migrations, regardless of whether the data is stored in a relational database, XML files, or even another CSV file. In other words, the source of the data may differ, but the required output will not: a CSV file that contains one CSV record record per object and that adheres to MIK's requirements.
 
-For objects like our cartoons, which have one master TIFF per cartoon, the CSV file must include columns as documented in the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Notably, each CSV record must contain
+For objects like our cartoons, which have one master TIFF per cartoon, those requirements are documented in wiki entry for the [MIK CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects). Speficically, each CSV record must contain:
 
 * a unique identifier for each record/object, which corresponds to the MIK `[FETCHER] record_key` field and
 * the name of the file to add to the Islandora ingest package (which corresponds to the MIK `[FILE_GETTER] file_name_field` field).
@@ -181,7 +181,7 @@ We wanted a way to redirect users from the old URLs for the cartoons to the new 
 
 ## Summary
 
-This migration guide documents the process Simon Fraser University Library undertook to migrate a collection of content from a custom legacy platform into Islandora. While some of the specifics our our process won't apply to other migrations, the tasks anyone migrating from custom source platforms will be similar:
+This migration guide documents the process Simon Fraser University Library undertook to migrate a collection of content from a custom legacy platform into Islandora. While some of the specifics our our process won't apply to other migrations, the general tasks will be similar:
 
 1. extracting data from the source database
 1. ensuring that the master TIFFs for the cartoons were organized such that MIK could access them
