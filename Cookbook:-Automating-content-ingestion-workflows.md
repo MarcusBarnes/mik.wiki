@@ -63,6 +63,10 @@ set -e
 cd /path/to/mik
 php mik -c sample_config.ini
 
+# Delete log files, or better yet move them somewhere for analysis
+# in case something goes wrong.
+rm /tmp/sample_packages/*.log
+
 # Change into the Islandora Import Package QA Tool and run it.
 # We add the --strict option so it exists with 1 if any packages
 # have errors. We tell it this so the the next step, running
