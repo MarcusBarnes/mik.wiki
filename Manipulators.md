@@ -20,7 +20,7 @@ In addition to the two fetcher manipulators mentioned above, MIK provides some o
 * [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 * [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
 * [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
-* [CcvSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CsvSingleFileByExtension)
+* [CsvSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CsvSingleFileByExtension)
 
 The Specific Set fetcher manipulator lets you define a list of objects to process, which is very useful during testing, or you want to reprocess specific objects for some reason. To assist in the latter case, MIK provides a [script](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/specificsetfromproblemrecords.php) that will generate a list of source IDs from the log file generated during a job, so you can reprocess the problematic objects easily.
 
