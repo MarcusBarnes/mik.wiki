@@ -16,6 +16,8 @@ It is possible to automate ingestion of content into Islandora. The most common 
 
 ## Your content
 
+The input to an automated workflow is your content, arranged in a way that conforms to MIK's toolchains. For example, if you are automating the ingestion of still images, your content would need to be arranged as documented in the [CSV Single File](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects) toolchain. In other words, MIK would be expecting a CSV file containing one record per image, and the corresponding images:
+
 ```
 Identifier,File,Title,Creator,Date taken,Subjects,Note
 "image01","IMG_1410.JPG","Small boats in Havana Harbour","Jordan, Mark","2015-03-08","Boats; water","Taken on vacation in Cuba."
@@ -35,6 +37,8 @@ drop_folder
 ├── IMG_5083.JPG
 └── IMG_5083.JPG
 ```
+
+This input data could be the output of an upstream automated or manual workflow, for example, a workflow used in a digitization lab or an automated dump from a content management system.
 
 ## MIK
 
