@@ -19,7 +19,7 @@ For example, if you wanted to fetch all the JP2 and TIFF objects from a collecti
 
 # Parameters
 
-This manipulator takes a list of file extensions, without the leading peroids and separated by a pipe (`|`).
+This manipulator takes a list of file extensions, without the leading peroids and separated by a comma (`,`).
 
 # Functionality
 
