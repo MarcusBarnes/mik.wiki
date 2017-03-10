@@ -7,7 +7,7 @@ It is possible to automate ingestion of content into Islandora. The most common 
 * Your content
   * Images, PDFs, videos, books, newspaper issues, etc. that you want to load into Islandora. Typically, this content would be the output of manual digitization processes, or it could be the output of a content management system. This content will also typically contain both the content files (images, PDFs, etc.) and the metadata describing them.
 * MIK
-  * Validates the structure and arrangement of your content.
+  * Validates the structure and arrangement of your raw content.
   * Creates Islandora import packages.
 * [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa)
   * Validates the Islandora import packages created by MIK.
@@ -38,7 +38,15 @@ drop_folder
 
 ## MIK
 
+https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files
+
+Running MIK in realtime validation mode
+
+Running MIK in strict validation mode
+
 ## Islandora Import Package QA Tool
+
+Run in strict mode
 
 ## Islandora Batch
 
@@ -77,7 +85,7 @@ php iipqa --strict -m single -l /tmp/sample_iipaq.log /tmp/sample_packages
 # Change to the Islandora directory so we can run a batch ingest
 # using Drush.
 cd /var/wwww/html/sites/all
-drush -v -u 1 islandora_batch_scan_preprocess --content_models=islandora:sp_large_image_cmodel --parent=test:collection --parent_relationship_pred=isMemberOfCollection --type=directory --scan_target=/tmp/sample_packages
+drush -v -u 1 islandora_batch_scan_preprocess --content_models=islandora:sp_basic_image --parent=test:collection --parent_relationship_pred=isMemberOfCollection --type=directory --scan_target=/tmp/sample_packages
 drush -v -u 1 islandora_batch_ingest 
 ```
 
