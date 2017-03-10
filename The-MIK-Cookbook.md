@@ -42,7 +42,7 @@
 * [Removing .Thumbs.db from a directory](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Removing-.Thumbs.db-files-from-a-directory)
 * [Running MIK on OS X](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Mac-OS-X)
 * [Creating Islandora collection objects corresponding to CONTENTdm collections](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Creating-Islandora-collection-objects-corresponding-to-CONTENTdm-collections)
-* Automating content-creation / ingestion workflows
+* [Automating content-creation / ingestion workflows](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Automating-content-ingestion-workflows)
 * Processing large numbers of objects
 
 
