@@ -10,11 +10,11 @@ Can be used with CONTENTdm toolchains.
 
 To register this manipulator in your toolchain, add the following line to the "[MANIPULATORS]" section of your .ini file, for example:
 
-```fetchermanipulators[] = "CdmSingleFileByExtension|ext1|ext2"```
+```fetchermanipulators[] = "CdmSingleFileByExtension|ext1,ext2"```
 
 For example, if you wanted to fetch all the JP2 and TIFF objects from a collection CONTENTdm, you would use the following manipulator entry:
 
-```fetchermanipulators[] = "CdmSingleFileByExtension|jp2|tif"```
+```fetchermanipulators[] = "CdmSingleFileByExtension|jp2,tif"```
 
 
 # Parameters
