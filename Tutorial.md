@@ -8,7 +8,7 @@ And of course, you will also need to know a little bit about Islandora. In parti
 
 ## Getting ready
 
-The last thing you need to do is [download](https://www.dropbox.com/s/30jeudn9cve87k5/mik_tutorial_data.zip?dl=1) the sample data used in the tutorial. It contains everything you need to create the Islandora import packages: sample images, metadata, and configuration files. When you unzip it, its contents should look like this:
+The last thing you need to do is [download](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_data.zip) the sample data used in the tutorial. It contains everything you need to create the Islandora import packages: sample images, metadata, and configuration files. When you unzip it, its contents should look like this:
 
 ![MIK tutorial sample files](https://dl.dropboxusercontent.com/u/1015702/linked_to/mik_tutorial/mik_tutorial_sample_data.png)
 
