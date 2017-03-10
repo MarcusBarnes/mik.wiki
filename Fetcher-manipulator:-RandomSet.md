@@ -13,10 +13,13 @@ Can be used within any toolchain (i.e., is not specific to CONTENTdm, CSV, etc.)
 To register this manipulator in your toolchain, add the following line to the "[MANIPULATORS]" section of your .ini file:
 
 ```fetchermanipulators[] = "RandomSet|10"```
+```fetchermanipulators[] = "RandomSet|10|randomset.txt"```
 
 # Parameters
 
-This manipulator takes a single parameter: the size of the set you want to create, e.g., 10, 25, 100.
+This manipulator takes a single required parameter: the size of the set you want to create, e.g., 10, 25, 100.
+
+It also takes an optional second parameter: a path to a file. If you include this parameter, MIK will write out the IDs of records that made up the random set. This is useful during testing, for example, when you may want to "replay" a random set of objects by using this file as the input for the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator.
 
 # Functionality
 
