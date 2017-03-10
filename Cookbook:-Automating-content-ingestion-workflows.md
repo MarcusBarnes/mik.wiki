@@ -80,3 +80,5 @@ cd /var/wwww/html/sites/all
 drush -v -u 1 islandora_batch_scan_preprocess --content_models=islandora:sp_large_image_cmodel --parent=test:collection --parent_relationship_pred=isMemberOfCollection --type=directory --scan_target=/tmp/sample_packages
 drush -v -u 1 islandora_batch_ingest 
 ```
+
+[Cookbook table of contents](The-MIK-Cookbook)
