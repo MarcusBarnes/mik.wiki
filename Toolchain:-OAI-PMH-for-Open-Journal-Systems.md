@@ -103,7 +103,7 @@ This section of the CSV toolchain's configuration file contains the following en
 #### Example
 ```
 [WRITER]
-class = Oaipm
+class = Oaipmh
 output_directory = "/tmp/oaitest_output"
 ```
 
