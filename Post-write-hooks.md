@@ -1,4 +1,4 @@
-MIK can run some scripts after it has written an import package to disk. These scripts are called "post-write hooks" and are enabled in the .ini file's `[WRITER]` section like this:
+MIK can run scripts after it has written an import package to disk. These scripts are called "post-write hooks" and are enabled in the .ini file's `[WRITER]` section like this:
 
 ```
 [WRITER]
