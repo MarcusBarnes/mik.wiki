@@ -1,12 +1,12 @@
 MIK (the Move to Islandora Kit) is a command-line tool for converting source content and metadata into packages suitable for importing into Islandora. These import packages are compatible with existing batch import tools such as [Islandora Batch](https://github.com/Islandora/islandora_batch), [Islandora Book Batch](https://github.com/Islandora/islandora_book_batch), and [Islandora Newspaper Batch](https://github.com/Islandora/islandora_newspaper_batch). MIK does not import the content itself - it just prepares the content for importing using these tools. MIK's relationship to your content and Islandora can be visualized like this:
 
-![MIK overview](https://dl.dropboxusercontent.com/u/1015702/linked_to/MIK_overview_general.png)
+![MIK overview](https://www.dropbox.com/s/6ce0ak8nb1nnv2z/MIK_overview_general.png?dl=1)
 
 The benefits of decoupling the preparation from the loading of content are that you can run MIK as many times as you want without committing to adding it to Islandora, and that you can perform quality checks on the prepared content before loading it. This approach also provides a lot of flexibility in who prepares the content, when it is prepared, and where it is prepared.
 
 Internally, MIK breaks the task of converting the input data into Islandora import packages down into discrete subtasks as illustrated in the diagram below:
 
-![MIK details](https://dl.dropboxusercontent.com/u/1015702/linked_to/MIK_overview.png)
+![MIK details](https://www.dropbox.com/s/ejh8cfwdecehivr/MIK_overview.png?dl=1)
 
 * Fetchers query a data source to determine how many objects are to be imported, and perform some additional setup for the subsequent tasks.
 * Fetcher manipulators filter out items from the entire set of data retrieved by the fetcher. For example, you may only want to fetch book objects from a CONTENTdm collection that also contains images.
