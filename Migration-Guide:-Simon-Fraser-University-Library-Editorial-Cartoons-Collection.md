@@ -2,7 +2,7 @@
 
 This guide describes using MIK to migrate content from a legacy database application to Islandora. At the time of migration, the database contained 11, 600 editorial cartoons collected and digitized by the Simon Fraser University Library since 2000. This is a sample entry in the public interface of the legacy database:
 
-![Sample Cartoons entry](https://dl.dropboxusercontent.com/u/1015702/linked_to/harrop-2006-03-08.png)
+![Sample Cartoons entry](https://www.dropbox.com/s/0o3v6jo3c7t8jyp/harrop-2006-03-08.png?dl=1)
 
 The migration involved:
 
