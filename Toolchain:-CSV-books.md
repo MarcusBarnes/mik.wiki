@@ -167,6 +167,7 @@ This section of the CSV Book toolchain's configuration file contains the followi
 ```
 [WRITER]
 class = CsvBooks
+metadata_filename = MODS.xml
 output_directory = "/tmp/csv_books_output"
 postwritehooks[] = "php extras/scripts/postwritehooks/validate_mods.php"
 postwritehooks[] = "php extras/scripts/postwritehooks/object_timer.php"
