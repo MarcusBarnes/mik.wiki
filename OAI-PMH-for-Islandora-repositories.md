@@ -128,8 +128,8 @@ fetchermanipulators[] = "RandomSet|10"
 The input file for the Specific Set manipulator must contain OAI-PMH identifiers in the same form that the OAI provider supplies them, e.g., colons may be URL escaped, as in this example:
 
 ```
-oai_digital.lib.sfu.ca_hbc_10
-oai_digital.lib.sfu.ca_hbc_11
+oai%3Adigital.lib.sfu.ca%3Ahbc_12
+oai%3Adigital.lib.sfu.ca%3Ahbc_13
 ```
 
 ### The LOGGING section
