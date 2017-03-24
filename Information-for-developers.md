@@ -109,6 +109,8 @@ Overview of post-write hook scripts is at https://github.com/MarcusBarnes/mik/wi
 
 Developers at Louisiana State University Library have contributed a post-write hook script that uses the [Saxon](http://www.saxonica.com/html/documentation/about/whatis.html) XSLT processor to apply some XSLT 2.0 stylesheets to MODS XML files. They have provided a brief [overview](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.md). The [script itself](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.php) is fairly simple, but it applies a wide range of cleanup stylesheets to the MODS files.
 
+## Writing post-write hook scripts
+
 ## Writing fetchers, file getters, metadata parsers, and writers
 
 MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. To illustrate how this would work, we provide sample components of a CSV to JSON toolchain that work with existing CSV components. The sample components are:
