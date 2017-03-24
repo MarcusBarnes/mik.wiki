@@ -66,17 +66,14 @@ This section of the configuration file must contain the following entries:
 * temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
 * use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
 
-
 #### Example
 
 ```
 [FETCHER]
 class = Oaipmh
-oai_endpoint = "http://kora.kpu.ca/do/oai/"
-set_spec = collection:ART
+oai_endpoint = "http://digital.lib.sfu.ca/oai2"
+set_spec = hbc_collection
 metadata_prefix = oai_dc
-from = 1990-01-01
-until = 2010-12-31
 temp_directory = "/tmp/oaitest_temp"
 ```
 ### The METADATA_PARSER section
@@ -131,8 +128,8 @@ fetchermanipulators[] = "RandomSet|10"
 The input file for the Specific Set manipulator must contain OAI-PMH identifiers in the same form that the OAI provider supplies them, e.g., colons may be URL escaped, as in this example:
 
 ```
-oai%3Akora.kpu.ca%3Afacultypub-1089
-oai%3Akora.kpu.ca%3Ascusc-1043
+oai_digital.lib.sfu.ca_hbc_10
+oai_digital.lib.sfu.ca_hbc_11
 ```
 
 ### The LOGGING section
