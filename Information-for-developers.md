@@ -101,7 +101,7 @@ In particular, MIK's manipulators, which are registered in an .ini file's `[MANI
 
 ## Writing manipulators
 
-[We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117]
+We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117
 
 ## Writing post-write hook scripts
 
