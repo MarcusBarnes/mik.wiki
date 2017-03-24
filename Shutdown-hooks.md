@@ -17,6 +17,29 @@ Because they run as background processes, they continue to run after MIK has shu
 * The scripts cannot send any data back to the main MIK script.
 * If the scripts write output files or modify files created by other parts of MIK, the location of those files must be determined from data that is passed into the script as arguments or from within the .ini file.
 
-## Logging in shutdown hook scripts
+## Example shutdown scripts
 
-MIK doesn't enforce any particular logging pattern or library within shutdown hook scripts. Louisiana State University Library provides an [example shutdown hook script](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/shutdownhooks/apply_xslt_with_saxon.php) that illustrates how to use [Monolog](https://github.com/Seldaek/monolog) for logging.
+MIK provides two shutdown scripts that are ready to use. Register them in your .ini file like this:
+
+```
+[WRITER]
+shutdownhooks[] = "php extras/scripts/shutdownhooks/apply_xslt_with_saxon.php"
+shutdownhooks[] = "php extras/scripts/shutdownhooks/delete_temp_files.php"
+```
+
+The first, developed by Louisiana State University Library, runs a set of XSLT 2.0 cleanup tasks on MODS XML files. To use this script, you will need to have Saxon installed and will need to add the following section to your .ini file:
+
+```
+[XSLT]
+working_dir   = 'hnoc-delcroix/hnoc-xslt'
+step_thru     = TRUE
+stylesheets[] = 'extras/lsu/xsl/titleNonSort.xsl'
+stylesheets[] = 'extras/lsu/xsl/subjectSplit.xsl'
+stylesheets[] = 'extras/lsu/xsl/dateCreatedSplit.xsl'
+stylesheets[] = 'extras/lsu/xsl/locationMerge.xsl'
+stylesheets[] = 'extras/lsu/xsl/blankNodes.xsl'
+stylesheets[] = 'extras/lsu/xsl/OrderedTemplates.xsl'
+```
+This script also illustrates how to use [Monolog](https://github.com/Seldaek/monolog) for logging within shutdown scripts.
+
+The second included shutdown script, `delete_temp_files.php`, simply deletes the contents of the MIK temporary directory. You may want to use this shutdown script while you are testing the generation of MODS XML files.
