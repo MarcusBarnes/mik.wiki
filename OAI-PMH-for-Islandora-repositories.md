@@ -122,8 +122,8 @@ This toolchain can use the [SpecificSet](https://github.com/MarcusBarnes/mik/wik
 #### Example
 ```
 [MANIPULATORS]
-fetchermanipulators[] = "RandomSet|10"
-; fetchermanipulators[] = "SpecificSet|kora_specific_set.txt"
+; fetchermanipulators[] = "RandomSet|10"
+fetchermanipulators[] = "SpecificSet|hbc_specific_set.txt"
 ```
 The input file for the Specific Set manipulator must contain OAI-PMH identifiers in the same form that the OAI provider supplies them, e.g., colons may be URL escaped, as in this example:
 
