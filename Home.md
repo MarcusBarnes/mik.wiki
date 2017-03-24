@@ -21,6 +21,7 @@
        * [OAI PMH for repositories that identify resource files in a record element](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-repositories-that-identify-resource-files-in-a-record-element)
   * [Manipulators](https://github.com/MarcusBarnes/mik/wiki/Manipulators)
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
+  * [Shutdown hooks](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
 * [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
 * [Information for developers](https://github.com/MarcusBarnes/mik/wiki/Information-for-developers)
