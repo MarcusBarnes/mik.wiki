@@ -97,17 +97,70 @@ MIK is highly configurable. Before you write any code to extend MIK, determine i
 
 In particular, MIK's manipulators, which are registered in an .ini file's `[MANIPULATORS]` section, can add a lot of extra functionality to toolchains. Many manipulators take parameters, which lets you further customize them. The [overview](https://github.com/MarcusBarnes/mik/wiki/Manipulators) provides links to the wiki pages for some manipulators. Take a look in the source code directories for the [fetcher manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/fetchermanipulators) and [metadata manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/metadatamanipulators).
 
+The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) also documents many features and capabilities that might meet your needs.
+
 ## Writing manipulators
 
 \[We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117\]
 
 ## Writing post-write hook scripts
 
-Overview of post-write hook scripts is at https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks.
+Post-write hook scripts apply actions to each ingest package immeditely after it is written out by MIK. More information is available in the [Overview](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks). They do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
+
+Sample:
+
+```php
+<?php
+
+/**
+ * All post-write hook scripts get the record key as the first parameter, a comma-
+ * separated list of children record keys as the second, and the path to the MIK .ini
+ * file as the third.
+ *
+ * This is a sample script that writes some data to a file.
+ */
+
+$record_key = trim($argv[1]);
+$children_record_keys_string = trim($argv[2]);
+$children_record_keys = explode(',', $children_record_keys_string);
+$config_path = trim($argv[3]);
+
+$config = parse_ini_file($config_path, true);
+
+// Write some data from the parameters to a file.
+file_put_contents('/tmp/task1.txt', "Record key from task1.php: $record_key\n", FILE_APPEND);
+file_put_contents('/tmp/task1.txt', "Children record key from task1.php: " . implode(',', $children_record_keys) . "\n", FILE_APPEND);
+file_put_contents('/tmp/task1.txt', "Output directory from MIK config: " . $config['WRITER']['output_directory'] . "\n", FILE_APPEND);
+file_put_contents('/tmp/task1.txt', "Sample post-write hook script has finished\n", FILE_APPEND);
+```
 
 Developers at Louisiana State University Library have contributed a post-write hook script that uses the [Saxon](http://www.saxonica.com/html/documentation/about/whatis.html) XSLT processor to apply some XSLT 2.0 stylesheets to MODS XML files. They have provided a brief [overview](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.md). The [script itself](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.php) is fairly simple, but it applies a wide range of cleanup stylesheets to the MODS files.
 
 ## Writing shutdown scripts
+
+Shudtown scripts run after MIK has written all of the ingest packages. More information is available in the [overview](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks). Like post-write hook scripts, they do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
+
+```php
+<?php
+
+/**
+ * Shutdown hook script for MIK that deletes the contents of the
+ * temp_directory defined in the MIK .ini file.
+ */
+
+$config_path = trim($argv[1]);
+$config = parse_ini_file($config_path, TRUE);
+$temp_dir = $config['FETCHER']['temp_directory'];
+
+delete_temp_files($temp_dir);
+
+function delete_temp_files($temp_dir) {
+    $temp_files = glob($temp_dir . '/*');
+    foreach($temp_files as $temp_file) {
+        unlink($temp_file);
+    }
+}
+```
 
 ## Writing fetchers, file getters, metadata parsers, and writers
 
@@ -289,6 +342,8 @@ metadatamanipulators[] = "SplitRepeatedValuesInJson|Subjects|;"
 path_to_log = "/tmp/csv_to_json_output/mik.log"
 path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 ```
+
+## Understanding MIK's log files
 
 ## Writing tests
 
