@@ -27,3 +27,4 @@
 * [Information for developers](https://github.com/MarcusBarnes/mik/wiki/Information-for-developers)
 * Migration Guides
   * [Digital Commons migration guide](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Digital-Commons)
+  * [Legacy SQL database using the CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Simon-Fraser-University-Library-Editorial-Cartoons-Collection)
