@@ -16,7 +16,7 @@ MIK uses Composer's `vendor/autoload.php`. When creating classes (or modifying t
 
 ## Coding standards
 
-Use the PSR-2 coding standard.  You can check your work using PHP Code Sniffer by issuing the following command from within the mik directory:
+Use the PSR-2 coding standard for any new code.  You can check your work using PHP Code Sniffer by issuing the following command from within the mik directory:
 
 `vendor/bin/phpcs --standard=PSR2 yourfile.php`
 
@@ -113,9 +113,9 @@ Developers at Louisiana State University Library have contributed a post-write h
 
 ### Adding only a single toolchain component
 
-MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. A good illustration of this is the file getters used with the OAI-PMH toolchains. Most repositories that provide an OAI-PMH gateway follow the standard closely. However, the OAI-PMH standard only deals with how metadata about objects in a repository should be shared; it is completely silent on how PDFs, image files, and other non-metadata content for the objects described in the Dublin Core metadata can be retrieved. To make MIK capable of migrating content from a new OAI-PMH compliant repository platform, all you need to do is add a specialized file getter. The fetcher, metadata manuipulator, and writer that are part of the other OAI-PMH toolchains should work.
+MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. A good illustration of this is the file getters used with the OAI-PMH toolchains. Most repositories that provide an OAI-PMH gateway follow the standard closely. However, the [OAI-PMH specification](http://www.openarchives.org/) only deals with how metadata (such as Dublin Core) about objects in a repository should be shared; it is completely silent on how PDFs, image files, and other non-metadata content for the objects described in the Dublin Core metadata can be retrieved. To make MIK capable of migrating content from a new OAI-PMH compliant repository platform, all you need to do is add a specialized file getter. The fetcher, metadata manuipulator, and writer that are part of the other OAI-PMH toolchains should work.
 
-To illustrate this, we provide a simple OAI-PMH file getter that is hard-coded to retrieve files from Islandora. We do not need to write a separate fetcher, metadata parser or writer. Here is the code for the file getter, with some inline comments pointing out the Islandora-specific code:
+To illustrate this, we provide a sample OAI-PMH file getter that is hard-coded to retrieve files from Islandora. We do not need to write a separate fetcher, metadata parser or writer. Here is the code for the file getter, with some inline comments pointing out the Islandora-specific code:
 
 ```php
 <?php
@@ -123,9 +123,10 @@ To illustrate this, we provide a simple OAI-PMH file getter that is hard-coded t
 /**
  * This filegetter is for use in OAI-PMH toolchains that harvest content from
  * Islandora sites. Will harvest the datastreams listed in the config option
- * [WRITER] datastream_ids. Intended as an example of a specialized, repository-specific
- * filegetter and is primarly for use in workshops and other training or testing
- * situtions.
+ * [WRITER] datastream_ids.
+ *
+ * Intended as an example of a specialized, repository-specific filegetter
+ * and is primarly for use in workshops and other training or testing situtions.
  */
 
 namespace mik\filegetters;
@@ -158,6 +159,8 @@ class OaipmhIslandoraObj extends FileGetter
         $this->log->pushHandler($this->logStreamHandler);
 
         $this->oai_endpoint = $settings['FETCHER']['oai_endpoint'];
+        // The list of datastreams to download is specific to this filegetter
+        // so we need to define that list in a new config option.
         $this->datastreamIds = $settings['FILE_GETTER']['datastream_ids'];
     }
 
@@ -183,34 +186,38 @@ class OaipmhIslandoraObj extends FileGetter
         $dom = new \DOMDocument;
         $xml = file_get_contents($raw_metadata_path);
         $dom->loadXML($xml);
+
         // There will only be one oai:identifer element. Islandora's OAI identifiers look like
         // oai:digital.lib.sfu.ca:foo_112, 'foo_123' being the object's PID.
         $identifier = $dom->getElementsByTagNameNS('http://www.openarchives.org/OAI/2.0/', 'identifier')->item(0);
         $raw_pid = preg_replace('#.*:#', '', trim($identifier->nodeValue));
         $pid = preg_replace('/_/', ':', $raw_pid);
-            $islandora_url_info = parse_url($this->oai_endpoint);
-            if (isset($islandora_url_info['port'])) {
-                $port = $islandora_url_info['port'];
+
+        // Get bits that make up the Islandora instances host plus port. Assumes that the OAI-PMH
+        // endpoint is on the same host as the datastream files.
+        $islandora_url_info = parse_url($this->oai_endpoint);
+        if (isset($islandora_url_info['port'])) {
+            $port = $islandora_url_info['port'];
+        }
+        else {
+            $port = '';
+        }
+        $islandora_host = $islandora_url_info['scheme'] . '://' . $islandora_url_info['host'] . $port;
+
+        // Assemble the URL of each datastream listed in the config and return on the first one
+        // that is available. We loop through DSIDs because not all Islandora content models
+        // require an OBJ datastream, e.g., PDF, video and audio content models.
+        foreach ($this->datastreamIds as $dsid) {
+            $ds_url = $islandora_host . '/islandora/object/' . $pid . '/datastream/' . $dsid . '/download';
+            // HEAD is probably more efficient than the default GET.
+            stream_context_set_default(array('http' => array('method' => 'HEAD')));
+            $headers = get_headers($ds_url, 1);
+            if ($headers[0] == 'HTTP/1.1 200 OK') {
+                return $ds_url;
             }
-            else {
-                $port = '';
-            }
-            $islandora_host = $islandora_url_info['scheme'] . '://' . $islandora_url_info['host'] . $port;
-            // Assemble the URL of each datastream listed in the config and return on the first one
-            // that is available. We loop through DSIDs because not all Islandora content models
-            // require an OBJ datastream, e.g., PDF, video and audio content models.
-            foreach ($this->datastreamIds as $dsid) {
-                $ds_url = $islandora_host . '/islandora/object/' . $pid . '/datastream/' . $dsid . '/download';
-                // HEAD is probably more efficient than the default GET.
-                stream_context_set_default(array('http' => array('method' => 'HEAD')));
-                $headers = get_headers($ds_url, 1);
-                if ($headers[0] == 'HTTP/1.1 200 OK') {
-                    return $ds_url;
-                }
-            }
-            // If no datastreams listed in $this->datastreamIds are available, return false.
-            return false;
-        // If no oai:identifiers contain what appears to be a PID (unlikely, but possible), return false.
+        }
+
+        // If no datastreams listed in $this->datastreamIds are available, return false.
         return false;
     }
 }
@@ -293,7 +300,6 @@ End-to-end test class for the CsvToJson toolchain (testing fetcher, metadata par
 
 To run the tests, in your mik directory, run:
 
-```
-phpunit --exclude-group inputvalidators --bootstrap vendor/autoload.php tests
-phpunit --group inputvalidators --bootstrap vendor/autoload.php tests
-```
+`phpunit --exclude-group inputvalidators --bootstrap vendor/autoload.php tests`
+
+`phpunit --group inputvalidators --bootstrap vendor/autoload.php tests`
