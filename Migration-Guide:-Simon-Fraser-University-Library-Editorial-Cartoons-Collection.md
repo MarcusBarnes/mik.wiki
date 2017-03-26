@@ -116,6 +116,31 @@ For objects like our cartoons, which have one master TIFF per cartoon, those req
 
 The other columns in the CSV file contain descriptive metadata such title, description, and publication date, which are mapped to MODS elements as illustrated in Step 3 below.
 
+### A problem
+
+Turns out that Fedora enforces a maximum length of [255 characters on its object labels](https://groups.google.com/forum/#!searchin/islandora/255%7Csort:relevance/islandora/cm_6zCt-3PY/JuMnRDQfEQAJ). In Islandora, the label comes from the MODS `<title>` element. This posed a problem for us because we consider the cartoon's transcribed text to be its "title" for display purposes, and of the 11,600 or so cartoons in our collection, about 450 had titles that exceeded 255 characters.
+
+To work around this, we decided to truncate the length of the value in that we used in the MODS `<title>` element using the MIK [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) metadata manipulator and to add a MODS note field that contained the entire transcribed text (`<note type="text">`). The Twig template that we used to populate the truncated `<title>` element was: 
+
+```xml
+{% if Title|length < 256 %}
+  <titleInfo>
+     <title>{{ Title }}</title>
+  </titleInfo>
+{% else %}
+  <titleInfo>
+     <title>{{ Title|slice(0, 250) }} [...]</title>
+  </titleInfo>
+{% endif %}
+```
+We registered this metadata manipulaotor in our .ini file like this:
+
+```
+[MANIPULATORS]
+metadatamanipulators[] = "InsertXmlFromTemplate|null7|twigtemplates/longtitles.xml"
+```
+We also had to add a null mapping to our mappings file for his manipulator.
+
 ## Step 2: Assembling the master TIFFs
 
 The public interface to the Cartoons Collection linked to GIF versions of master TIFF files, one per cartoon. During this migration, we wanted to have Islandora create all the standard derivatives defined by the Large Image content model. Therefore, we were only concerned with migrating the master TIFFs.
@@ -129,7 +154,6 @@ We assembled all of the master TIFFs in a single directory, which we identified 
 The first step in configuring MIK was to create a mappings file. Our mappings file looked like this:
 
 ```csv
-CartoonText,"<titleInfo><title>%value%</title></titleInfo>"
 Cartoonist,"<name type=""personal""><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">creator</roleTerm></role><role><roleTerm type=""code"" authority=""marcrelator"">cre</roleTerm></role></name>"
 PublicationInfo,"<originInfo><publisher>%value%</publisher></originInfo>"
 Date,"<originInfo><dateIssued encoding=""w3cdtf"" keyDate=""yes"">%value%</dateIssued></originInfo>"
@@ -146,6 +170,8 @@ null2,"<typeOfResource>still image</typeOfResource>"
 null4,<identifier type="uuid"/>
 null5,<extension><CSVData></CSVData></extension>
 null6, "<language><languageTerm type=""text"">English</languageTerm><languageTerm type = ""code"" authority=""iso639-2b"">eng</languageTerm></language>"
+# This null mapping is for the InsertXmlFromTemplate metadata manipulator.
+null7,null7
 ```
 
 Once we had our mappings file, we then created our MIK .ini file, which looked like this:
@@ -189,6 +215,7 @@ metadatamanipulators[] = 'SplitRepeatedValues|Subjects_TGM1|/subject[@authority=
 metadatamanipulators[] = 'SplitRepeatedValues|Subjects_LCSH|/subject[@authority="lcsh"]/topic|;'
 metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddCsvData"
+metadatamanipulators[] = "InsertXmlFromTemplate|null7|twigtemplates/longtitles.xml"
 
 [LOGGING]
 path_to_log = "m:\production_loads\cartoons_final\mik.log"
