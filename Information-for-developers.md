@@ -8,7 +8,7 @@ Our [CONTRIBUTING.md](https://github.com/MarcusBarnes/mik/blob/master/CONTRIBUTI
 
 ## Autoloading classes
 
-MIK uses Composer's `vendor/autoload.php`. When creating classes (or modifying the namespaces of existing classes), you may need to regenerate the autoload files. To do this, run the following from the command-line:
+MIK uses Composer's `vendor/autoload.php`. When creating classes (or modifying the namespaces of existing classes), you will need to regenerate the autoload files. To do this, run the following from the command-line:
 
 `composer dump-autoload`
 
@@ -37,9 +37,9 @@ phpunit --group inputvalidators --bootstrap vendor/autoload.php tests
 
 MIK can be extended by using standard object-oriented PHP development techniques. The various components pictured in the overview diagram represent groups of object-oriented PHP code:
 
-![MIK details](https://www.dropbox.com/s/6ce0ak8nb1nnv2z/MIK_overview_general.png?dl=1)
+![MIK details](https://www.dropbox.com/s/ejh8cfwdecehivr/MIK_overview.png?dl=1)
 
-For example, there are a group of fetcher classes, a group of metadata parser classes, a group of writers, etc. A representation of the class layout (with some classes removed for brevity) is:
+MIK uses multiple fetcher classes, metadata parser classes, file getter classes, and writer classes, plus multiple manipulator classes. A representation of the class layout (with some classes removed for brevity) is:
 
 ```
 mik/src
@@ -92,16 +92,17 @@ mik/src
     ├── Oaipmh.php
     └── Writer.php
 ```
+As described below, making MIK work with new sources of data involves subclassing new fetchers, file getters, metadata parsers, writers, and manipulators.
 
-## Configuration instead of extension
+## Configure before you code
 
-Before you consider writing code to extend MIK, determine if what you want to do can be accomplished via settings in your .ini file.
+MIK is highly configurable. Before you write any code to extend MIK, determine if what you want to do can be accomplished via settings in your .ini file.
 
 In particular, MIK's manipulators, which are registered in an .ini file's `[MANIPULATORS]` section, can add a lot of extra functionality to toolchains. Many manipulators take parameters, which lets you further customize them. The [overview](https://github.com/MarcusBarnes/mik/wiki/Manipulators) provides links to the wiki pages for some manipulators. Take a look in the source code directories for the [fetcher manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/fetchermanipulators) and [metadata manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/metadatamanipulators).
 
 ## Writing manipulators
 
-We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117
+\[We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117\]
 
 ## Writing post-write hook scripts
 
@@ -109,11 +110,128 @@ Overview of post-write hook scripts is at https://github.com/MarcusBarnes/mik/wi
 
 Developers at Louisiana State University Library have contributed a post-write hook script that uses the [Saxon](http://www.saxonica.com/html/documentation/about/whatis.html) XSLT processor to apply some XSLT 2.0 stylesheets to MODS XML files. They have provided a brief [overview](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.md). The [script itself](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.php) is fairly simple, but it applies a wide range of cleanup stylesheets to the MODS files.
 
-## Writing post-write hook scripts
+## Writing shutdown scripts
 
 ## Writing fetchers, file getters, metadata parsers, and writers
 
-MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. To illustrate how this would work, we provide sample components of a CSV to JSON toolchain that work with existing CSV components. The sample components are:
+### Adding only a single toolchain component
+
+MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. A good illustration of this is the file getters used with the OAI-PMH toolchains. Most repositories that provide an OAI-PMH gateway follow the standard closely. However, the OAI-PMH standard only deals with how metadata about objects in a repository should be shared; it is completely silent on how PDFs, image files, and other non-metadata content for the objects described in the Dublin Core metadata can be retrieved. To make MIK capable of migrating content from a new OAI-PMH compliant repository platform, all you need to do is add a specialized file getter. The fetcher, metadata manuipulator, and writer that are part of the other OAI-PMH toolchains should work.
+
+To illustrate this, we provide a simple OAI-PMH file getter that is hard-coded to retrieve files from Islandora. We do not need to write a separate fetcher, metadata parser or writer. Here is the code for the file getter, with some inline comments pointing out the Islandora-specific code:
+
+```php
+<?php
+
+/**
+ * This filegetter is for use in OAI-PMH toolchains that harvest content from
+ * Islandora sites. Will harvest the datastreams listed in the config option
+ * [WRITER] datastream_ids. Intended as an example of a specialized, repository-specific
+ * filegetter and is primarly for use in workshops and other training or testing
+ * situtions.
+ */
+
+namespace mik\filegetters;
+
+use mik\exceptions\MikErrorException;
+use Monolog\Logger;
+
+class OaipmhIslandoraObj extends FileGetter
+{
+    /**
+     * @var array $settings - configuration settings from configuration class.
+     */
+    public $settings;
+
+    /**
+     * Create a new OAI Single File Fetcher Instance.
+     * @param array $settings configuration settings.
+     */
+    public function __construct($settings)
+    {
+        $this->settings = $settings['FILE_GETTER'];
+        $this->fetcher = new \mik\fetchers\Oaipmh($settings);
+        $this->temp_directory = $this->settings['temp_directory'];
+
+        // Set up logger.
+        $this->pathToLog = $settings['LOGGING']['path_to_log'];
+        $this->log = new \Monolog\Logger('OaipmhIslandoraObj filegetter');
+        $this->logStreamHandler = new \Monolog\Handler\StreamHandler($this->pathToLog,
+            Logger::ERROR);
+        $this->log->pushHandler($this->logStreamHandler);
+
+        $this->oai_endpoint = $settings['FETCHER']['oai_endpoint'];
+        $this->datastreamIds = $settings['FILE_GETTER']['datastream_ids'];
+    }
+
+    /**
+     * Placeholder method needed because it's called in the main loop in mik.
+     */
+    public function getChildren($record_key)
+    {
+        return array();
+    }
+
+    /**
+     * Get the URL for the datastream (OBJ, PDF, image, etc.).
+     *
+     * @param string $record_key
+     *
+     * @return string $ds_url
+     */
+    public function getFilePath($record_key)
+    {
+        // Get the OAI record from the temp directory.
+        $raw_metadata_path = $this->settings['temp_directory'] . DIRECTORY_SEPARATOR . $record_key . '.metadata';
+        $dom = new \DOMDocument;
+        $xml = file_get_contents($raw_metadata_path);
+        $dom->loadXML($xml);
+        // There will only be one oai:identifer element. Islandora's OAI identifiers look like
+        // oai:digital.lib.sfu.ca:foo_112, 'foo_123' being the object's PID.
+        $identifier = $dom->getElementsByTagNameNS('http://www.openarchives.org/OAI/2.0/', 'identifier')->item(0);
+        $raw_pid = preg_replace('#.*:#', '', trim($identifier->nodeValue));
+        $pid = preg_replace('/_/', ':', $raw_pid);
+            $islandora_url_info = parse_url($this->oai_endpoint);
+            if (isset($islandora_url_info['port'])) {
+                $port = $islandora_url_info['port'];
+            }
+            else {
+                $port = '';
+            }
+            $islandora_host = $islandora_url_info['scheme'] . '://' . $islandora_url_info['host'] . $port;
+            // Assemble the URL of each datastream listed in the config and return on the first one
+            // that is available. We loop through DSIDs because not all Islandora content models
+            // require an OBJ datastream, e.g., PDF, video and audio content models.
+            foreach ($this->datastreamIds as $dsid) {
+                $ds_url = $islandora_host . '/islandora/object/' . $pid . '/datastream/' . $dsid . '/download';
+                // HEAD is probably more efficient than the default GET.
+                stream_context_set_default(array('http' => array('method' => 'HEAD')));
+                $headers = get_headers($ds_url, 1);
+                if ($headers[0] == 'HTTP/1.1 200 OK') {
+                    return $ds_url;
+                }
+            }
+            // If no datastreams listed in $this->datastreamIds are available, return false.
+            return false;
+        // If no oai:identifiers contain what appears to be a PID (unlikely, but possible), return false.
+        return false;
+    }
+}
+```
+
+The .ini configuration options for this file getter are:
+
+```
+[FILE_GETTER]
+class = OaipmhIslandoraObj
+temp_directory = "/tmp/oaitest_temp"
+datastream_ids[] = OBJ
+datastream_ids[] = PDF
+```
+
+### Adding multiple toolchain components
+
+In most cases, you will only have to write one new component, as explained above. In others, you may need to write multiple new components. As an example, pretend that we want a toolchain that fetches from a source not addressed in MIK's current set of toolchains, and that generates content for ingestion into some other repository platform. To illustrate how this might be done, we provide sample components of a CSV to JSON toolchain that work with existing CSV toolchain components. The new components are:
 
 * [src/metadataparsers/json/Json.php](https://github.com/MarcusBarnes/mik/blob/master/src/metadataparsers/json/Json.php)
 * [src/metadataparsers/json/CsvToJson.php](https://github.com/MarcusBarnes/mik/blob/master/src/metadataparsers/json/CsvToJson.php)
