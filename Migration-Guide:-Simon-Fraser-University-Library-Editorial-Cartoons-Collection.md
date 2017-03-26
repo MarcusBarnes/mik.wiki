@@ -129,11 +129,12 @@ To work around this, we decided to truncate the length of the value in that we u
   </titleInfo>
 {% else %}
   <titleInfo>
+     {# Note that "slice" is not wordsafe. #}
      <title>{{ Title|slice(0, 250) }} [...]</title>
   </titleInfo>
 {% endif %}
 ```
-We registered this metadata manipulaotor in our .ini file like this:
+We registered this metadata manipulator in our .ini file like this:
 
 ```
 [MANIPULATORS]
