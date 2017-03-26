@@ -24,14 +24,11 @@ Use the PSR-2 coding standard.  You can check your work using PHP Code Sniffer b
 
 From within the mik directory, run:
 
-```
-phpunit --exclude-group inputvalidators --bootstrap vendor/autoload.php tests
-```
+`phpunit --exclude-group inputvalidators --bootstrap vendor/autoload.php tests`
+
 If you write tests for input validators, run:
 
-```
-phpunit --group inputvalidators --bootstrap vendor/autoload.php tests
-```
+`phpunit --group inputvalidators --bootstrap vendor/autoload.php tests`
 
 # Extending MIK
 
