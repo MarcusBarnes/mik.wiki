@@ -110,18 +110,22 @@ Manipulators are plugins that can "manipulate" the behaviour of fetchers, metada
 Good examples are:
 
 * [CSV Single File by Extension](https://github.com/MarcusBarnes/mik/blob/master/src/fetchermanipulators/CsvSingleFileByExtension.php)
-  * `fetchermanipulators[] = "CsvSingleFileByExtension|jp2,tif"`
+  * sample configuration: `fetchermanipulators[] = "CsvSingleFileByExtension|jp2,tif"`
+  * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CsvSingleFileByExtension)
 * [Specific Set](https://github.com/MarcusBarnes/mik/blob/master/src/fetchermanipulators/SpecificSet.php)
-  * `fetchermanipulators[] = "SpecificSet|/tmp/record_ids.txt"`
+  * sample configuration: `fetchermanipulators[] = "SpecificSet|/tmp/record_ids.txt"`
+  * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
 
 ### Metadata manipulators
 
 Good examples are:
 
 * [Simple Replace](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/SimpleReplace.php)
-  * `metadatamanipulators[] = "SimpleReplace|/<title>Page/|<title>Part"`
+  * sample configuration: `metadatamanipulators[] = "SimpleReplace|/<title>Page/|<title>Part"`
+  * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
 * [Insert XML from Template](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/InsertXmlFromTemplate.php)
-  * `metadatamanipulators[] = "InsertXmlFromTemplate|null4|/tmp/twigtemplates/related_item.xml`
+  * sample configuration: `metadatamanipulators[] = "InsertXmlFromTemplate|null4|/tmp/twigtemplates/related_item.xml`
+  * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
 
 ## Writing post-write hook scripts
 
