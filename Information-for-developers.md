@@ -103,6 +103,26 @@ The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) al
 
 \[We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117\]
 
+Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file.
+
+### Fetcher manipulators
+
+Good examples are:
+
+* [CSV Single File by Extension](https://github.com/MarcusBarnes/mik/blob/master/src/fetchermanipulators/CsvSingleFileByExtension.php)
+  * `fetchermanipulators[] = "CsvSingleFileByExtension|jp2,tif"`
+* [Specific Set](https://github.com/MarcusBarnes/mik/blob/master/src/fetchermanipulators/SpecificSet.php)
+  * `fetchermanipulators[] = "SpecificSet|/tmp/record_ids.txt"`
+
+### Metadata manipulators
+
+Good examples are:
+
+* [Simple Replace](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/SimpleReplace.php)
+  * `metadatamanipulators[] = "SimpleReplace|/<title>Page/|<title>Part"`
+* [Insert XML from Template](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/InsertXmlFromTemplate.php)
+  * `metadatamanipulators[] = "InsertXmlFromTemplate|null4|/tmp/twigtemplates/related_item.xml`
+
 ## Writing post-write hook scripts
 
 Post-write hook scripts apply actions to each ingest package immeditely after it is written out by MIK. More information is available in the [Overview](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks). They do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
