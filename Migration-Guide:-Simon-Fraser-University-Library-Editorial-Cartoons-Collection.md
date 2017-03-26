@@ -116,7 +116,7 @@ For objects like our cartoons, which have one master TIFF per cartoon, those req
 
 The other columns in the CSV file contain descriptive metadata such title, description, and publication date, which are mapped to MODS elements as illustrated in Step 3 below.
 
-### A problem
+### A problem with some of our "titles"
 
 Turns out that Fedora enforces a maximum length of [255 characters on its object labels](https://groups.google.com/forum/#!searchin/islandora/255%7Csort:relevance/islandora/cm_6zCt-3PY/JuMnRDQfEQAJ). In Islandora, the label comes from the MODS `<title>` element. This posed a problem for us because we consider the cartoon's transcribed text to be its "title" for display purposes, and of the 11,600 or so cartoons in our collection, about 450 had titles that exceeded 255 characters.
 
@@ -140,7 +140,7 @@ We registered this metadata manipulator in our .ini file like this:
 [MANIPULATORS]
 metadatamanipulators[] = "InsertXmlFromTemplate|null7|twigtemplates/longtitles.xml"
 ```
-We also had to add a null mapping to our mappings file for his manipulator.
+We also had to add a null mapping to our mappings file for this manipulator.
 
 ## Step 2: Assembling the master TIFFs
 
