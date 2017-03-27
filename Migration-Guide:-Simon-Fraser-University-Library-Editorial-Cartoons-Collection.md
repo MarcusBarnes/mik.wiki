@@ -120,7 +120,7 @@ The other columns in the CSV file contain descriptive metadata such title, descr
 
 Turns out that Fedora enforces a maximum length of [255 characters on its object labels](https://groups.google.com/forum/#!searchin/islandora/255%7Csort:relevance/islandora/cm_6zCt-3PY/JuMnRDQfEQAJ). In Islandora, the label comes from the MODS `<title>` element. This posed a problem for us because we consider the cartoon's transcribed text to be its "title" for display purposes, and of the 11,600 or so cartoons in our collection, about 450 had titles that exceeded 255 characters.
 
-To work around this, we decided to truncate the length of the value in that we used in the MODS `<title>` element using the MIK [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) metadata manipulator and to add a MODS note field that contained the entire transcribed text (`<note type="text">`). The Twig template that we used to populate the truncated `<title>` element was: 
+To work around this, we decided to truncate the length of the value that we used in the MODS `<title>` element using the MIK [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) metadata manipulator and to add a MODS note field that contained the entire transcribed text (`<note type="text">`). The Twig template that we used to populate the truncated `<title>` element was: 
 
 ```xml
 {% if Title|length < 256 %}
@@ -141,7 +141,7 @@ We registered this metadata manipulator in our .ini file like this:
 [MANIPULATORS]
 metadatamanipulators[] = "InsertXmlFromTemplate|null7|twigtemplates/longtitles.xml"
 ```
-We also had to add a null mapping to our mappings file for this manipulator.
+As is required by the InsertXmlFromTemplate, we also had to add a null mapping to our mappings file.
 
 ## Step 2: Assembling the master TIFFs
 
