@@ -123,7 +123,7 @@ Turns out that Fedora enforces a maximum length of [255 characters on its object
 To work around this, we decided to truncate the length of the value in that we used in the MODS `<title>` element using the MIK [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) metadata manipulator and to add a MODS note field that contained the entire transcribed text (`<note type="text">`). The Twig template that we used to populate the truncated `<title>` element was: 
 
 ```xml
-{% if Title|length < 201 %}
+{% if Title|length < 256 %}
   <titleInfo>
      <title>{{ Title }}</title>
   </titleInfo>
@@ -131,7 +131,7 @@ To work around this, we decided to truncate the length of the value in that we u
   <titleInfo>
      {# Note that "slice" is not wordsafe, so we use a custom
         Twig filter provided by this metadata manipulator. #}
-     <title>{{ Title|TwigTruncate(190) }} [...]</title>
+     <title>{{ Title|TwigTruncate(255) }} [...]</title>
   </titleInfo>
 {% endif %}
 ```
