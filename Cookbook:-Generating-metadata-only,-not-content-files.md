@@ -12,4 +12,7 @@ Note that some toolchains will let you generate MODS files without having access
 
 In addition, the CSV Single File toolchain lets you leave the the field identified in its `[FILE_GETTER]file_name_field` blank. If you run that toolchain with blank values in this field, MIK will generate MODS files that are named using the `record_key` value for each row. More information is available in the "The FILE_GETTER section" of [that toolchain's documentation](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CSV-single-file-objects).
 
+Note that you must also set `[FILE_GETTER] validate_input = false`, since if you don't, MIK will skip generation of any packages that don't have a source file, which in this case will be all of them.
+
+
 [Cookbook table of contents](The-MIK-Cookbook)
