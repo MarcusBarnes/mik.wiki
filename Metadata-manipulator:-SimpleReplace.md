@@ -27,6 +27,9 @@ Because MIK uses the pipe (`|`) as a delimiter between manipulator parameters, t
 metadatamanipulators[] = "SimpleReplace|/TO/|Toronto"
 metadatamanipulators[] = "SimpleReplace|/toronto/|Toronto"
 ```
+A common use for this manipulator is to remove characters you don't want to show up in your Islandora MODS files. For example, if you have migrated your metadata from a legacy database, you may have Unicode replacement characters (<code>�</code>) in your data. You can use the following regular expression to replace the character with nothing:
+
+`metadatamanipulators[] = "SimpleReplace|/\x{FFFD}/u|''"`
 
 # Parameters
 
