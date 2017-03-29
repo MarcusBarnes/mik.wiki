@@ -4,14 +4,12 @@ In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm t
 
 ## Significant differences between CONTENTdm and Islandora
 
-* CONTENTdm uses a flat metadata structure in which local sites can easily create their own fields. Islandora stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream.
-  * Impact during migration: You will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
-* CONTENTdm only stores web files, but you can add masters to Islandora ingest packages. Islandora can store any type of file.
-  * Impact during migration: You will need to decide if you are going to store your master files in Islandora or not. If you do, MIK can help you with that.
-* CONTENTdm provides a fixed set of content type. Islandora also provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs.
-  * Impact during migration: Not significant, as all of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
-* CONTENTdm provides advanced search forms at both the site and collection level. Islandora provides a single site-wide advanced search form.
-  * Impact during migration: If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-level fields to include in your single Islandora site-wide advanced search form.
+CONTENTdm | Islandora | Impact for migration
+--- | --- | ---
+Uses a flat metadata structure in which local sites can easily create their own fields. | Stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream. | You will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
+Only stores web files. | Can store any type of file. | You will need to decide if you are going to store your master files in Islandora or not.
+Provides a fixed set of content types. | Provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs. | Not significant, as all of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
+Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-level fields to include in your single Islandora site-wide advanced search form.
 
 See:
 
@@ -20,11 +18,20 @@ See:
 
 ## Workflow
 
-Analyse the CONTENTdm collection, configure MIK, test (random set, specific set, etc.), reconfigure, retest.
+MIK migrates single collections from CONTENTdm. This is consistent with Islandora since it ingests content into a single collection. This overall workflow means that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. MIK can also only migrate one content model at a time. So, for CONTENTdm collections that have still images, PDFs, books, etc., you will need to configure and run MIK once for each of those content models.
 
-You will need to run one mik job per content type (image, video, compound, book, newspaper).
+The steps in migrating a collection using MIK are:
 
-### Understanding the source CONTENTdm collection
+1. Analyze the CONTENTdm collection
+1. Configure MIK
+1. Test your configuration (random set, specific set, etc.)
+1. Reconfigure MIK if necessary
+1. Retest until happy
+1. Run MIK to perform the full migration
+
+Even though you will need to configure, test and run MIK for each content model in a CONTENTdm collection, you can reuse much of the configuration across content models.
+
+### Analyzing the source CONTENTdm collection
 
 CONTENTdm uses the terms "alias" and "pointer". In the URL `http://content.lib.sfu.ca/cdm/ref/collection/km_2/id/12895`,...
 
