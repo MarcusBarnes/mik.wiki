@@ -5,9 +5,13 @@ In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm t
 ## Significant differences between CONTENTdm and Islandora
 
 * CONTENTdm uses a flat metadata structure in which local sites can easily create their own fields. Islandora stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream.
+  * Impact during migration: You will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
 * CONTENTdm only stores web files, but you can add masters to Islandora ingest packages. Islandora can store any type of file.
+  * Impact during migration: You will need to decide if you are going to store your master files in Islandora or not. If you do, MIK can help you with that.
 * CONTENTdm provides a fixed set of content type. Islandora also provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs.
+  * Impact during migration: Not significant, as all of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
 * CONTENTdm provides advanced search forms at both the site and collection level. Islandora provides a single site-wide advanced search form.
+  * Impact during migration: If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-level fields to include in your single Islandora site-wide advanced search form.
 
 See:
 
