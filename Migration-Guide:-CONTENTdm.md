@@ -17,7 +17,7 @@ See:
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files
 * https://github.com/mjordan/islandora_migrate_cdm_collections
 
-## Some CONTENTdm terminology that is used by MIK
+## Some CONTENTdm terminology used within MIK
 
 CONTENTdm uses the terms "alias" and "pointer" to refer to a collection's unique identifier and an object's unique identifier, respectively. These two bits of data are visible in object-level URLs, e.g., in the URL
 
@@ -37,10 +37,11 @@ The steps in migrating a collection using MIK are:
 
 1. Analyze the CONTENTdm collection
 1. Configure MIK
-1. Test your configuration (random set, specific set, etc.)
+1. Test your configuration
 1. Reconfigure MIK if necessary
 1. Retest until happy
 1. Run MIK to perform the full migration
+1. Ingest your packages into Islandora
 
 Even though you will need to configure, test and run MIK for each content model in a CONTENTdm collection, you can reuse much of the configuration across content models.
 
@@ -304,7 +305,13 @@ path_to_manipulator_log = "m:\production_loads\km_2_jp2_mods\manipulator.log"
 
 * [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
 
-## Ingesting into Islandora
+### Step 3: Testing your configuration
+
+### Step 5: Performing the migration with MIK
+
+### Step 6: Ingesting into Islandora
+
+(random set, specific set, etc.)
 
 ## Tips and tricks
 
