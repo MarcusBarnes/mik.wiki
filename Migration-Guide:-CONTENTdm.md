@@ -25,7 +25,7 @@ CONTENTdm uses the terms "alias" and "pointer" to refer to a collection's unique
 
 `km` is the collection alias and `12895` is the object's pointer. Because an object in CONTENTdm can only be in one collection, the combination of an alias and a pointer uniquely identifies an object.
 
-"Alias" and to a lesser extent "pointer" are used within MIK configuration files and in some other places in the MIK docuementation.
+"Alias" and to a lesser extent "pointer" are used within MIK configuration files and in some other places in the MIK documentation.
 
 A third term that is used is "nickname". Nicknames are CONTENTdm's internal names for metadata fields. They usually take the form of abbreviated versions of the labels the CONTENTdm administrator assigns to fields. Examples of a collection's field nicknames are shown below.
 
@@ -44,16 +44,16 @@ The steps in migrating a collection using MIK are:
 
 Even though you will need to configure, test and run MIK for each content model in a CONTENTdm collection, you can reuse much of the configuration across content models.
 
-### Analyzing the source CONTENTdm collection
+### Step 1: Analyzing the source CONTENTdm collection
 
-The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) lets you query a CONTENTdm collection to get information that will assist in configuring MIK. For example, it will let you determine what content types are in your CONTENTmd collection, and it will let you view the collection's metadata "nicknames".
+There are two aspects of every CONTENTdm collection you need to collect information on in preparation for using MIK: 1) how objects in the collection fit into Islandora content models, and 2) how the metadata for the collection's objects should map to MODS. The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a tool that can help you with both of these questions. It lets you query a CONTENTdm collection to get information that will assist in configuring MIK. For example, it will let you determine what content types are in your CONTENTmd collection, and it will let you view the collection's metadata "nicknames".
 
 See:
 
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames
 
-### Step 1: Determine what content types are in your CONTENTmd collection
+### Determining what content types are in your CONTENTmd collection
 
 `php cdminspect --inspect=object_type --alias=km --output_file=km_types.txt`
 
@@ -89,6 +89,18 @@ See:
 519,simple,jp2
 520,simple,jp2
 ```
+From this report we see that there are compound documents, JPEG2000s, MP4s, and monographs in this collection.
+
+CONTENTdm content type | Islandora Solution Pack
+--- | ---
+JP2000 | Large Image Solution Pack
+Other image formats | Basic Image
+Compound (Monograph) | Book Solution Pack
+Newspapers | Newspaper Solution Pack
+Compound (Document) | Compound Solution Pack
+
+### Determining your CONTENTmd collection's field mappings
+
 `php cdminspect --inspect=nicknames --alias=km`
 
 ```
@@ -129,10 +141,9 @@ Date modified => dmmodified
 CONTENTdm number => dmrecord
 CONTENTdm file name => find
 
-
 Done.
 ```
-
+MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators use nicknames.
 
 ### Step 2: Configure MIK
 
@@ -166,9 +177,22 @@ Level3,"<extension><level_3 type=""SFU custom metadata for the Komagata Maru Con
 "null2","<identifier type='uuid'/>"
 ```
 
+The CONTENTdm Collection Inspector provides a way of getting a [list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection.
+
 ## Configuring MIK
 
 Get derivatives if you can, especially for newspapers.
+
+You will always use the same fetcher and metadata parser, but the filegetter and writers will depend on the content type of the objects you are migrating:
+
+CONTENTdm content type | Islandora Solution Pack | MIK filegetter | MIK writer
+--- | --- | --- | ---
+JP2000 | Large Image Solution Pack | CsvSingleFile | CsvSingleFile
+Other image formats | Basic Image  | CsvSingleFile | CsvSingleFile
+Compound (Monograph) | Book Solution Pack | CdmBooks | CdmBooks
+Newspapers | Newspaper Solution Pack | CdmNewspapers | CdmNewspapers
+Compound (Document) | Compound Solution Pack | CdmCompound | CdmCompound
+Compound PDF | PDF Solution Pack | CdmPhpDocuments | CdmPhpDocuments
 
 Sample .ini file:
 
