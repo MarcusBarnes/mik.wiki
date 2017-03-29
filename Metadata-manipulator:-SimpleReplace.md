@@ -29,14 +29,14 @@ metadatamanipulators[] = "SimpleReplace|/toronto/|Toronto"
 ```
 A common use for this manipulator is to remove characters you don't want to show up in your Islandora MODS files. For example, if you have migrated your metadata from a legacy database, you may have Unicode replacement characters (<code>�</code>) in your data. You can use the following regular expression to replace the character with nothing:
 
-`metadatamanipulators[] = "SimpleReplace|/\x{FFFD}/u|"`
+`metadatamanipulators[] = "SimpleReplace|/\x{FFFD}/u|''"`
 
 # Parameters
 
 This manipulator takes two parameters:
 
 * The first parameter (required) is the pattern to match on. This pattern is a PHP [Perl Compatible Regular Expression](http://php.net/manual/en/pcre.pattern.php), without any leading or trailing quotation marks.
-* The second parameter is the replacement text. If you want to remove the text captured by the regular expression, leave the second parameter blank, e.g., `"SimpleReplace|/foo/|"`.
+* The second parameter is the replacement text. If you want to remove the text captured by the regular expression, leave the second parameter blank, e.g., `"SimpleReplace|/foo/|''"`.
 
 Backreferences (e.g., `$1`, `$2`, etc.) are allowed.
 
