@@ -177,7 +177,31 @@ Level3,"<extension><level_3 type=""SFU custom metadata for the Komagata Maru Con
 "null2","<identifier type='uuid'/>"
 ```
 
-The CONTENTdm Collection Inspector provides a way of getting a [list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection.
+The CONTENTdm Collection Inspector provides a way of getting a [list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection. For example, running
+
+`php cdminspect --inspect=field_values --nickname=source --alias=km --output_file=kmsources.txt`
+
+will result in the unique values for the 'source' field being written to the kmsources.txt file:
+
+```
+# cdminspect output for the '/km' collection.
+BC Archives
+British Library
+City of Vancouver Archives
+Library and Archives Canada
+National Archives and Records Administration
+Nehru Memorial Museum and Library, New Delhi
+SFU Library
+SFU Library Special Collections and Rare Books
+Simon Faser University Library
+Simon Fraser University Library
+The British Library
+The National Archives
+University of British Columbia
+Unknown
+Vancouver Public Library
+[blank]
+```
 
 #### Create your .ini file
 
@@ -284,4 +308,5 @@ path_to_manipulator_log = "m:\production_loads\km_2_jp2_mods\manipulator.log"
 ## Tips and tricks
 
 * Use the SpecificSet fetcher manipulator to rerun failed objects, whose pointers you can get from MIK's problem_records.log.
+* Use the SimpleReplace metadata manipulator to replace misspellings and other errors in your metadata during migration.
 * The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially.
