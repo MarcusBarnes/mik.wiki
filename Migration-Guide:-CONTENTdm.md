@@ -98,6 +98,7 @@ Other image formats | Basic Image
 Compound (Monograph) | Book Solution Pack
 Newspapers | Newspaper Solution Pack
 Compound (Document) | Compound Solution Pack
+Compound PDF | PDF Solution Pack
 
 #### Determining your CONTENTmd collection's field mappings
 
