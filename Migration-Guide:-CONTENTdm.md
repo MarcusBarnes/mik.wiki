@@ -307,11 +307,19 @@ path_to_manipulator_log = "m:\production_loads\km_2_jp2_mods\manipulator.log"
 
 ### Step 3: Testing your configuration
 
-### Step 5: Performing the migration with MIK
+Validate MODS frequently.
 
-### Step 6: Ingesting into Islandora
+### Steps 4 and 5: Reconfigure and retest
 
-(random set, specific set, etc.)
+Iterative process. Metadata is hardest part (`datastreams[] = MODS`).
+
+### Step 6: Performing the migration with MIK
+
+Drush is best. May be necessary to split up into smaller jobs.
+
+### Step 7: Ingesting into Islandora
+
+RandomSet, SpecificSet, etc.)
 
 ## Tips and tricks
 
