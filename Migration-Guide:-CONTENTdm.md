@@ -8,6 +8,7 @@ CONTENTdm | Islandora | Impact for migration
 --- | --- | ---
 Uses a flat metadata structure in which local sites can easily create their own fields. | Stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream. | You will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
 Only stores web files. | Can store any type of file. | You will need to decide if you are going to store your master files in Islandora or not.
+An object in CONTENTdm can only be in one collection. | Objects in Islandora can be in many collections. | Not significant, since when you ingest an object into Islandora, you ingest it into a single collection. After an object has been ingested, you can use Islandora's management tools to share objects across collections.
 Provides a fixed set of content types. | Provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs. | Not significant, as all of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
 Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-level fields to include in your single Islandora site-wide advanced search form.
 
@@ -15,6 +16,18 @@ See:
 
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files
 * https://github.com/mjordan/islandora_migrate_cdm_collections
+
+## Some CONTENTdm terminology that is used by MIK
+
+CONTENTdm uses the terms "alias" and "pointer" to refer to a collection's unique identifier and an object's unique identifier, respectively. These two bits of data are visible in object-level URLs, e.g., in the URL
+
+`http://content.lib.sfu.ca/cdm/ref/collection/km/id/12895`
+
+`km` is the collection alias and `12895` is the object's pointer. Because an object in CONTENTdm can only be in one collection, the combination of an alias and a pointer uniquely identifies an object.
+
+"Alias" and to a lesser extent "pointer" are used within MIK configuration files and in some other places in the MIK docuementation.
+
+A third term that is used is "nickname". Nicknames are CONTENTdm's internal names for metadata fields. They usually take the form of abbreviated versions of the labels the CONTENTdm administrator assigns to fields. Examples of a collection's field nicknames are shown below.
 
 ## Workflow
 
@@ -33,15 +46,7 @@ Even though you will need to configure, test and run MIK for each content model 
 
 ### Analyzing the source CONTENTdm collection
 
-CONTENTdm uses the terms "alias" and "pointer". In the URL `http://content.lib.sfu.ca/cdm/ref/collection/km_2/id/12895`,...
-
-
-The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) lets you:
-
-1.  get a list of the pointers for all the objects in a collection.
-2.  get a list of the file types (extensions) for simple CONTENTdm objects or the document type for compound objects in a collection.
-3.  retrieve the .cpd (compound structure) files for all compound objects in a collection.
-4.  select a metadata field in a CONTENTdm collection and get a list of all unique values in that field.
+The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) lets you query a CONTENTdm collection to get information that will assist in configuring MIK. For example, it will let you determine what content types are in your CONTENTmd collection, and it will let you view the collection's metadata "nicknames".
 
 See:
 
@@ -251,3 +256,8 @@ path_to_manipulator_log = "m:\production_loads\km_2_jp2_mods\manipulator.log"
 * [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
 
 ## Ingesting into Islandora
+
+## Tips and tricks
+
+* Use the SpecificSet fetcher manipulator to rerun failed objects, whose pointers you can get from MIK's problem_records.log.
+* The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially.
