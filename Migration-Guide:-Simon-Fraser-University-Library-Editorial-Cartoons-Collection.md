@@ -127,7 +127,7 @@ To work around this, we decided to truncate the length of the value that we used
   <titleInfo>
      <title>{{ CartoonText|trim }}</title>
   </titleInfo>
-{% elseif CartoonText|length == 0%}
+{% elseif not CartoonText|length %}
   <titleInfo>
      <title>[no text]</title>
   </titleInfo>
