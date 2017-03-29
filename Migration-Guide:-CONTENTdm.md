@@ -307,7 +307,7 @@ path_to_manipulator_log = "m:\production_loads\km_2_jp2_mods\manipulator.log"
 
 ### Step 3: Testing your configuration
 
-Validate MODS frequently.
+Use RandomSet, SpecificSet, etc. Validate MODS frequently.
 
 ### Steps 4 and 5: Reconfigure and retest
 
@@ -319,7 +319,7 @@ Drush is best. May be necessary to split up into smaller jobs.
 
 ### Step 7: Ingesting into Islandora
 
-RandomSet, SpecificSet, etc.)
+RandomSet, SpecificSet, etc.
 
 ## Tips and tricks
 
