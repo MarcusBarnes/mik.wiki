@@ -1,6 +1,13 @@
 ## Overview
 
-CONTENTdm only stores web files, but you can add masters to Islandora ingest packages.
+In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration.
+
+## Significant differences between CONTENTdm and Islandora
+
+* CONTENTdm uses a flat metadata structure in which local sites can easily create their own fields. Islandora stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream.
+* CONTENTdm only stores web files, but you can add masters to Islandora ingest packages. Islandora can store any type of file.
+* CONTENTdm provides a fixed set of content type. Islandora also provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs.
+* CONTENTdm provides advanced search forms at both the site and collection level. Islandora provides a single site-wide advanced search form.
 
 See:
 
