@@ -319,7 +319,9 @@ Drush is best. May be necessary to split up into smaller jobs.
 
 ### Step 7: Ingesting into Islandora
 
-RandomSet, SpecificSet, etc.
+Once MIK has finished running, your ingest packages are ready to load into your Islandora site, either via the web interface for small sets of data, or via Drush for larger sets.
+
+You can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator.
 
 ## Tips and tricks
 
