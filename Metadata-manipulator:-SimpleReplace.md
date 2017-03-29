@@ -36,7 +36,7 @@ A common use for this manipulator is to remove characters you don't want to show
 This manipulator takes two parameters:
 
 * The first parameter (required) is the pattern to match on. This pattern is a PHP [Perl Compatible Regular Expression](http://php.net/manual/en/pcre.pattern.php), without any leading or trailing quotation marks.
-* The second parameter is the replacement text. If you want to remove the text captured by the regular expression, use an empty string (`''`) as the second parameter, e.g., `"SimpleReplace|/foo/|''"`.
+* The second parameter (required) is the replacement text. If you want to remove the text captured by the regular expression, use an empty string (`''`) as the second parameter, e.g., `"SimpleReplace|/foo/|''"`.
 
 Backreferences (e.g., `$1`, `$2`, etc.) are allowed.
 
