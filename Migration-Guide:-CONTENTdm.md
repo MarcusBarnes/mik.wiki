@@ -2,15 +2,15 @@
 
 In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration.
 
-## Significant differences between CONTENTdm and Islandora
+There are a few significant differences between CONTENTdm and Islandora that you should take into account while planning your migration:
 
 CONTENTdm | Islandora | Impact for migration
 --- | --- | ---
-Uses a flat metadata structure in which local sites can easily create their own fields. | Stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream. | You will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
-Only stores web files. | Can store any type of file. | You will need to decide if you are going to store your master files in Islandora or not.
+Uses a flat metadata structure in which local sites can easily create their own fields. | Stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream. | Significant, because you will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
+Only stores web files. | Can store any type of file. | Significant, because you will need to decide if you are going to store your master files in Islandora or not.
 An object in CONTENTdm can only be in one collection. | Objects in Islandora can be in many collections. | Not significant, since when you ingest an object into Islandora, you ingest it into a single collection. After an object has been ingested, you can use Islandora's management tools to share objects across collections.
 Provides a fixed set of content types. | Provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs. | Not significant, as all of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
-Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-level fields to include in your single Islandora site-wide advanced search form.
+Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | Not significant. This decision need not be made in preparing to use MIK, but it may influence your CONTENTdm-to-MODS field mappings. If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-specific fields to include in your single Islandora site-wide advanced search form.
 
 See:
 
@@ -29,7 +29,7 @@ CONTENTdm uses the terms "alias" and "pointer" to refer to a collection's unique
 
 A third term that is used is "nickname". Nicknames are CONTENTdm's internal names for metadata fields. They usually take the form of abbreviated versions of the labels the CONTENTdm administrator assigns to fields. Examples of a collection's field nicknames are shown below.
 
-## Workflow
+## Migration workflow
 
 MIK migrates single collections from CONTENTdm. This is consistent with Islandora since it ingests content into a single collection. This overall workflow means that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. MIK can also only migrate one content model at a time. So, for CONTENTdm collections that have still images, PDFs, books, etc., you will need to configure and run MIK once for each of those content models.
 
@@ -53,7 +53,7 @@ See:
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames
 
-### Determining what content types are in your CONTENTmd collection
+#### Determining what content types are in your CONTENTmd collection
 
 `php cdminspect --inspect=object_type --alias=km --output_file=km_types.txt`
 
@@ -99,7 +99,7 @@ Compound (Monograph) | Book Solution Pack
 Newspapers | Newspaper Solution Pack
 Compound (Document) | Compound Solution Pack
 
-### Determining your CONTENTmd collection's field mappings
+#### Determining your CONTENTmd collection's field mappings
 
 `php cdminspect --inspect=nicknames --alias=km`
 
@@ -143,11 +143,11 @@ CONTENTdm file name => find
 
 Done.
 ```
-MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators use nicknames.
+MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames.
 
 ### Step 2: Configure MIK
 
-## Mappings files
+#### Mappings files
 
 ```
 Title,"<titleInfo type=""translated"" lang=""eng""><title>%value%</title></titleInfo>"
@@ -179,7 +179,7 @@ Level3,"<extension><level_3 type=""SFU custom metadata for the Komagata Maru Con
 
 The CONTENTdm Collection Inspector provides a way of getting a [list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection.
 
-## Configuring MIK
+#### Create your .ini file
 
 Get derivatives if you can, especially for newspapers.
 
