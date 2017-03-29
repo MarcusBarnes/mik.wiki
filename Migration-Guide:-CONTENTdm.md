@@ -9,7 +9,7 @@ See:
 
 ## Workflow
 
-Configure, test (random set, specific set, etc.), reconfigure, retest.
+Analyse the CONTENTdm collection, configure MIK, test (random set, specific set, etc.), reconfigure, retest.
 
 You will need to run one mik job per content type (image, video, compound, book, newspaper).
 
@@ -27,20 +27,117 @@ See:
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators
 * https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames
 
+### Step 1: Determine what content types are in your CONTENTmd collection
+
+`php cdminspect --inspect=object_type --alias=km --output_file=km_types.txt`
+
+```
+# cdminspect output for the '/km' collection.
+15693,compound,Document
+15720,compound,Document
+15740,compound,Document
+15840,compound,Document
+15843,compound,Document
+15846,compound,Document
+15847,simple,jp2
+15848,simple,jp2
+15849,simple,jp2
+15850,simple,pdf
+15851,simple,jp2
+15852,simple,pdf
+15856,compound,Document
+15859,compound,Document
+15864,compound,Document
+15866,compound,Document
+15875,compound,Document
+15876,simple,mp4
+16030,simple,mp4
+16031,simple,pdf
+9213,compound,Monograph
+513,simple,jp2
+514,simple,jp2
+515,simple,jp2
+516,simple,jp2
+517,simple,jp2
+518,simple,jp2
+519,simple,jp2
+520,simple,jp2
+```
+`php cdminspect --inspect=nicknames --alias=km`
+
+```
+Field nicknames for Komagata Maru - Continuing the Journey
+
+Field label => field nickname
+=============================
+Title => title
+ਸਿਰਲੇਖ => titlep
+Subject => subjec
+ਵਿਸ਼ਾ (ਸੰਕੇਤ ਸ਼ਬਦ) => subjea
+Description => descri
+ਵਰਣਨ => descra
+Creator => creato
+ਰਚਣਹਾਰ => creata
+Publisher => publis
+ਪ੍ਰਕਾਸ਼ਕ => publia
+Contributors => contri
+Date => dateso
+Display date => date
+ਜ਼ਾਹਰ ਤਾਰੀਖ਼ => displa
+Type => type
+Format => format
+Identifier => identi
+Repository => source
+Language => langua
+Duration => durati
+Rights => rights
+ਹੱਕ => righta
+Level1 => level1
+Level2 => level2
+Level3 => level3
+Full text => full
+Archival file => fullrs
+OCLC number => dmoclcno
+Date created => dmcreated
+Date modified => dmmodified
+CONTENTdm number => dmrecord
+CONTENTdm file name => find
+
+
+Done.
+```
+
+
+### Step 2: Configure MIK
+
 ## Mappings files
 
 ```
-Title,<titleInfo><title>%value%</title></titleInfo>
-Creator,"<name><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">photographer</roleTerm><roleTerm type=""code"" authority=""marcrelator"">pht</roleTerm></role></name>"
-Subject,"<subject authority=""lcsh""><topic>%value%</topic></subject>"
-Description,<abstract>%value%</abstract> 
+Title,"<titleInfo type=""translated"" lang=""eng""><title>%value%</title></titleInfo>"
+ਸਿਰਲੇਖ,"<titleInfo lang=""pan"" script=""Guru""><title>%value%</title></titleInfo>"
+Subject,<subject><topic>%value%</topic></subject>
+ਵਿਸ਼ਾ (ਸੰਕੇਤ ਸ਼ਬਦ),"<subject lang=""pan"" script=""Guru""><topic>%value%</topic></subject>"
+Description,<abstract>%value%</abstract>
+ਵਰਣਨ,"<abstract lang=""pan"">%value%</abstract>"
+Creator,"<name><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">creator</roleTerm><roleTerm type=""code"" authority=""marcrelator"">cre</roleTerm></role></name> "
+ਰਚਣਹਾਰ,"<name lang=""pan"" script=""Guru""><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">creator</roleTerm><roleTerm typ=""code"" authority=""marcrelator"">cre</roleTerm></role></name>"
+Publisher,<originInfo><publisher>%value%</publisher></originInfo>
+ਪ੍ਰਕਾਸ਼ਕ,"<originInfo lang=""pan"" script=""Guru""><publisher>%value%</publisher></originInfo>"
+Contributors,"<name><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">contributor</roleTerm><roleTerm type=""code"" authority=""marcrelator"">ctb</roleTerm></role></name>"
 Date,"<originInfo><dateIssued encoding=""w3cdtf"" keyDate=""yes"">%value%</dateIssued></originInfo>"
-Identifier,"<identifier type=""local"">%value%</identifier>"
+ਜ਼ਾਹਰ ਤਾਰੀਖ਼,,"<originInfo lang=""pan"" script=""Guru""><dateIssued>%value%</dateIssued></originInfo>"
+Type,<genre>%value%</genre>
+Identifier,"<identifier>%value%</identifier>"
+Repository,<location><physicalLocation>%value%</physicalLocation></location>
+Language,"<language><languageTerm type=""text"">%value%</languageTerm></language>"
+Duration,<physicalDescription><extent>%value%</extent></physicalDescription>
 Rights,"<accessCondition type=""use and reproduction"">%value%</accessCondition>"
-Type,"<genre authority=""lcsh"">photographs</genre>"
-null0,<typeOfResource>still image</typeOfResource>
-null1,"<identifier type='uuid'/>"
-null2,<extension><CONTENTdmData></CONTENTdmData></extension>
+ਹੱਕ,"<accessCondition lang=""pan"" script=""Guru"" type=""use and reproduction"">%value%</accessCondition>"
+Level1,"<extension><level_1 type=""SFU custom metadata for the Komagata Maru Continuing the Journal Collection"">%value%</level_1></extension>"
+Level2,"<extension><level_2 type=""SFU custom metadata for the Komagata Maru Continuing the Journal Collection"">%value%</level_2></extension>"
+Level3,"<extension><level_3 type=""SFU custom metadata for the Komagata Maru Continuing the Journal Collection"">%value%</level_3></extension>"
+"null1","<extension><CONTENTdmData></CONTENTdmData></extension>",
+"null2","<identifier type='uuid'/>"
 ```
 
 ## Configuring MIK
@@ -51,85 +148,85 @@ Sample .ini file:
 
 ```
 [CONFIG]
-config_id = icohc
-last_updated_on = "2016-04-12"
+config_id = km jp2
+last_updated_on = "2016-04-16"
 last_update_by = "mj"
 
 [FETCHER]
 class = Cdm
 ; The alias of the CONTENTdm collection.
-alias = icohc
+alias = km
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
-temp_directory = "m:\production_loads\icohc_temp"
+temp_directory = "m:\production_loads\km_2_jp2_mods\temp"
 ; 'record_key' should always be 'pointer' for CONTENTdm fetchers.
 record_key = pointer
 
 [METADATA_PARSER]
 class = mods\CdmToMods
-alias = icohc
+alias = km
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
-; Path to the csv file that contains the CONTENTdm to MODS mappings.
-mapping_csv_path = 'icohc_mappings.csv'
-; Include the migrated from uri into your generated metadata (e.g., MODS)
+mapping_csv_path = 'extras/sfu/mappings_files/km_2_mappings.csv'
 include_migrated_from_uri = TRUE
 
 [FILE_GETTER]
 class = CdmSingleFile
-alias = icohc
+alias = km
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 utils_url = "http://content.lib.sfu.ca/utils/"
-temp_directory = "m:\production_loads\icohc_temp"
-input_directories = false
+temp_directory = "m:\production_loads\km_2_jp2_mods\temp"
+; input_directories[] = 
 
 [WRITER]
 class = CdmSingleFile
-alias = icohc
+alias = km
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
-output_directory = "m:\production_loads\icohc_output"
+output_directory = "m:\production_loads\km_2_jp2_mods"
 ; Leave blank for Cdm single file objects (the MIK writer assigns the filename).
 metadata_filename =
-; postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/validate_mods.php"
-; postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/object_timer.php"
 datastreams[] = MODS
+; datastreams[] = OBJ
 
 [MANIPULATORS]
+; fetchermanipulators[] = "RandomSet|10"
+fetchermanipulators[] = "CdmNoParent"
+fetchermanipulators[] = "CdmSingleFileByExtension|jp2"
+; fetchermanipulators[] = "SpecificSet|mikconfigs\km_2_video.pointers"
 metadatamanipulators[] = "FilterModsTopic|subject"
-fetchermanipulators[] = "SpecificSet|icohcset.txt"
 metadatamanipulators[] = "AddUuidToMods"
+metadatamanipulators[] = "AddContentdmData"
 
 [LOGGING]
 ; Full path to log file for general mik log file.
-path_to_log = "m:\production_loads\icohc_output/mik.log"
+path_to_log = "m:\production_loads\km_2_jp2_mods\mik.log"
 ; Full path to log file for manipulators.
-path_to_manipulator_log = "m:\production_loads\icohc_output/manipulator.log"
+path_to_manipulator_log = "m:\production_loads\km_2_jp2_mods\manipulator.log"
 ```
 
 ### Useful manipulators
 
 #### Fetcher manipulators
 
-* CdmByDmDate
-* CdmNoParent
-* CdmCompound
-* CdmSingleFileByExtension
-* RandomSet
-* SpecificSet
+* [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
+* [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
+* [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
+* [CdmByDmDate](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmByDmDate)
+* [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
+* [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 
 #### Filegetter manipulators
 
-* CdmSingleFile
+* [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
 
 #### Metadata manipulators
 
-* NormalizeDate
-* AddContentdmData
-* InsertXmlFromTemplate
-* NormalizeDate
-* SimpleReplace
-* SplitRepeatedValues
+* [NormalizeDate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
+* [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
+* [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
+* [SimpleReplace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
+* [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues)
 
 ### Useful post-write hooks
 
-* generate_fits.php
+* [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
 
 ## Ingesting into Islandora
