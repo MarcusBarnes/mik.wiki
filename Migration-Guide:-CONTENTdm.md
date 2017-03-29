@@ -26,6 +26,9 @@ You will need to run one mik job per content type (image, video, compound, book,
 
 ### Understanding the source CONTENTdm collection
 
+CONTENTdm uses the terms "alias" and "pointer". In the URL `http://content.lib.sfu.ca/cdm/ref/collection/km_2/id/12895`,...
+
+
 The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) lets you:
 
 1.  get a list of the pointers for all the objects in a collection.
