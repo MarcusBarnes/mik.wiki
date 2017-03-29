@@ -2,6 +2,11 @@
 
 CONTENTdm only stores web files, but you can add masters to Islandora ingest packages.
 
+See:
+
+* https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files
+* https://github.com/mjordan/islandora_migrate_cdm_collections
+
 ## Workflow
 
 Configure, test (random set, specific set, etc.), reconfigure, retest.
@@ -12,11 +17,15 @@ You will need to run one mik job per content type (image, video, compound, book,
 
 The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) lets you:
 
-
 1.  get a list of the pointers for all the objects in a collection.
 2.  get a list of the file types (extensions) for simple CONTENTdm objects or the document type for compound objects in a collection.
 3.  retrieve the .cpd (compound structure) files for all compound objects in a collection.
 4.  select a metadata field in a CONTENTdm collection and get a list of all unique values in that field.
+
+See:
+
+* https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators
+* https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames
 
 ## Mappings files
 
