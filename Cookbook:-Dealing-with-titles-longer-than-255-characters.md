@@ -14,3 +14,5 @@ To work around this, you can use a Twig template via the MIK [InsertXmlFromTempl
 {% endif %}
 ```
 The InsertXmlFromTemplate manipulator provides a Twig extension to truncate a string at the nearest word boundary, so you don't get half-words at the end of your title.
+
+[Cookbook table of contents](The-MIK-Cookbook)
