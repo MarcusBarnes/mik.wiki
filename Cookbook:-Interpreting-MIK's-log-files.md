@@ -1,4 +1,6 @@
-MIK writes out log files to record errors or warnings, and to document actions it takes while processing your content.
+MIK writes out log files to record errors or warnings, and to document actions it takes while processing your content. The log files contain information that will help you track down problems, and also contain information that will let you decide if the various components of MIK, particularly its metadata manipulators, are working the way you expect.
+
+MIK's log files are particularly useful when you are testing various configuration options, before you run MIK that one final time to generate your ingest packages for loading into Islandora. For example, the input_validators.log will point out missing or unexpected files in your input, a problem you will want to rectify before generating your packages for loading.
 
 ## mik.log
 
@@ -16,12 +18,12 @@ This is MIK's general log. All warnings and errors encountered by fetchers, file
 [2017-03-28 07:21:10] config.INFO: MIK Configuration {"last_update_by":"Mark Jordan"} []
 [2017-03-28 07:21:10] Info.INFO: MIK started running March 28, 2017, 7:21 am  [] []
 ```
-An entry is also written indicating when MIK stopped:
+An entry is also written at the end of the log file indicating when MIK stopped:
 
 ```
 [2017-03-28 07:21:14] Info.INFO: Completed in 0.06566778421402 minutes.  [] []
 ```
-This metadata about the MIK job is always written. The source of the metadata is the entries in the .ini file's `[CONFIG]` section. If you add additional entries there, they will be written to the mik.log.
+This metadata about the MIK job is always written to the mik.log. The source of the metadata is the entries in the .ini file's `[CONFIG]` section. If you add additional entries there, they will be written to the mik.log.
 
 If MIK encounters any errors or warnings, they are also written to this log. For example, here is a warning:
 
@@ -47,7 +49,7 @@ Like the mik.log, the problem_records.log contains some metadata about the MIK j
 [2017-03-28 07:21:10] ProblemRecords.INFO: Initializing log {"configuration":{"config_id":"issue_156_test","last_updated_on":"2017-03-22","last_update_by":"Mark Jordan"}} []
 ```
 
-More importantly, if any errors occur that block or interfere with the creation of an ingest package, the problem records log will contain entries documenting the record keys of the problematic objects:
+If any errors occur that block or interfere with the creation of an ingest package, the problem records log will contain entries documenting the record keys of the problematic objects:
 
 ```
 [2017-03-30 06:48:42] ProblemRecords.ERROR: image01 [] []
@@ -57,6 +59,8 @@ More importantly, if any errors occur that block or interfere with the creation 
 [2017-03-30 06:48:42] ProblemRecords.ERROR: image05 [] []
 ```
 Essentially, the problem_records.log just gives you the record keys of objects that MIK couldn't generate ingest packages for. Each entry in the problem_records.log should have a corresponding entry in mik.log (although mik.log may have entries that do not have a corresponding entry in problem_records.log).
+
+MIK includes a utility scrip, located at `extras/scripts/specificsetfromproblemrecords.php`, that will generate a list of record keys from the problem_records.log that can be used with the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator. This allows your reprocess objects that failed for some reason.
 
 ## input_validator.log
 
