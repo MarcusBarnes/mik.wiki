@@ -17,6 +17,7 @@
 * [Mapping values from multiple source metadata fields into one MODS element](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Map-values-from-multiple-source-metadata-fields-into-one-MODS-element)
 * [Viewing a CONTENTdm collection's metadata field nicknames](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames)
 * [Using XSLT 2.0 stylesheets in post write hooks](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Using-XSLT-2.0-stylesheets-in-post-write-hooks)
+* [Dealing with tiles longer than 255 characters](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Dealing-with-titles-longer-than-255-characters)
 
 ## Creating Islandora derivatives using MIK
 
