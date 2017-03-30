@@ -10,7 +10,9 @@ The path to this log is set in the `[LOGGING] path_to_log` .ini file option.
 
 ### Function
 
-This is MIK's general log. All warnings and errors encountered by fetchers, filegetters, metadata parsers, and writers are logged here. Each time MIK runs, it writes entries like the following to the log:
+This is MIK's general log. All warnings and errors encountered by fetchers, filegetters, metadata parsers, and writers are logged here.
+
+Each time MIK runs, it writes entries like the following to the log:
 
 ```
 [2017-03-28 07:21:10] config.INFO: MIK Configuration {"config_id":"issue_156_test"} []
@@ -34,6 +36,8 @@ If MIK encounters any errors or warnings, they are also written to this log. For
 Errors are generally more verbose, and can be somewhat difficult to read. In this example, MIK detected a problem with the metadata parser, and because the problem was a serious exception, it dumped everything the metadata parser knew about the object being processed (in other words, the malformed MODS XML), plus information about which PHP file threw the exception and which line number the exception occurred on:
 
 `[2017-03-30 06:48:42] ErrorException.ERROR: ErrorException {"message":"Trying to get property of non-object","code":{"xmlString":"<mods xmlns=\"http://www.loc.gov/mods/v3\" xmlns:mods=\"http://www.loc.gov/mods/v3\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><itleInfo><title>Small boats in Havana Harbour</title></titleInfo><name type=\"personal\"><namePart>Jordan, Mark</namePart><role><roleTerm type=\"text\">photographer</roleTerm></role></name><originInfo><dateCreated encoding=\"w3cdtf\" keyDate=\"yes\">2015-03-08</dateCreated></originInfo><subject><topic>Boats</topic></subject><subject><topic>water</topic></subject><identifier type=\"local\" displayLabel=\"Local identifier\">image01</identifier><note>Taken on vacation in Cuba.</note><genre authority=\"marcgt\">picture</genre><typeOfResource>still image</typeOfResource><physicalDescription><digitalOrigin>born digital</digitalOrigin></physicalDescription></mods>","xml":"[object] (DOMDocument: {})","childNodesElementSignatureStringArray":[]},"severity":8,"file":"/home/mark/Documents/hacking/mik/src/metadataparsers/mods/CsvToMods.php","line":176} []`
+
+This entry looks a bit overwhelming, especially when the log file contains a lot of them. Generally speaking, the bit of information just after the timestamp will contain the error message (in this example, `"message":"Trying to get property of non-object"`), and the text at the very end of the entry (`"file":"/home/mark/Documents/hacking/mik/src/metadataparsers/mods/CsvToMods.php","line":176`) will point out the file and line number where the error occurred.
 
 ## problem_records.log
 
