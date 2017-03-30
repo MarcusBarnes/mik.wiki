@@ -191,7 +191,7 @@ last_update_by = "mj"
 [FETCHER]
 class = Csv
 input_file = "mikconfigs/cartoons.csv"
-temp_directory = "m:\production_loads\cartoons_final\temp"
+temp_directory = "m:\test_loads\cartoons_final\temp"
 field_delimiter = ","
 record_key = "CartoonID"
 
@@ -202,28 +202,30 @@ mapping_csv_path = "extras/sfu/mappings_files/cartoons_mappings.csv"
 [FILE_GETTER]
 class = CsvSingleFile
 input_directory = "m:\input\cartoons"
-temp_directory = "m:\production_loads\cartoons_final\temp"
+temp_directory = "m:\test_loads\cartoons_final\temp"
 file_name_field = File
 
 [WRITER]
 class = CsvSingleFile
-output_directory = "m:\production_loads\cartoons_final"
+output_directory = "m:\test_loads\cartoons_final"
 preserve_content_filenames = true
 ; During testing, we're just interested in MODS
-; datastreams[] = "MODS"
+datastreams[] = "MODS"
 
 [MANIPULATORS]
 ; fetchermanipulators[] = "RandomSet|50"
+; fetchermanipulators[] = "SpecificSet|cartoons_set.txt"
+metadatamanipulators[] = "InsertXmlFromTemplate|null3|mikconfigs/cartoons_long_titles_twig_nottitle.xml"
 metadatamanipulators[] = "SplitRepeatedValues|Subjects|/subject/topic|;"
 metadatamanipulators[] = 'SplitRepeatedValues|Subjects_TGM1|/subject[@authority="lctgm"]/topic|;'
 metadatamanipulators[] = 'SplitRepeatedValues|Subjects_LCSH|/subject[@authority="lcsh"]/topic|;'
 metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddCsvData"
-metadatamanipulators[] = "InsertXmlFromTemplate|null7|twigtemplates/longtitles.xml"
+metadatamanipulators[] = "SimpleReplace|/\x{FFFD}/u|"
 
 [LOGGING]
-path_to_log = "m:\production_loads\cartoons_final\mik.log"
-path_to_manipulator_log = "m:\production_loads\cartoons_final\manipulator.log"
+path_to_log = "m:\test_loads\cartoons_final\mik.log"
+path_to_manipulator_log = "m:\test_loads\cartoons_final\manipulator.log"
 ```
 
 Because we had a relatively large number of input objects, and because we wanted to make sure that our mappings and metadata manipulator configurations resulted in valid MODS XML files, we ran MIK a number of times configured so that it only generated the MODS for each object and did not copy the corresponding TIFF into the output directory. We did this by specifying `datastreams[] = "MODS"` in the `[WRITER]` section of the MIK configuration file, as illustrated above. Each time we generated the MODS files, we validated them to make sure that everything was working as expected and also opened a random sample of them in a text editor to do a visual inspection. During some of our test runs, we also generated smaller sets of test MODS XML files by uncommenting the `fetchermanipulators[] = "RandomSet|50"` option in the `[MANIPULATORS]` section, before generating all 11,000 files.
