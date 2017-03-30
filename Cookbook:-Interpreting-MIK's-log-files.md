@@ -58,7 +58,7 @@ If any errors occur that block or interfere with the creation of an ingest packa
 [2017-03-30 06:48:42] ProblemRecords.ERROR: image04 [] []
 [2017-03-30 06:48:42] ProblemRecords.ERROR: image05 [] []
 ```
-Essentially, the problem_records.log just gives you the record keys of objects that MIK couldn't generate ingest packages for. Each entry in the problem_records.log should have a corresponding entry in mik.log (although mik.log may have entries that do not have a corresponding entry in problem_records.log).
+Essentially, the problem_records.log just gives you the record keys of objects that MIK couldn't generate ingest packages for, without the static that detailed error messages generates. Each entry in the problem_records.log should have a corresponding entry in mik.log (although mik.log may have entries that do not have a corresponding entry in problem_records.log), so you can get the detail there if needed.
 
 MIK includes a utility scrip, located at `extras/scripts/specificsetfromproblemrecords.php`, that will generate a list of record keys from the problem_records.log that can be used with the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator. This allows your reprocess objects after you fix the errors identified in mik.log.
 
