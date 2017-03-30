@@ -157,25 +157,25 @@ We assembled all of the master TIFFs in a single directory, which we identified 
 
 The first step in configuring MIK was to create a mappings file. Our mappings file looked like this:
 
-```csv
-Cartoonist,"<name type=""personal""><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">creator</roleTerm></role><role><roleTerm type=""code"" authority=""marcrelator"">cre</roleTerm></role></name>"
-PublicationInfo,"<originInfo><publisher>%value%</publisher></originInfo>"
-Date,"<originInfo><dateIssued encoding=""w3cdtf"" keyDate=""yes"">%value%</dateIssued></originInfo>"
-Subjects,"<subject><topic>%value%</topic></subject>"
-"Subjects_LCSH","<subject authority=""lcsh""><topic>%value%</topic></subject>"
-"Subjects_TGM1","<subject authority=""lctgm""><topic>%value%</topic></subject>"
-PhysicalDescription,"<physicalDescription><extent>%value%</extent></physicalDescription>"
-CartoonKey,"<identifier type=""local"" displayLabel=""Cartoon key"">%value%</identifier>"
-MsCCode,"<identifier type=""local"" displayLabel=""SFU MsCCode"">%value%</identifier>"
-CartoonID,"<identifier type=""uri"" displayLabel=""Migrated from"" invalid=""yes"">http://edocs.lib.sfu.ca/cgi-bin/Cartoons?CartoonID=%value%</identifier>"
-DisplayNotes, "<note>%value%</note>"
-null0,"<genre authority=""gmgpc"">Editorial cartoons</genre>"
-null2,"<typeOfResource>still image</typeOfResource>"
-null4,<identifier type="uuid"/>
+```
+Cartoonist,<name type='personal'><namePart>%value%</namePart><role><roleTerm type='text' authority='marcrelator'>creator</roleTerm></role><role><roleTerm type='code' authority='marcrelator'>cre</roleTerm></role></name>
+null3,null3
+PublicationInfo,<originInfo><publisher>%value%</publisher></originInfo>
+Date,<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>
+Subjects,<subject><topic>%value%</topic></subject>
+Subjects_LCSH,<subject authority='lcsh'><topic>%value%</topic></subject>
+Subjects_TGM1,<subject authority='lctgm'><topic>%value%</topic></subject>
+PhysicalDescription,<physicalDescription><extent>%value%</extent></physicalDescription>
+CartoonKey,<identifier type='local' displayLabel='Cartoon key'>%value%</identifier>
+MsCCode,<identifier type='local' displayLabel='SFU MsCCode'>%value%</identifier>
+CartoonID,<identifier type='uri' displayLabel='Migrated from' invalid='yes'>http://edocs.lib.sfu.ca/cgi-bin/Cartoons?CartoonID=%value%</identifier>
+CartoonText,<note type='text'>%value%</note>
+DisplayNotes,<note>%value%</note>
+null0,<genre authority='gmgpc'>Editorial cartoons</genre>
+null2,<typeOfResource>still image</typeOfResource>
+null4,<identifier type='uuid'/>
 null5,<extension><CSVData></CSVData></extension>
-null6, "<language><languageTerm type=""text"">English</languageTerm><languageTerm type = ""code"" authority=""iso639-2b"">eng</languageTerm></language>"
-# This null mapping is for the InsertXmlFromTemplate metadata manipulator.
-null7,null7
+null6,<language><languageTerm type='text'>English</languageTerm><languageTerm type='code' authority='iso639-2b'>eng</languageTerm></language>
 ```
 
 Once we had our mappings file, we then created our MIK .ini file, which looked like this:
