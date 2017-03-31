@@ -160,6 +160,18 @@ file_put_contents('/tmp/task1.txt', "Sample post-write hook script has finished\
 
 Developers at Louisiana State University Library have contributed a post-write hook script that uses the [Saxon](http://www.saxonica.com/html/documentation/about/whatis.html) XSLT processor to apply some XSLT 2.0 stylesheets to MODS XML files. They have provided a brief [overview](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.md). The [script itself](https://github.com/MarcusBarnes/mik/blob/master/extras/scripts/postwritehooks/apply_xslt_with_saxon.php) is fairly simple, but it applies a wide range of cleanup stylesheets to the MODS files.
 
+Post-write hook scripts can be difficult to troubleshoot, since they run as background processes and do not write to STDOUT or STDERR. Generally speaking, dumping variables to a file while troubleshooting is the best approach. You can also test as a standalone script by running it on the command line and passing it its three expected arguments, 1) a record key, 2) a serialized list of child record keys (or if there are no children, an empty string), and 3) the path to MIK's .ini file. For example, if your post-write hook script is called `pwhs.php`, you can run it as:
+
+```
+php pwhs.php image01 '' /my/mik.ini
+```
+
+The same script run using children record keys as its second argument is:
+
+```
+php pwhs.php image01 image12,image13,image14 /my/mik.ini
+```
+
 ## Writing shutdown scripts
 
 Shudtown scripts run after MIK has written all of the ingest packages. More information is available in the [overview](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks). Like post-write hook scripts, they do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
