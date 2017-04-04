@@ -91,6 +91,8 @@ mik/src
 ```
 As described below, making MIK work with new sources of data involves subclassing new fetchers, file getters, metadata parsers, writers, and manipulators.
 
+Post-write hook and shutdown scripts are not classes, so they do not live within the class tree. They can be located anywhere, since you refer to them explicitly in your .ini file.
+
 ## Configure before you code
 
 MIK is highly configurable. Before you write any code to extend MIK, determine if what you want to do can be accomplished via settings in your .ini file.
@@ -196,6 +198,11 @@ function delete_temp_files($temp_dir) {
         unlink($temp_file);
     }
 }
+```
+Like post-write hook scripts, shutdown scripts are run as background processes, so they can  can slso be difficult to troubleshoot. Shutdown scripts take only one parameter, the path to the .ini file. For example, if script is called `shutdown.php`, you can run it as:
+
+```
+php shutdown.php /my/mik.ini
 ```
 
 ## Writing fetchers, file getters, metadata parsers, and writers
@@ -324,7 +331,9 @@ datastream_ids[] = PDF
 
 ### Adding multiple toolchain components
 
-In most cases, you will only have to write one new component, as explained above. In others, you may need to write multiple new components. As an example, pretend that we want a toolchain that fetches from a source not addressed in MIK's current set of toolchains, and that generates content for ingestion into some other repository platform. To illustrate how this might be done, we provide sample components of a CSV to JSON toolchain that work with existing CSV toolchain components. The new components are:
+In most cases, you will only have to write one new component, as explained above. In others, you may need to write multiple new components. As an example, pretend that we want a toolchain that fetches from a source not addressed in MIK's current set of toolchains, and that generates content for ingestion into some other repository platform.
+
+To illustrate how this is done, we provide sample components of a CSV to JSON toolchain that work with existing CSV toolchain components. This toolchain does not produce Islandora ingest packages, it produces ingest packages for a hypothetical repository platform called Friday (Jason, get it?), which is like Islandora but uses JSON documents instead of MODS XML to store metadata. The new components are:
 
 * [src/metadataparsers/json/Json.php](https://github.com/MarcusBarnes/mik/blob/master/src/metadataparsers/json/Json.php)
 * [src/metadataparsers/json/CsvToJson.php](https://github.com/MarcusBarnes/mik/blob/master/src/metadataparsers/json/CsvToJson.php)
@@ -380,6 +389,8 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 ```
 
 ## Understanding MIK's log files
+
+While developing for MIK you will need to refer to the log files it writes out. This [cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Interpreting-MIK's-log-files) provides a detailed overview of the log files.
 
 ## Writing tests
 
