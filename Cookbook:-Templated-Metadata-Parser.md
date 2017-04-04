@@ -51,7 +51,33 @@ this metadata parser can generate MODS XML files like this:
 </mods>
 ```
 
-Twig [features](http://twig.sensiolabs.org/doc/templates.html) such as control structures, functions, and whitespace control are available within the templates.
+Twig [features](http://twig.sensiolabs.org/doc/templates.html) such as control structures, functions, and whitespace control are available within the templates. For example, the template below uses Twig's `if/elseif/else` control structure, its `length` filter, its `trim` and `slice` functions, and a test for an empty string (`elseif not Title|length`).
+
+```xml
+<?xml version="1.0"?>
+<mods xmlns="http://www.loc.gov/mods/v3" xmlns:mods="http://www.loc.gov/mods/v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+  <titleInfo>
+  {% if Title|length < 256 %}
+     <title>{{ Title|trim }}</title>
+  {% elseif not Title|length %}
+     <title>[no title]</title>
+  {% else %}
+     <title>{{ Title|slice(0,255) | trim }} [...]</title>
+  {% endif %}
+  </titleInfo>
+
+  <name type="personal">
+    <namePart>{{ Creator }}</namePart>
+    <role>
+      <roleTerm type="text">photographer</roleTerm>
+    </role>
+  </name>
+  <abstract>{{ Description }}</abstract>
+  <identifier type="local" displayLabel="Local identifier">{{ Identifier }}</identifier>
+  <typeOfResource>still image</typeOfResource>
+</mods>
+```
 
 Using this metadata parser requires a couple of specific settings in our .ini file:
 
