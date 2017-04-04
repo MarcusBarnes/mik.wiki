@@ -65,10 +65,13 @@ input_file = templated_metadata.csv
 temp_directory = /tmp/templated_temp
 record_key = Identifier
 
-; This is the only section of the .ini file that is specific to this metadata parser.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; This is the only section of the .ini file that is
+; specific to this metadata parser.
 [METADATA_PARSER]
 class = templated\Templated
 template = templated_mods_twig.xml
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 [FILE_GETTER]
 class = CsvSingleFile
