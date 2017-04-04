@@ -1,6 +1,6 @@
 The Templated metadata parser creates MODS or DC XML from a [Twig](http://twig.sensiolabs.org/) template. It differs from the [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) metadata manipulator used with the CSV and CONTENTdm toolchains in that it generates an entire MODS or DC XML file, whereas the InsertXmlFromTemplate metadata manipulator only generates a single top-level MODS element.
 
-The Templated metadata parser is a drop-in replacement for the CsvToMODS and CdmToMods metadata parsers, and can be used with any toolchains those two metadata parsers can be. It does not use a mappings file, but instead inserts CSV or CONTENTdm metadata values directly into the template. For example, using CSV input data like this:
+The Templated metadata parser is a drop-in replacement for the `mods\CsvToMods` and `mods\CdmToMods` metadata parsers, and can be used with any toolchains those two metadata parsers can be. It does not use a mappings file, but instead inserts CSV or CONTENTdm metadata values directly into the template. For example, using CSV input data like this:
 
 ```
 Identifier,File,Title,Creator,Description
