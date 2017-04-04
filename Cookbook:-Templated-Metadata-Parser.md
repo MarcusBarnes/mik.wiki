@@ -83,7 +83,7 @@ output_directory = /tmp/templated_output
 datastreams[] = MODS
 ```
 
-Metadata manipulators used by the `mods\CsvToMods` and `mods\CdmToMods` metadata parsers are not available to the `templated\Templated` metadata parser. The only metadata manipulator that is available is `SimpleReplaceTemplated`, which as the name suggests lets you perform simple search and replace operations on the generated XML. It is registered in the .ini file like this:
+Metadata manipulators used by the `mods\CsvToMods` and `mods\CdmToMods` metadata parsers are not available to the `templated\Templated` metadata parser. The only metadata manipulator that is available is [SimpleReplaceTemplated](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplaceTemplated), which as the name suggests lets you perform simple search and replace operations on the generated XML. It is registered in the .ini file like this:
 
 ```
 [MANIPULATORS]
