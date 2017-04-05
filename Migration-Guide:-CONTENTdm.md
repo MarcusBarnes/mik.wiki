@@ -2,16 +2,29 @@
 
 In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration.
 
+The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied to every source collection in your CONTENTdm instance. The more prep work you can do prior to the migration, the faster it will go. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date. Some things you can do to prepare for the migration include:
+
+* Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators to perform cleanup and normalization tasks during the migration. In either case, you will need to know how bad (or good) the metadata in your CONTENTdm instance is.
+* Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them.
+* As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them, in particular the JP2 and OCR derivatives.
+
+## Differences between CONTENTdm and Islandora
+
 There are a few significant differences between CONTENTdm and Islandora that you should take into account while planning your migration:
 
 CONTENTdm | Islandora | Impact for migration
 --- | --- | ---
-Uses a flat metadata structure in which local sites can easily create their own fields. | Stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream. | Significant, because you will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
-Only stores web files. | Can store any type of file. | Significant, because you will need to decide if you are going to store your master files in Islandora or not.
-An object in CONTENTdm can only be in one collection. | Objects in Islandora can be in many collections. | Not significant, since when you ingest an object into Islandora, you ingest it into a single collection. After an object has been ingested, you can use Islandora's management tools to share objects across collections.
-Provides a fixed set of content types. | Provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs. | Not significant, as all of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
-Supports hierarchical objects, including books. | Also supports hierarchical objects, but can't batch ingest them. | Significant, because all hierarchical objects will be flattened. Islandora currently lacks a standard tool for batch ingesting hierarchical compound objects. The [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module can only ingest flat compound objects.
-Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | Not significant. This decision need not be made in preparing to use MIK, but it may influence your CONTENTdm-to-MODS field mappings. If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-specific fields to include in your single Islandora site-wide advanced search form.
+Uses a flat metadata structure in which local sites can easily create their own fields. | Stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream. | Significant because you will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
+Only stores web files. | Can store any type of file. | Significant because you will need to decide if you are going to store your master files in Islandora or not.
+Supports hierarchical objects, including books. | Also supports hierarchical objects, but can't batch ingest them. | Significant because all hierarchical objects will be flattened. Islandora currently lacks a standard tool for batch ingesting hierarchical compound objects. The [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module can only ingest flat compound objects.
+
+They also differ in some ways that are not as significant during the migration itself, but that you should consider when planning the information architecture and user experience of your Islandora site:
+
+CONTENTdm | Islandora | Impact for information architecture/UX
+--- | --- | ---
+An object in CONTENTdm can only be in one collection. | Objects in Islandora can be in many collections. | When you ingest an object into Islandora, you ingest it into a single collection. After an object has been ingested, you can use Islandora's management tools to share objects across collections.
+Provides a fixed set of content types. | Provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs. | All of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
+Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | Having only one advanced search form may influence your CONTENTdm-to-MODS field mappings. If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-specific fields to include in your single Islandora site-wide advanced search form.
 
 See:
 
