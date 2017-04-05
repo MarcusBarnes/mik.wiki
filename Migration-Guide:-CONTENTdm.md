@@ -4,13 +4,13 @@ In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm t
 
 The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied to every source collection in your CONTENTdm instance. The more prep work you can do prior to the migration, the faster it will go. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date. Some things you can do to prepare for the migration include:
 
-* Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators to perform cleanup and normalization tasks during the migration. In either case, you will need to know how bad (or good) the metadata in your CONTENTdm instance is.
+* Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how bad (or good) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK's CONTENTdm toolchains can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
-* As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them, in particular the JP2 and OCR derivatives.
+* As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them, in particular the JP2 and OCR derivatives. You may also choose to migrate very large collections in subsets.
 
 ## Differences between CONTENTdm and Islandora
 
-There are a few significant differences between CONTENTdm and Islandora that you should take into account while planning your migration:
+There are a number of differences between CONTENTdm and Islandora that you should take into account while planning your migration. Some impact the migration directly, while others do not but may inform decisions that you need to make in preparation for the migration:
 
 CONTENTdm | Islandora | Impact for migration
 --- | --- | ---
@@ -18,7 +18,7 @@ Uses a flat metadata structure in which local sites can easily create their own 
 Only stores web files. | Can store any type of file. | Significant because you will need to decide if you are going to store your master files in Islandora or not.
 Supports hierarchical objects, including books. | Also supports hierarchical objects, but can't batch ingest them. | Significant because all hierarchical objects will be flattened. Islandora currently lacks a standard tool for batch ingesting hierarchical compound objects. The [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module can only ingest flat compound objects.
 
-They also differ in some ways that are not as significant during the migration itself, but that you should consider when planning the information architecture and user experience of your Islandora site:
+The two platforms also differ in some ways that are not as significant during the migration itself, but that you should consider when planning the information architecture and user experience of your Islandora site:
 
 CONTENTdm | Islandora | Impact for information architecture/UX
 --- | --- | ---
@@ -45,7 +45,9 @@ A third term that is used is "nickname". Nicknames are CONTENTdm's internal name
 
 ## Migration workflow
 
-MIK migrates single collections from CONTENTdm. This is consistent with Islandora since it ingests content into a single collection. This overall workflow means that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. MIK can also only migrate one content model at a time. So, for CONTENTdm collections that have still images, PDFs, books, etc., you will need to configure and run MIK once for each of those content models.
+MIK imposes two constraints that directly determine the number of jobs necessary to complete your migration. First, MIK migrates single collections from CONTENTdm. This is consistent with Islandora since it ingests content into a single collection. Second, MIK can also only migrate one content model at a time. So, for CONTENTdm collections that have still images, PDFs, books, etc., you will need to configure and run MIK once for each of those content models.
+
+These two workflow constraints mean that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. For CONTENTdm collections with multiple content models (some images, some videos, some audio), you will need to run MIK once for each type of content.
 
 The steps in migrating a collection using MIK are:
 
@@ -106,7 +108,7 @@ See:
 ```
 From this report we see that there are compound documents, JPEG2000s, MP4s, and monographs in this collection.
 
-CONTENTdm content type | Islandora Solution Pack
+CONTENTdm content type | Islandora Solution Pack / content model
 --- | ---
 JP2000 | Large Image Solution Pack
 Other image formats | Basic Image
@@ -164,6 +166,8 @@ MIK uses the human-readable labels in its mappings files, not the nicknames. How
 ### Step 2: Configure MIK
 
 #### Mappings files
+
+Note that for a given CONTENTdm collection, you can generally reuse the same mappings file across jobs required for specific content models.
 
 ```
 Title,"<titleInfo type=""translated"" lang=""eng""><title>%value%</title></titleInfo>"
