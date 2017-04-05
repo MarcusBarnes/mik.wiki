@@ -261,35 +261,36 @@ include_migrated_from_uri = TRUE
 [FILE_GETTER]
 class = CdmSingleFile
 alias = km
+input_directories[] = "t:\filestore\km\tiffs"
+; input_directories[] = 
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 utils_url = "http://content.lib.sfu.ca/utils/"
 temp_directory = "m:\production_loads\km_2_jp2_mods\temp"
-; input_directories[] = 
 
 [WRITER]
 class = CdmSingleFile
 alias = km
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
-output_directory = "m:\production_loads\km_2_jp2_mods"
+output_directory = "m:\production_loads\km_jp2_mods"
 ; Leave blank for Cdm single file objects (the MIK writer assigns the filename).
 metadata_filename =
 datastreams[] = MODS
-; datastreams[] = OBJ
+datastreams[] = OBJ
 
 [MANIPULATORS]
 ; fetchermanipulators[] = "RandomSet|10"
+; fetchermanipulators[] = "SpecificSet|kn_jp2_test.pointers"
 fetchermanipulators[] = "CdmNoParent"
 fetchermanipulators[] = "CdmSingleFileByExtension|jp2"
-; fetchermanipulators[] = "SpecificSet|mikconfigs\km_2_video.pointers"
-metadatamanipulators[] = "FilterModsTopic|subject"
+metadatamanipulators[] = "SplitRepeatedValues|Subject|/subject/topic|;"
 metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddContentdmData"
 
 [LOGGING]
 ; Full path to log file for general mik log file.
-path_to_log = "m:\production_loads\km_2_jp2_mods\mik.log"
+path_to_log = "m:\production_loads\km_jp2_mods\mik.log"
 ; Full path to log file for manipulators.
-path_to_manipulator_log = "m:\production_loads\km_2_jp2_mods\manipulator.log"
+path_to_manipulator_log = "m:\production_loads\km_jp2_mods\manipulator.log"
 ```
 
 ### Useful manipulators
