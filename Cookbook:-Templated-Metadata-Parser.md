@@ -137,4 +137,26 @@ metadatamanipulators[] = "SimpleReplaceTemplated|/Island/|Peninsula"
 path_to_manipulator_log = /tmp/templated_output/manipulator.log
 ```
 
+If you want to write a custom metadata manipulator that uses PHP's DOM interface to modify the XML,  SimpleReplaceTemplated can be used as a model. Your manipulator's `->manipulate()` method would look this this:
+
+```php
+    /**
+     * @param string $input An XML file to be manipulated.
+     *
+     * @return string
+     *     Manipulated string
+     */
+     public function manipulate($input)
+     {
+         // Manipulate the XML using DOM here.
+     }
+```
+
+Put your manipulator class file in `src/metadatamanipulators`, run `composer dump-autoload`, and register the manipulator in your .ini file:
+
+```
+[MANIPULATORS]
+metadatamanipulators[] = "MyCustomMetadataManipulator"
+```
+
 [Cookbook table of contents](The-MIK-Cookbook)
