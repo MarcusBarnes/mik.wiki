@@ -137,7 +137,7 @@ metadatamanipulators[] = "SimpleReplaceTemplated|/Island/|Peninsula"
 path_to_manipulator_log = /tmp/templated_output/manipulator.log
 ```
 
-If you want to write a custom metadata manipulator that uses PHP's DOM interface to modify the XML,  SimpleReplaceTemplated can be used as a model. Your manipulator's `->manipulate()` method would look this this:
+If you want to write a custom metadata manipulator that uses PHP's DOM interface (or SimpleXML, or XSLT) to modify the XML,  SimpleReplaceTemplated can be used as a model. Your manipulator's `->manipulate()` method would look this this:
 
 ```php
     /**
