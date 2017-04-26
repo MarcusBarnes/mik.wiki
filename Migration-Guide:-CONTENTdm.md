@@ -267,7 +267,12 @@ Compound PDF | PDF Solution Pack | CdmPhpDocuments | CdmPhpDocuments
 
 Note that some CONTENTdm toolchains allow you to the files retrieved from CONTENTdm with master files stored outside of CONTENTdm and add them to your Islandora objects as OBJ datastreams. [Possible filegetter manipulators to mention here???] Also, in some cases you can [generate OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files).
 
-[Also, mention The [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator here.]
+[Also, mention the following fetcher manipulators here:
+
+* [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
+* [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
+* [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
+* [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 
 Sample .ini file:
 
@@ -336,16 +341,14 @@ path_to_manipulator_log = "m:\production_loads\km_jp2_mods\manipulator.log"
 
 * [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
 * [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
-* [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
-* [CdmByDmDate](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmByDmDate)
-* [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
-* [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 
 Validate MODS frequently.
 
 ### Steps 4 and 5: Reconfigure and retest
 
 Iterative process. Metadata is hardest part (`datastreams[] = MODS`).
+
+https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Verifying-that-your-Islandora-ingest-packages-contain-all-expected-files
 
 ### Step 6: Performing the migration with MIK
 
