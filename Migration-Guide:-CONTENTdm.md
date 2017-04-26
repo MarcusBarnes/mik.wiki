@@ -28,7 +28,6 @@ Provides advanced search forms at both the site and collection level. | Provides
 
 See:
 
-* https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files
 * https://github.com/mjordan/islandora_migrate_cdm_collections
 
 ## Some CONTENTdm terminology used within MIK
@@ -268,6 +267,10 @@ Newspapers | Newspaper Solution Pack | CdmNewspapers | CdmNewspapers
 Compound (Document) | Compound Solution Pack | CdmCompound | CdmCompound
 Compound PDF | PDF Solution Pack | CdmPhpDocuments | CdmPhpDocuments
 
+Note that some CONTENTdm toolchains allow you to the files retrieved from CONTENTdm with master files stored outside of CONTENTdm and add them to your Islandora objects as OBJ datastreams. [Possible filegetter manipulators to mention here???] Also, in some cases you can [generate OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files).
+
+[Also, mention The [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile) filegetter manipulator here.]
+
 Sample .ini file:
 
 ```
@@ -326,13 +329,6 @@ path_to_log = "m:\production_loads\km_jp2_mods\mik.log"
 ; Full path to log file for manipulators.
 path_to_manipulator_log = "m:\production_loads\km_jp2_mods\manipulator.log"
 ```
-
-### Useful manipulators
-
-#### Filegetter manipulators
-
-* [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
-
 
 ### Useful post-write hooks
 
