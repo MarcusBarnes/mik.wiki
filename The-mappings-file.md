@@ -103,6 +103,8 @@ The markup created by mapping from null source elements cannot contain the speci
 
 The mappings illustrated here relate the value of a single source metadata field to a single top-level MODS snippet. In this sense they are one-to-one mappings. More complex mappings, that take the values of multiple source fields and map them to a MODS structure, are also possible via a special metadata manipulator which uses a template to generate MODS structures. These templates have access to all of the source metadata for an object, and can include internal logic. If you need more than  one-to-one mappings, check out the documentation on the [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) metadata manuipulator.
 
+If your needs are more complex than those that can be handled by MIK's mappings files, you may want to consider using the [Templated](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Templated-Metadata-Parser) metadata parser, which works with CONTENTdm and CSV toolchains.
+
 ### Comments in mappings files
 
 MIK ignores any row in a mappings file that starts with a hash mark (`#`). For example, in the following mappings file:
