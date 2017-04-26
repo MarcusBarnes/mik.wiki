@@ -97,7 +97,13 @@ null3,<identifier type="uuid"/>
 ```
 The first two rows in the mappings file will add the `<accessCondition>` and `<note type="additional physical form">` elements to the MODS file included in each ingest package. Some metadata manipulators use the null mappings to define a template used in adding dynamically generated values (like [UUIDs](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddUuidToMods)) to MODS documents; the third row in the example above illustrates this.
 
-The markup created by mapping from null source elements cannot contain the special `%value` placeholder used in other mappings - the markup is the same for every XML file. If you want to modify the markup based on some property of the object being created, you will need to use a metadata manipulator.
+The markup created by mapping from null source elements cannot contain the special `%value%` placeholder used in other mappings - the markup is the same for every XML file. If you want to modify the markup based on some property of the object being created, you will need to use a metadata manipulator.
+
+Another way to use null mappings is to *replace* source metadata fields. For example, even though each of your source metadata records may have a field corresponding to the MODS `<accessCondition>` snippet, you may want to not populate `<accessCondition>` with the object-level values using `%value%` placeholder. Instead, you may choose to populate every objects's MODS record with the same (new, improved, consistent) value. Doing this works the same way it does for other null mappings:
+
+```
+null0,<accessCondition>This resource is in the Public Domain.</accessCondition>
+```
 
 ### Complex mappings
 
