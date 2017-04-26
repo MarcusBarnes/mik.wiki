@@ -137,7 +137,7 @@ Newspapers | Newspaper Solution Pack
 Compound (Document) | Compound Solution Pack
 Compound PDF | PDF Solution Pack
 
-CONTENTdm's "reports" feature provides a summary of how many [...], but you can also use the CONTENTdm Collection Inspector to generate an object-level list of which content types are in use. From this list, you can then determine which Islandora content models you will need to enable. For example, to generate a list of content types used in a collection with the alias 'km' and save the list to a file named 'km_types.txt', you would run the following command:
+CONTENTdm provides a summary of content types under each collection's `Admin > Reports > Item types` menu, but you can also use the CONTENTdm Collection Inspector to generate an object-level list of which content types are in use. From this list, you can then determine which Islandora content models you will need to enable. For example, to generate a list of content types used in a collection with the alias 'km' and save the list to a file named 'km_types.txt', you would run the following command:
 
 `php cdminspect --inspect=object_type --alias=km --output_file=km_types.txt`
 
