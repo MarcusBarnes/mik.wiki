@@ -56,7 +56,7 @@ The steps in migrating a collection using MIK are:
 
 Even though you will need to configure, test and run MIK for each content model in a CONTENTdm collection, you can reuse much of the configuration across content models.
 
-Note that MIK only migrates objects within collections. It doesn't create collection objects in Islandora. To migrate objects into an Islandora collection, the target collection object must already exist. If you have a small number of collections to migrate, creating each one manually is not onerous, but if you have a very large number of CONTENTdm collections, you may want to check out the [Islandora CONTENTdm Collection Migrator](* https://github.com/mjordan/islandora_migrate_cdm_collections) module.
+Note that MIK only migrates objects within collections. It doesn't create collection objects in Islandora. To migrate objects into an Islandora collection, the target collection object must already exist. If you have a small number of collections to migrate, creating each one manually is not onerous, but if you have a very large number of CONTENTdm collections, you may want to check out the [Islandora CONTENTdm Collection Migrator](https://github.com/mjordan/islandora_migrate_cdm_collections) module.
 
 ### Step 1: Analyzing the source CONTENTdm collection
 
