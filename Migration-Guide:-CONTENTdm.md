@@ -4,26 +4,26 @@ In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm t
 
 The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied to every source collection in your CONTENTdm instance. The more prep work you can do prior to the migration, the faster it will go. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date. Some things you can do to prepare for the migration include:
 
-* Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how bad (or good) the metadata in your CONTENTdm instance is.
+* Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK's CONTENTdm toolchains can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
 * As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them, in particular the JP2 and OCR derivatives. You may also choose to migrate very large collections in subsets.
 
 ## Differences between CONTENTdm and Islandora
 
-There are a number of differences between CONTENTdm and Islandora that you should take into account while planning your migration. Some impact the migration directly, while others do not but may inform decisions that you need to make in preparation for the migration:
+There are a number of differences between CONTENTdm and Islandora that you should take into account while planning your migration. Some impact the migration directly; others do not, but may inform decisions that you need to make in preparation for the migration:
 
 CONTENTdm | Islandora | Impact for migration
 --- | --- | ---
 Uses a flat metadata structure in which local sites can easily create their own fields. | Stores metadata in MODS XML, although it can be configured to store discovery metadata in any datastream. | Significant because you will need to determine how to handle fields from CONTENTdm that do not map cleanly to standard MODS elements.
-Only stores web files. | Can store any type of file. | Significant because you will need to decide if you are going to store your master files in Islandora or not.
-Supports hierarchical objects, including books. | Also supports hierarchical objects, but can't batch ingest them. | Significant because all hierarchical objects will be flattened. Islandora currently lacks a standard tool for batch ingesting hierarchical compound objects. The [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module can only ingest flat compound objects.
+Only stores files intended for consumption by end users. | Can store all files associated with an object. | Significant because you will need to decide if you are going to store your master files in Islandora or not.
+Supports hierarchical objects, including books. | Also supports hierarchical objects, but (currently) can't batch ingest them. | Significant because all hierarchical objects will be flattened by MIK. Islandora currently lacks a standard tool for batch ingesting hierarchical compound objects. The [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module can only ingest flat compound objects.
 
 The two platforms also differ in some ways that are not as significant during the migration itself, but that you should consider when planning the information architecture and user experience of your Islandora site:
 
 CONTENTdm | Islandora | Impact for information architecture/UX
 --- | --- | ---
 An object in CONTENTdm can only be in one collection. | Objects in Islandora can be in many collections. | When you ingest an object into Islandora, you ingest it into a single collection. After an object has been ingested, you can use Islandora's management tools to share objects across collections.
-Provides a fixed set of content types. | Provides a fixed set of "content models", but it is possible to create new ones via custom Solution Packs. | All of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
+Provides a fixed set of content types. | Provides a standard set of "content models", but it is possible to create new ones via custom Solution Packs. | All of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
 Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | Having only one advanced search form may influence your CONTENTdm-to-MODS field mappings. If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-specific fields to include in your single Islandora site-wide advanced search form.
 
 See:
@@ -45,7 +45,7 @@ A third term that is used is "nickname". Nicknames are CONTENTdm's internal name
 
 ## Migration workflow
 
-MIK imposes two constraints that directly determine the number of jobs necessary to complete your migration. First, MIK migrates single collections from CONTENTdm. This is consistent with Islandora since it ingests content into a single collection. Second, MIK can also only migrate one content model at a time. So, for CONTENTdm collections that have still images, PDFs, books, etc., you will need to configure and run MIK once for each of those content models.
+MIK imposes two constraints that directly determine the number of jobs necessary to complete your migration. First, MIK migrates single collections from CONTENTdm. This is consistent with Islandora since it ingests content into a single collection. Second, MIK can also only migrate one content model at a time. So, for CONTENTdm collections that contain objects that are still images, PDFs, books, etc., you will need to configure and run MIK once for each of those content models.
 
 These two workflow constraints mean that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. For CONTENTdm collections with multiple content models (some images, some videos, some audio), you will need to run MIK once for each type of content.
 
@@ -63,61 +63,18 @@ Even though you will need to configure, test and run MIK for each content model 
 
 ### Step 1: Analyzing the source CONTENTdm collection
 
-There are two aspects of every CONTENTdm collection you need to collect information on in preparation for using MIK: 1) how objects in the collection fit into Islandora content models, and 2) how the metadata for the collection's objects should map to MODS. The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a tool that can help you with both of these questions. It lets you query a CONTENTdm collection to get information that will assist in configuring MIK. For example, it will let you determine what content types are in your CONTENTmd collection, and it will let you view the collection's metadata "nicknames".
+In preparation for migrating each CONTENTdm collection using MIK, you need to assemble the following information:
 
-See:
+1. how the metadata for the collection's objects should map to MODS, and
+1. how objects in the collection fit into Islandora content models
 
-* https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators
-* https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames
-
-#### Determining what content types are in your CONTENTmd collection
-
-`php cdminspect --inspect=object_type --alias=km --output_file=km_types.txt`
-
-```
-# cdminspect output for the '/km' collection.
-15693,compound,Document
-15720,compound,Document
-15740,compound,Document
-15840,compound,Document
-15843,compound,Document
-15846,compound,Document
-15847,simple,jp2
-15848,simple,jp2
-15849,simple,jp2
-15850,simple,pdf
-15851,simple,jp2
-15852,simple,pdf
-15856,compound,Document
-15859,compound,Document
-15864,compound,Document
-15866,compound,Document
-15875,compound,Document
-15876,simple,mp4
-16030,simple,mp4
-16031,simple,pdf
-9213,compound,Monograph
-513,simple,jp2
-514,simple,jp2
-515,simple,jp2
-516,simple,jp2
-517,simple,jp2
-518,simple,jp2
-519,simple,jp2
-520,simple,jp2
-```
-From this report we see that there are compound documents, JPEG2000s, MP4s, and monographs in this collection.
-
-CONTENTdm content type | Islandora Solution Pack / content model
---- | ---
-JP2000 | Large Image Solution Pack
-Other image formats | Basic Image
-Compound (Monograph) | Book Solution Pack
-Newspapers | Newspaper Solution Pack
-Compound (Document) | Compound Solution Pack
-Compound PDF | PDF Solution Pack
+The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a tool that can help you with both of these questions. It lets you query a CONTENTdm collection to get information that will assist in configuring MIK.
 
 #### Determining your CONTENTmd collection's field mappings
+
+In addition to determining which content types your CONTENTdm source objects have, you will need to decide how to map your source collection's metadata to MODS. The CONTENTdm Collection Inspector can help you with this. MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames.
+
+For example, running the following command will show you the field configuration for the collection with the alias 'km':
 
 `php cdminspect --inspect=nicknames --alias=km`
 
@@ -161,13 +118,75 @@ CONTENTdm file name => find
 
 Done.
 ```
-MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames.
+The MIK Cookbook provides two entries that will get you going with the CONTENTdm Collection Inspector:
+
+* [Viewing a CONTENTdm collection's metadata field nicknames](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Viewing-a-CONTENTdm-collection's-metadata-field-nicknames)
+* [Analyzing the values in a CONTENTdm collection's fields to prepare for using metadata manipulators](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators)
+
+#### Determining what content types are in your CONTENTmd collection
+
+As stated above, MIK can also only migrate one content model at a time. For CONTENTdm collections which contain objects of the same content type (all PDFs, or all books, for example), you will only need to configure and run a single MIK job. For CONTENTdm collections that contains objects of multiple content types e.g., (some images, some videos, some audio), you will need to configure and run one MIK job per content type, you will need to run MIK once for each type of content.
+
+In either case, you need to confirm exactly which content types your source objects have so you can map them to the corresponding Islandora content models. The following table illustrates the correspondences between CONTENTdm content types and Islandora content models:
+
+CONTENTdm content type | Islandora Solution Pack / content model
+--- | ---
+JP2000 | Large Image Solution Pack
+Other image formats | Basic Image
+Compound (Monograph) | Book Solution Pack
+Newspapers | Newspaper Solution Pack
+Compound (Document) | Compound Solution Pack
+Compound PDF | PDF Solution Pack
+
+CONTENTdm's "reports" feature provides a summary of how many [...], but you can also use the CONTENTdm Collection Inspector to generate an object-level list of which content types are in use. From this list, you can then determine which Islandora content models you will need to enable. For example, to generate a list of content types used in a collection with the alias 'km' and save the list to a file named 'km_types.txt', you would run the following command:
+
+`php cdminspect --inspect=object_type --alias=km --output_file=km_types.txt`
+
+The output will look something like this:
+
+```
+# cdminspect output for the '/km' collection.
+15693,compound,Document
+15720,compound,Document
+15740,compound,Document
+15840,compound,Document
+15843,compound,Document
+15846,compound,Document
+15847,simple,jp2
+15848,simple,jp2
+15849,simple,jp2
+15850,simple,pdf
+15851,simple,jp2
+15852,simple,pdf
+15856,compound,Document
+15859,compound,Document
+15864,compound,Document
+15866,compound,Document
+15875,compound,Document
+15876,simple,mp4
+16030,simple,mp4
+16031,simple,pdf
+9213,compound,Monograph
+513,simple,jp2
+514,simple,jp2
+515,simple,jp2
+516,simple,jp2
+517,simple,jp2
+518,simple,jp2
+519,simple,jp2
+520,simple,jp2
+```
+From this report we see that there are compound documents, JPEG2000s, MP4s, and monographs in this collection. The group of objects in the CONTENTdm source collection adhering to each of these content types will need to be migrated in a separate MIK job, configured according to the documentation for the [CONTENTdm Generic Compound](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-Generic-Compound), [CONTENTdm Single File](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-single-file-objects) (for the JP2000 and MP4 objects), and [CONTENTdm Books](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-books) (for the monographs).
 
 ### Step 2: Configure MIK
 
+Now that you know which fields your CONTENTdm source collection uses, and the content types of the objects in your source collection, you are ready to create an MIK configuration file. To do this, you will first need to create a mappings file.
+
+Again, it is important to remember that you may need to create more than one MIK configuration file per source collection, specifically, you will need one configuration file per target Islandora content model. However, you can generally reuse the same mappings file across jobs required for specific content models.
+
 #### Mappings files
 
-Note that for a given CONTENTdm collection, you can generally reuse the same mappings file across jobs required for specific content models.
+Mappings file for CONTENTdm migrations contain the human-readable source field label in the first column, and the top-level MODS XML snippet in the second column:
 
 ```
 Title,"<titleInfo type=""translated"" lang=""eng""><title>%value%</title></titleInfo>"
@@ -196,6 +215,17 @@ Level3,"<extension><level_3 type=""SFU custom metadata for the Komagata Maru Con
 "null1","<extension><CONTENTdmData></CONTENTdmData></extension>",
 "null2","<identifier type='uuid'/>"
 ```
+
+While creating your mappings file, you will likely want to get a sense of how consistent your source metadata is, since in some cases you may want to take advantage of two MIK features to improve your metadata during the migration:
+
+1. to replace object-level values in your source metadata with a single target value
+  * See the "null mappings" section of the [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) documentation.
+2. to apply one or more MIK metadata manipulators to your source data. Metadata manipulators you may find useful include:
+  * [NormalizeDate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
+  * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
+  * [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
+  * [SimpleReplace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
+  * [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues)
 
 The CONTENTdm Collection Inspector provides a way of getting a [list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection. For example, running
 
@@ -299,7 +329,16 @@ path_to_manipulator_log = "m:\production_loads\km_jp2_mods\manipulator.log"
 
 ### Useful manipulators
 
-#### Fetcher manipulators
+#### Filegetter manipulators
+
+* [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
+
+
+### Useful post-write hooks
+
+* [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
+
+### Step 3: Testing your configuration
 
 * [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
 * [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
@@ -308,25 +347,7 @@ path_to_manipulator_log = "m:\production_loads\km_jp2_mods\manipulator.log"
 * [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
 * [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 
-#### Filegetter manipulators
-
-* [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
-
-#### Metadata manipulators
-
-* [NormalizeDate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
-* [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
-* [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
-* [SimpleReplace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
-* [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues)
-
-### Useful post-write hooks
-
-* [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
-
-### Step 3: Testing your configuration
-
-Use RandomSet, SpecificSet, etc. Validate MODS frequently.
+Validate MODS frequently.
 
 ### Steps 4 and 5: Reconfigure and retest
 
