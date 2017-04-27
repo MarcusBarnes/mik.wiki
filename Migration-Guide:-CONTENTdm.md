@@ -6,7 +6,7 @@ The "Migration workflow" section below describes migrating a single collection. 
 
 * Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK's CONTENTdm toolchains can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
-* As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them. The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially. You may also choose to migrate very large collections in subsets.
+* As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them. The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially. You may also choose to migrate very large collections in subsets. Finally, you may also want to consider using MIK's [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML) post-write hook script to generate FITS XML to be added to objects as the TECHMD datastream.
 
 ## Differences between CONTENTdm and Islandora
 
@@ -334,10 +334,6 @@ Fetchers can be configured further by using one or more fetcher manipulators. Se
 * [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
 * [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 
-### Useful post-write hooks
-
-* [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
-
 ### Step 3: Testing your configuration
 
 Once you have your metadata mappings file and your .ini file, you are ready to run MIK. Mappings files in particular can be difficult to get right, but there are several strategies for testing your configuration before running MIK in "production" mode. These strategies include:
@@ -352,13 +348,11 @@ It is important to validate the MODS that MIK generates. You can do this using a
 
 ### Steps 4 and 5: Reconfigure and retest
 
-As suggested in step 3, you will likely need to test several variations of your configuration file before getting everything right. One trick is to use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator to rerun failed objects, whose pointers you can get from MIK's problem_records.log.
-
-Don't forget that you can temporarily comment out lines in your .ini file by using a semicolon (`;`) at the start of a line, as illustrated in the sample .ini file above. 
+As suggested in step 3, you will likely need to test several variations of your configuration file before getting everything right. Don't forget that you can temporarily comment out lines in your .ini file by using a semicolon (`;`) at the start of a line, as illustrated in the sample .ini file above.
 
 ### Step 6: Performing the migration with MIK
 
-MIK is fairly fault-tolerant and can run for hours (or even days) without crashing. It skips problematic objects, so even though it may run for along time, you can still end up with a small amount of output.
+MIK is fairly fault tolerant and can run for hours (or even days) without crashing. It skips problematic objects (and logs the problem), so even though it may run for along time, you can still end up with a small amount of output. You can use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator to rerun failed objects, whose pointers you can get from an earlier job's problem_records.log using the included `extras/scripts/specificsetfromproblemrecords.php` script.
 
 You can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator. To do this, get a list of all of the pointers from your source collection using the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) and break up the list into smaller subsets. Then use each of the subsets as input to the SpecificSet fetcher manipulator.
 
