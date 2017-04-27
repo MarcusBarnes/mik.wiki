@@ -250,6 +250,8 @@ Vancouver Public Library
 [blank]
 ```
 
+You may also want to consider using the [AddContentdmMetadata](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData) metadata manipulator and configuring your metadata parser to use the `include_migrated_from_uri = TRUE` option.
+
 #### Create your .ini file
 
 Get derivatives if you can, especially for newspapers.
@@ -363,3 +365,12 @@ Once MIK has finished running, your ingest packages are ready to load into your 
 We performed all of our batch ingests using the Drush interface to Islandora Batch, Book Batch, Newspaper Batch, and Compound Batch. MIK does not zip its output files, so if you want to ingest files using the web interface, you will need to do that step separately (although there is no reason someone couldn't write a [shutdown script](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks) that zipped up MIK's output).
 
 We also found that very large collections are best ingested in smaller batches. Both CONTENTdm and MIK prove to be reliable during long-running jobs, but ingesting into Islandora can be slow, especially if it is generating OCR. Separating your large collections into smaller batches does reduce the impact of an interupted job, however.
+
+## Summary
+
+This migration guide contains a lot of detail, but the most important things to remember about using MIK to generate Islandora ingest packages from CONTENTdm objects are:
+
+* Time spent analysing your source collections to determine what MIK toolchains is well worth it.
+* Time spent analysing your source colletions' metadata is also important. The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is your friend bot both these tasks.
+* Take the opportunity to use MIK's metadata manipulators to improve the quality and consistency of the metadata you will be importing into Islandora.
+* Testing your MIK configuration thoroughly before running your production job on a collection is very important. Using the SpecificSet and RandomSet fetcher manipulators can help speed up testing, as can [generating metadata only during testing](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files).
