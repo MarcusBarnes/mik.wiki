@@ -36,4 +36,4 @@ The input file should contain a list of CONTENTdm pointers, CSV row IDs, or what
 3649
 ```
 
-If you want to reprocess a set of objects that were identified in the mik.log as problematic, MIK provides a script (`extras/scripts/specificsetfromproblemrecords.php`) that will let you produce an input file for this fetcher manipulator from the mik.log.
+If you want to reprocess a set of objects that were identified in the problem log, MIK provides a script (`extras/scripts/specificsetfromproblemrecords.php`) that will let you produce an input file for this fetcher manipulator from the problem log.
