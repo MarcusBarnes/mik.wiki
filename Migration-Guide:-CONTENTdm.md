@@ -6,7 +6,7 @@ The "Migration workflow" section below describes migrating a single collection. 
 
 * Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK's CONTENTdm toolchains can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
-* As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them, in particular the JP2 and OCR derivatives. You may also choose to migrate very large collections in subsets.
+* As suggested above, migrating very large collections can take a long time. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them. The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially. You may also choose to migrate very large collections in subsets.
 
 ## Differences between CONTENTdm and Islandora
 
@@ -345,17 +345,14 @@ Once you have your metadata mappings file and your .ini file, you are ready to r
 * [Testing your MIK configuration](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values)
 * [Validating MIK's input files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files)
 * Testing your mappings file [without generating full output packages](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files).
-* Running MIK against either a [specific subset](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) of objects or with a [randomly selected]((https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)) set of objects.
+* Running MIK against either a [specific subset](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) of objects or with a [randomly selected](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) set of objects.
+* Testing to make sure MIK is generating [all of the output files you expect](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Verifying-that-your-Islandora-ingest-packages-contain-all-expected-files).
 
-It is important to validate the MODS that MIK generates. You can do this using a variety of tools, but MIK provides a [post-write hook script](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Having-MIK-validate-the-MODS.xml-files-it-creates). You can also use the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa)'s `-v` option to validate your MODS. 
-
-Validate MODS frequently.
+It is important to validate the MODS that MIK generates. You can do this using a variety of tools, but MIK provides a [post-write hook script](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Having-MIK-validate-the-MODS.xml-files-it-creates). You can also use the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa)'s `-v` option to validate your MODS.
 
 ### Steps 4 and 5: Reconfigure and retest
 
-Iterative process. Metadata is hardest part (`datastreams[] = MODS`).
-
-https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Verifying-that-your-Islandora-ingest-packages-contain-all-expected-files
+Test and repeat until happy. One trick is to use the SpecificSet fetcher manipulator to rerun failed objects, whose pointers you can get from MIK's problem_records.log.
 
 ### Step 6: Performing the migration with MIK
 
@@ -367,8 +364,3 @@ Once MIK has finished running, your ingest packages are ready to load into your 
 
 You can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator.
 
-## Tips and tricks
-
-* Use the SpecificSet fetcher manipulator to rerun failed objects, whose pointers you can get from MIK's problem_records.log.
-* Use the SimpleReplace metadata manipulator to replace misspellings and other errors in your metadata during migration.
-* The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially.
