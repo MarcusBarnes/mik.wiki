@@ -2,7 +2,7 @@
 
 In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration.
 
-The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied to every source collection in your CONTENTdm instance. The more prep work you can do prior to the migration, the faster it will go. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date. Some things you can do to prepare for the migration include:
+The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied separately to every source collection in your CONTENTdm instance. The more prep work you can do prior to the migration, the faster it will go. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date. Some things you can do to prepare for the migration include:
 
 * Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK's CONTENTdm toolchains can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
@@ -32,15 +32,15 @@ CONTENTdm uses the terms "alias" and "pointer" to refer to a collection's unique
 
 `http://content.lib.sfu.ca/cdm/ref/collection/km/id/12895`
 
-`km` is the collection alias and `12895` is the object's pointer. Because an object in CONTENTdm can only be in one collection, the combination of an alias and a pointer uniquely identifies an object.
+`km` is the collection alias and `12895` is the object's pointer. Because an object in CONTENTdm can only be in one collection, the combination of an alias and a pointer uniquely identifies a CONTENTdm object.
 
 "Alias" and to a lesser extent "pointer" are used within MIK configuration files and in some other places in the MIK documentation.
 
-A third term that is used is "nickname". Nicknames are CONTENTdm's internal names for metadata fields. They usually take the form of abbreviated versions of the labels the CONTENTdm administrator assigns to fields. Examples of a collection's field nicknames are shown below.
+A third term that is used is "nickname". Nicknames are CONTENTdm's internal names for metadata fields. They usually take the form of abbreviated versions of the labels the CONTENTdm administrator assigns to fields. Examples of a collection's field nicknames are shown in the "Determining your CONTENTmd collection's field mappings" section below.
 
 ## Migration workflow
 
-MIK imposes two constraints that directly determine the number of jobs necessary to complete your migration. First, MIK migrates single collections from CONTENTdm. This is consistent with Islandora since it ingests content into a single collection. Second, MIK can also only migrate one content model at a time. So, for CONTENTdm collections that contain objects that are still images, PDFs, books, etc., you will need to configure and run MIK once for each of those content models.
+MIK imposes two constraints that directly determine the number of jobs necessary to complete the migration from a CONTENTdm repository to Islandora. First, MIK migrates single collections from CONTENTdm. This is consistent with Islandora since Islandora ingests content into a single collection. Second, MIK can also only migrate one content model at a time. So, for CONTENTdm collections that contain objects of more than one type, you will need to configure and run MIK once for each of those content models.
 
 These two workflow constraints mean that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. For CONTENTdm collections with multiple content models (some images, some videos, some audio), you will need to run MIK once for each type of content.
 
@@ -56,20 +56,20 @@ The steps in migrating a collection using MIK are:
 
 Even though you will need to configure, test and run MIK for each content model in a CONTENTdm collection, you can reuse much of the configuration across content models.
 
-Note that MIK only migrates objects within collections. It doesn't create collection objects in Islandora. To migrate objects into an Islandora collection, the target collection object must already exist. If you have a small number of collections to migrate, creating each one manually is not onerous, but if you have a very large number of CONTENTdm collections, you may want to check out the [Islandora CONTENTdm Collection Migrator](https://github.com/mjordan/islandora_migrate_cdm_collections) module.
+Note that MIK only migrates objects contained within collections. It doesn't create collection objects in Islandora. To migrate objects into an Islandora collection, the target collection object must already exist. If you have a small number of collections to migrate, creating each one manually is not onerous, but if you have a very large number of CONTENTdm collections, you may want to check out the [Islandora CONTENTdm Collection Migrator](https://github.com/mjordan/islandora_migrate_cdm_collections) module.
 
 ### Step 1: Analyzing the source CONTENTdm collection
 
 In preparation for migrating each CONTENTdm collection using MIK, you need to assemble the following information:
 
 1. how the metadata for the collection's objects should map to MODS, and
-1. how objects in the collection fit into Islandora content models
+1. how objects in the collection adhere into Islandora content models
 
-The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a tool that can help you with both of these questions. It lets you query a CONTENTdm collection to get information that will assist in configuring MIK.
+The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a tool that can help you with both of these questions. It lets you query a CONTENTdm collection to get information that will assist in configuring MIK. Examples of how to use this tool are provided below.
 
 #### Determining your CONTENTmd collection's field mappings
 
-In addition to determining which content types your CONTENTdm source objects have, you will need to decide how to map your source collection's metadata to MODS. The CONTENTdm Collection Inspector can help you with this. MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames.
+The first step in migrating a collection is to decide how to map the collection's metadata to MODS. The CONTENTdm Collection Inspector can help you with this. MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames.
 
 For example, running the following command will show you the field configuration for the collection with the alias 'km':
 
@@ -122,9 +122,9 @@ The MIK Cookbook provides two entries that will get you going with the CONTENTdm
 
 #### Determining what content types are in your CONTENTmd collection
 
-As stated above, MIK can also only migrate one content model at a time. For CONTENTdm collections which contain objects of the same content type (all PDFs, or all books, for example), you will only need to configure and run a single MIK job. For CONTENTdm collections that contains objects of multiple content types e.g., (some images, some videos, some audio), you will need to configure and run one MIK job per content type, you will need to run MIK once for each type of content.
+As stated above, MIK can also only migrate one content model at a time. For CONTENTdm collections which contain objects of the same content type (all PDFs, or all books, for example), you will only need to configure and run a single MIK job. For CONTENTdm collections that contain objects of multiple content types e.g., (some images, some videos, some audio), you will need to configure and run one MIK job per content type, you will need to run MIK once for each type of content.
 
-In either case, you need to confirm exactly which content types your source objects have so you can map them to the corresponding Islandora content models. The following table illustrates the correspondences between CONTENTdm content types and Islandora content models:
+In either case, you need to know which content types your source objects have so you can map them to the corresponding Islandora content models. The following table illustrates the correspondences between common CONTENTdm content types and Islandora content models:
 
 CONTENTdm content type | Islandora Solution Pack / content model
 --- | ---
@@ -179,50 +179,49 @@ From this report we see that there are compound documents, JPEG2000s, MP4s, and 
 
 Now that you know which fields your CONTENTdm source collection uses, and the content types of the objects in your source collection, you are ready to create an MIK configuration file. To do this, you will first need to create a mappings file.
 
-Again, it is important to remember that you may need to create more than one MIK configuration file per source collection, specifically, you will need one configuration file per target Islandora content model. However, you can generally reuse the same mappings file across jobs required for specific content models.
+Again, it is important to remember that you may need to create more than one MIK configuration file per source collection, specifically, you will need one configuration file per target Islandora content model. However, you can reuse the same mappings file across jobs required for specific content models.
 
 #### Mappings files
 
-Mappings file for CONTENTdm migrations contain the human-readable source field label in the first column, and the top-level MODS XML snippet in the second column:
+Mappings file for CONTENTdm migrations contain the human-readable source field label in the first column (some of them in Punjabi), and the top-level MODS XML snippet in the second column:
 
 ```
-Title,"<titleInfo type=""translated"" lang=""eng""><title>%value%</title></titleInfo>"
-ਸਿਰਲੇਖ,"<titleInfo lang=""pan"" script=""Guru""><title>%value%</title></titleInfo>"
+Title,<titleInfo type='translated' lang='eng'><title>%value%</title></titleInfo>
+ਸਿਰਲੇਖ,<titleInfo lang='pan' script='Guru'><title>%value%</title></titleInfo>
 Subject,<subject><topic>%value%</topic></subject>
-ਵਿਸ਼ਾ (ਸੰਕੇਤ ਸ਼ਬਦ),"<subject lang=""pan"" script=""Guru""><topic>%value%</topic></subject>"
+ਵਿਸ਼ਾ (ਸੰਕੇਤ ਸ਼ਬਦ),<subject lang='pan' script='Guru'><topic>%value%</topic></subject>
 Description,<abstract>%value%</abstract>
-ਵਰਣਨ,"<abstract lang=""pan"">%value%</abstract>"
-Creator,"<name><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">creator</roleTerm><roleTerm type=""code"" authority=""marcrelator"">cre</roleTerm></role></name> "
-ਰਚਣਹਾਰ,"<name lang=""pan"" script=""Guru""><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">creator</roleTerm><roleTerm typ=""code"" authority=""marcrelator"">cre</roleTerm></role></name>"
+ਵਰਣਨ,<abstract lang='pan'>%value%</abstract>
+Creator,<name><namePart>%value%</namePart><role><roleTerm type='text' authority='marcrelator'>creator</roleTerm><roleTerm type='code' authority='marcrelator'>cre</roleTerm></role></name> 
+ਰਚਣਹਾਰ,<name lang='pan' script='Guru'><namePart>%value%</namePart><role><roleTerm type='text' authority='marcrelator'>creator</roleTerm><roleTerm typ='code' authority='marcrelator'>cre</roleTerm></role></name>
 Publisher,<originInfo><publisher>%value%</publisher></originInfo>
-ਪ੍ਰਕਾਸ਼ਕ,"<originInfo lang=""pan"" script=""Guru""><publisher>%value%</publisher></originInfo>"
-Contributors,"<name><namePart>%value%</namePart><role><roleTerm type=""text"" authority=""marcrelator"">contributor</roleTerm><roleTerm type=""code"" authority=""marcrelator"">ctb</roleTerm></role></name>"
-Date,"<originInfo><dateIssued encoding=""w3cdtf"" keyDate=""yes"">%value%</dateIssued></originInfo>"
-ਜ਼ਾਹਰ ਤਾਰੀਖ਼,,"<originInfo lang=""pan"" script=""Guru""><dateIssued>%value%</dateIssued></originInfo>"
+ਪ੍ਰਕਾਸ਼ਕ,<originInfo lang='pan' script='Guru'><publisher>%value%</publisher></originInfo>
+Contributors,<name><namePart>%value%</namePart><role><roleTerm type='text' authority='marcrelator'>contributor</roleTerm><roleTerm type='code' authority='marcrelator'>ctb</roleTerm></role></name>
+Date,<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>
+ਜ਼ਾਹਰ ਤਾਰੀਖ਼,,<originInfo lang='pan' script='Guru'><dateIssued>%value%</dateIssued></originInfo>
 Type,<genre>%value%</genre>
-Identifier,"<identifier>%value%</identifier>"
+Identifier,<identifier>%value%</identifier>
 Repository,<location><physicalLocation>%value%</physicalLocation></location>
-Language,"<language><languageTerm type=""text"">%value%</languageTerm></language>"
+Language,<language><languageTerm type='text'>%value%</languageTerm></language>
 Duration,<physicalDescription><extent>%value%</extent></physicalDescription>
-Rights,"<accessCondition type=""use and reproduction"">%value%</accessCondition>"
-ਹੱਕ,"<accessCondition lang=""pan"" script=""Guru"" type=""use and reproduction"">%value%</accessCondition>"
-Level1,"<extension><level_1 type=""SFU custom metadata for the Komagata Maru Continuing the Journal Collection"">%value%</level_1></extension>"
-Level2,"<extension><level_2 type=""SFU custom metadata for the Komagata Maru Continuing the Journal Collection"">%value%</level_2></extension>"
-Level3,"<extension><level_3 type=""SFU custom metadata for the Komagata Maru Continuing the Journal Collection"">%value%</level_3></extension>"
-"null1","<extension><CONTENTdmData></CONTENTdmData></extension>",
-"null2","<identifier type='uuid'/>"
+Rights,<accessCondition type='use and reproduction'>%value%</accessCondition>
+ਹੱਕ,<accessCondition lang='pan' script='Guru' type='use and reproduction'>%value%</accessCondition>
+Level1,<extension><level_1 type='SFU custom metadata for the Komagata Maru Continuing the Journal Collection'>%value%</level_1></extension>
+Level2,<extension><level_2 type='SFU custom metadata for the Komagata Maru Continuing the Journal Collection'>%value%</level_2></extension>
+Level3,<extension><level_3 type='SFU custom metadata for the Komagata Maru Continuing the Journal Collection'>%value%</level_3></extension>
+null1,<extension><CONTENTdmData></CONTENTdmData></extension>
+null2,<identifier type='uuid'/>
 ```
 
 While creating your mappings file, you will likely want to get a sense of how consistent your source metadata is, since in some cases you may want to take advantage of two MIK features to improve your metadata during the migration:
 
-1. Replace inconsistent object-level values in your source metadata with a single, consistent target value. This process is described in the "null mappings" section of the [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) documentation.
-2. Apply one or more MIK metadata manipulators to your source data. Metadata manipulators you may find useful include:
+1. The ability to replace inconsistent object-level values in your source metadata with a single, consistent target value. This process is described in the "null mappings" section of the [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) documentation.
+2. The ability to apply one or more MIK metadata manipulators to your source data. Metadata manipulators you may find useful include:
 
   * [NormalizeDate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
   * [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
   * [SimpleReplace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
   * [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues)
-  * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 
 The CONTENTdm Collection Inspector provides a way of [getting a list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection. For example, running
 
@@ -250,7 +249,7 @@ Vancouver Public Library
 [blank]
 ```
 
-You may also want to consider using the [AddContentdmMetadata](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData) metadata manipulator and configuring your metadata parser to use the `include_migrated_from_uri = TRUE` option.
+In addition to using MIK's metadata manipulators to improve the consistency of your CONTENTdm metadata, you may also want to consider adding additional metadata that may prove useful in your migrated repository. Two examples of this are uusing the [AddContentdmMetadata](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData) metadata manipulator and configuring your metadata parser to use the `include_migrated_from_uri = TRUE` option.
 
 #### Create your .ini file
 
@@ -269,7 +268,7 @@ Compound PDF | PDF Solution Pack | CdmPhpDocuments | CdmPhpDocuments
 
 The combination of an MIK fetcher, filegetter, metadata parser, and writer is known as a "toolchain". Toolchains used in migrations from CONTENTdm will always use the CONTENTdm fetcher and the CdmToMods metadata parser. As the table above indicates, the filegetter and writer will depend on what type of objects you are migrating. Detailed documentation on configuring each toolchain is available on the [MIK wiki](https://github.com/MarcusBarnes/mik/wiki).
 
-Note that some CONTENTdm toolchains allow you to combine the files retrieved from CONTENTdm with master files stored external to CONTENTdm and add them to your Islandora objects as OBJ datastreams. Content-type-specific filegetters can be configured to search for master files on filesystem paths, as documented on the wiki. Also, in some cases you can [generate OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files).
+Note that some CONTENTdm toolchains allow you to combine the files retrieved from CONTENTdm with master files stored external to CONTENTdm (on a separate file server, for example) and add them to your Islandora objects as OBJ datastreams. Content-type-specific filegetters can be configured to search for master files on filesystem paths, as documented on the wiki. Also, in some cases you can [generate OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files).
 
 Sample .ini file:
 
@@ -298,6 +297,7 @@ include_migrated_from_uri = TRUE
 [FILE_GETTER]
 class = CdmSingleFile
 alias = km
+; "input_directories[]" is a list of file paths to the objects' master files.
 input_directories[] = "t:\filestore\km\tiffs"
 ; input_directories[] = 
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
@@ -338,7 +338,7 @@ Fetchers can be configured further by using one or more fetcher manipulators. Se
 
 ### Step 3: Testing your configuration
 
-Once you have your metadata mappings file and your .ini file, you are ready to run MIK. Mappings files in particular can be difficult to get right, but there are several strategies for testing your configuration before running MIK in "production" mode. These strategies include:
+Once you have your metadata mappings file and your .ini file, you are ready to run MIK. Mappings files in particular can be difficult to get right, but there are several techniques for testing your configuration before running MIK to generate your entire set of objects for loading into Islandora. These techniques include:
 
 * [Testing your MIK configuration](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values)
 * [Validating MIK's input files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files)
@@ -346,7 +346,7 @@ Once you have your metadata mappings file and your .ini file, you are ready to r
 * Running MIK against either a [specific subset](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) of objects or with a [randomly selected](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) set of objects.
 * Testing to make sure MIK is generating [all of the output files you expect](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Verifying-that-your-Islandora-ingest-packages-contain-all-expected-files).
 
-It is important to validate the MODS that MIK generates. You can do this using a variety of tools, but MIK provides a [post-write hook script](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Having-MIK-validate-the-MODS.xml-files-it-creates). You can also use the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa)'s `-v` option to validate your MODS.
+It is also important to validate the MODS that MIK generates. You can do this using a variety of tools, but MIK provides a [post-write hook script](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Having-MIK-validate-the-MODS.xml-files-it-creates). You can also use the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa)'s `-v` option to validate your MODS.
 
 ### Steps 4 and 5: Reconfigure and retest
 
@@ -354,23 +354,28 @@ As suggested in step 3, you will likely need to test several variations of your 
 
 ### Step 6: Performing the migration with MIK
 
-MIK is fairly fault tolerant and can run for hours (or even days) without crashing. It skips problematic objects (and logs the problem), so even though it may run for along time, you can still end up with a small amount of output. You can use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator to rerun failed objects, whose pointers you can get from an earlier job's problem_records.log using the included `extras/scripts/specificsetfromproblemrecords.php` script.
+MIK is fairly fault tolerant and can run for hours or even days without crashing. Since it skips problematic objects and logs the problem, you can still end up with a small amount of output. You can use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator to rerun failed objects, whose pointers you can get from an earlier job's problem_records.log using the included `extras/scripts/specificsetfromproblemrecords.php` script.
 
-You can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator. To do this, get a list of all of the pointers from your source collection using the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) and break up the list into smaller subsets. Then use each of the subsets as input to the SpecificSet fetcher manipulator.
+If running MIK over long periods of time is problematic, you can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator. To do this, get a list of all of the pointers from your source collection using the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) and break up the list into smaller subsets. Then use each of the subsets as input to the SpecificSet fetcher manipulator.
 
 ### Step 7: Ingesting into Islandora
 
-Once MIK has finished running, your ingest packages are ready to load into your Islandora site, either via the web interface for small sets of data, or via Drush for larger sets.
+Once MIK has finished running, the resulting ingest packages are ready to load into Islandora, either via the web interface for small sets of data, or via Drush for larger sets.
 
-We performed all of our batch ingests using the Drush interface to Islandora Batch, Book Batch, Newspaper Batch, and Compound Batch. MIK does not zip its output files, so if you want to ingest files using the web interface, you will need to do that step separately (although there is no reason someone couldn't write a [shutdown script](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks) that zipped up MIK's output).
+SFU Library performed all of our batch ingests using the Drush interface to Islandora Batch, Book Batch, Newspaper Batch, and Compound Batch. MIK does not zip its output files, so if you want to ingest files using the web interface, you will need to do that step separately, although there is no reason someone couldn't write a [shutdown script](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks) that zipped up MIK's output.
 
-We also found that very large collections are best ingested in smaller batches. Both CONTENTdm and MIK prove to be reliable during long-running jobs, but ingesting into Islandora can be slow, especially if it is generating OCR. Separating your large collections into smaller batches does reduce the impact of an interupted job, however.
+We also found that very large collections are best ingested in smaller batches. Ingesting content into Islandora can be slow, especially if it is generating OCR. Separating your large collections into smaller batches does reduce the impact of an interupted job, however.
 
 ## Summary
 
 This migration guide contains a lot of detail, but the most important things to remember about using MIK to generate Islandora ingest packages from CONTENTdm objects are:
 
-* Time spent analysing your source collections to determine what MIK toolchains is well worth it.
-* Time spent analysing your source colletions' metadata is also important. The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is your friend bot both these tasks.
-* Take the opportunity to use MIK's metadata manipulators to improve the quality and consistency of the metadata you will be importing into Islandora.
+* Time spent analysing your source collections is well worth it.
+  * First, analyse your source colletions' metadata is also important.
+  * Then, analyse your objects to make sure you understand which Islandora content models to migrate them to.
+  * The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is your friend bot both these tasks.
+  * In general, the more time you spend understanding your source content, the smoother your migration will be.
 * Testing your MIK configuration thoroughly before running your production job on a collection is very important. Using the SpecificSet and RandomSet fetcher manipulators can help speed up testing, as can [generating metadata only during testing](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files).
+* Take the opportunity to use MIK's metadata manipulators to improve the quality and consistency of the metadata you will be importing into Islandora.
+* Use MIK's ability to combine content retrieved from CONTENTdm with master files stored outside of CONTENTdm.
+* Consider reusing the OCR, JPEG2000, and TN derivatives generated by CONTENTdm. This applies mainly to paged content (newspaper and book pages) but doing so can substantially decrease the amount of time it takes to ingest objects into Islandora.
