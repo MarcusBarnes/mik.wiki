@@ -2,9 +2,9 @@
 
 In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration.
 
-The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied separately to every source collection in your CONTENTdm instance.
+The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied separately to every source collection in your CONTENTdm instance. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date.
 
-The key to a successful migration from CONTENTdm is to prepare thoroughly. The more prep work you can do prior to the migration, the faster and easier the migration will be. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date. Some things you can do to prepare for the migration include:
+The key to a successful migration from CONTENTdm is to prepare thoroughly. The more prep work you can do prior to the migration, the faster and easier the migration will be. Some things you can do to prepare for the migration include:
 
 * Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
@@ -65,13 +65,13 @@ Note that MIK only migrates objects contained within collections. It doesn't cre
 In preparation for migrating each CONTENTdm collection using MIK, you need to assemble the following information:
 
 1. how the metadata for the collection's objects should map to MODS, and
-1. how objects in the collection adhere into Islandora content models
+1. how objects in the collection adhere into Islandora content models.
 
 The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a tool that can help you with both of these questions. It lets you query a CONTENTdm collection to get information that will assist in configuring MIK. Examples of how to use this tool are provided below.
 
 #### Determining your CONTENTmd collection's field mappings
 
-The first step in migrating a collection is to decide how to map the collection's metadata to MODS. The CONTENTdm Collection Inspector can help you with this. MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames.
+The first step in migrating a collection is to decide how to map the collection's metadata to MODS. The CONTENTdm Collection Inspector can help you with this. MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames. Field nicknames are also used by the CONTENTdm Collection Inspector tool itself, for example when you ask it to provide a list of unique field values.
 
 For example, running the following command will show you the field configuration for the collection with the alias 'km' (note that this collection contained some fields whose labels are in Punjabi):
 
@@ -124,7 +124,7 @@ The MIK Cookbook provides two entries that will get you going with the CONTENTdm
 
 #### Determining what content types are in your CONTENTmd collection
 
-As stated above, MIK can also only migrate one content model at a time. For CONTENTdm collections which contain objects of the same content type (all PDFs, or all books, for example), you will only need to configure and run a single MIK job. For CONTENTdm collections that contain objects of multiple content types e.g., (some images, some videos, some audio), you will need to configure and run one MIK job per content type, you will need to run MIK once for each type of content.
+As stated earlier in this guide, MIK can only migrate one content model at a time. For CONTENTdm collections which contain objects of the same content type (all PDFs, or all books, for example), you will only need to configure and run a single MIK job. For CONTENTdm collections that contain objects of multiple content types e.g., (some images, some videos, some audio), you will need to configure and run one MIK job per content type, you will need to run MIK once for each type of content.
 
 In either case, you need to know which content types your source objects have so you can map them to the corresponding Islandora content models. The following table illustrates the correspondences between common CONTENTdm content types and Islandora content models:
 
@@ -212,7 +212,6 @@ Level1,<extension><level_1 type='SFU custom metadata for the Komagata Maru Conti
 Level2,<extension><level_2 type='SFU custom metadata for the Komagata Maru Continuing the Journal Collection'>%value%</level_2></extension>
 Level3,<extension><level_3 type='SFU custom metadata for the Komagata Maru Continuing the Journal Collection'>%value%</level_3></extension>
 null1,<extension><CONTENTdmData></CONTENTdmData></extension>
-null2,<identifier type='uuid'/>
 ```
 
 While creating your mappings file, you will likely want to get a sense of how consistent your source metadata is, since in some cases you may want to take advantage of two MIK features to improve your metadata during the migration:
@@ -268,7 +267,7 @@ Compound PDF | PDF Solution Pack | CdmPhpDocuments | CdmPhpDocuments
 
 The combination of an MIK fetcher, filegetter, metadata parser, and writer is known as a "toolchain". Toolchains used in migrations from CONTENTdm will always use the CONTENTdm fetcher and the CdmToMods metadata parser. As the table above indicates, the filegetter and writer will depend on what type of objects you are migrating. Detailed documentation on configuring each toolchain is available on the [MIK wiki](https://github.com/MarcusBarnes/mik/wiki).
 
-Islandora's ability to store all the files associated with an object (masters and web-friendly derivatives) is a major advantage over CONTENTdm. Most CONTENTdm toolchains allow you to combine the files retrieved from CONTENTdm with master files stored external to CONTENTdm (on a separate file server, for example) and add them to your Islandora objects as OBJ datastreams. Content-type-specific filegetters can be configured to search for master files on filesystem paths, as documented on the wiki. Also, in some cases you can [generate OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files). If you plan to combine master files with files retrieved from CONTENTdm, it is very important to audit your master files to make sure they are named consistently and are organized in ways that MIK can access them *before* you start your migration. Filename and directory conventions are documented in the "Preparing the content files" section of each of the toolchains.
+Islandora's ability to store all the files associated with an object (masters and web-friendly derivatives) is a major advantage over CONTENTdm. Most CONTENTdm toolchains allow you to combine the files retrieved from CONTENTdm with master files stored external to CONTENTdm (on a separate file server, for example) and add them to your Islandora objects as OBJ datastreams. Content-type-specific filegetters can be configured to search for master files on filesystem paths, as documented on the wiki. Also, in some cases you can [generate OBJ datastreams for book and newspaper pages](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files) if you have no master files. If you plan to combine master files with files retrieved from CONTENTdm, it is very important to audit your master files to make sure they are named consistently and are organized in ways that MIK can access them *before* you start your migration. Filename and directory conventions are documented in the "Preparing the content files" section of each of the toolchains.
 
 Also consider reusing derivatives generated by CONTENTdm. This applies mostly to paged content such as newspaper and book pages, and can substantially reduce the amount of time it takes to migrate. See the WRITER section of the [CONTENTdm Book](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-books) and [CONTENTdm Newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-newspapers) toolchains for information on how to do this.
 
@@ -319,10 +318,9 @@ datastreams[] = OBJ
 [MANIPULATORS]
 ; fetchermanipulators[] = "RandomSet|10"
 ; fetchermanipulators[] = "SpecificSet|kn_jp2_test.pointers"
-fetchermanipulators[] = "CdmNoParent"
 fetchermanipulators[] = "CdmSingleFileByExtension|jp2"
+fetchermanipulators[] = "CdmNoParent"
 metadatamanipulators[] = "SplitRepeatedValues|Subject|/subject/topic|;"
-metadatamanipulators[] = "AddUuidToMods"
 metadatamanipulators[] = "AddContentdmData"
 
 [LOGGING]
@@ -377,7 +375,7 @@ This migration guide contains a lot of detail, but the most important things to 
   * Then, analyse your objects to make sure you understand which Islandora content models to migrate them to.
   * The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is your friend bot both these tasks.
   * In general, the more time you spend understanding your source content, the smoother your migration will be.
-* Testing your MIK configuration thoroughly before running your production job on a collection is very important. Using the SpecificSet and RandomSet fetcher manipulators can help speed up testing, as can [generating metadata only during testing](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files).
+* Testing your MIK configuration thoroughly before running your production job on a collection is very important. Using the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) and [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) fetcher manipulators can help speed up testing, as can [generating metadata only during testing](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files).
 * Take the opportunity to use MIK's metadata manipulators to improve the quality and consistency of the metadata you will be importing into Islandora.
 * Use MIK's ability to combine content retrieved from CONTENTdm with master files stored outside of CONTENTdm.
 * Consider reusing the OCR, JPEG2000, and TN derivatives generated by CONTENTdm. This applies mainly to paged content (newspaper and book pages) but doing so can substantially decrease the amount of time it takes to ingest objects into Islandora.
