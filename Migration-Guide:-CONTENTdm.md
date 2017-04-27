@@ -1,10 +1,10 @@
 ## Overview
 
-In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration.
+In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration, and provides enough background information to help you plan your migration.
 
 The steps involved in migrating a single CONTENTdm collection using MIK are:
 
-1. Analyze the CONTENTdm collection
+1. Gather information about the CONTENTdm collection
 1. Configure MIK
 1. Test your configuration
 1. Reconfigure MIK if necessary
@@ -20,7 +20,7 @@ The key to a successful migration from CONTENTdm is to prepare thoroughly. The m
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
 * Migrating very large collections can take a long time. Both parts of the migration - MIK extracting object from CONTENTdm, and ingesting those objects into Islandora - can be slow. For example, migrating our largest newspapers collection (300,000 pages) took over a week of execution time combined. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them. The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially. You may also choose to migrate very large collections in subsets. Finally, you may also want to consider using MIK's [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML) post-write hook script to generate FITS XML to be added to objects as the TECHMD datastream.
 
-This guide assumes that you have access to your CONTENTdm administrative tools, and that you have some familiarity with MIK. In several places, this guide describes an important tool called the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect), which, like MIK itself, is a PHP command-line application. A third PHP command-line application, the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa), is also mentioned in this guide.
+This guide assumes that you have access to your CONTENTdm administrative tools, and that you have some familiarity with MIK. In several places, this guide describes an important tool called the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect), which, like MIK itself, is a PHP command-line application. A third PHP command-line application, the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa), is also mentioned in this guide. Both the Collection Inspector and the QA Tool are completely independent from MIK and can be used without it, but they are both also very helpful when used in conjuction with MIK.
 
 ## Differences between CONTENTdm and Islandora
 
@@ -54,13 +54,13 @@ A third term that is used is "nickname". Nicknames are CONTENTdm's internal name
 
 ## Migration workflow
 
-MIK imposes two constraints that directly determine the number of jobs necessary to complete the migration from a CONTENTdm repository to Islandora. First, MIK migrates single collections from CONTENTdm. This is consistent with Islandora since Islandora ingests content into a single collection. Second, MIK can also only migrate one content model at a time. So, for CONTENTdm collections that contain objects of more than one type, you will need to configure and run MIK once for each of those content models.
+MIK imposes two constraints that directly determine the number of jobs necessary to complete the migration from a CONTENTdm repository to Islandora. First, MIK migrates single collections from CONTENTdm. Second, MIK can also only migrate one content model at a time. Both of these constraints are consistent with Islandora, since Islandora ingests content of a single content model into a single collection. 
 
-These two workflow constraints mean that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. For CONTENTdm collections with multiple content models (some images, some videos, some audio), you will need to run MIK once for each type of content.
+The implication of these two workflow constraints is that for every source CONTENTdm collection, you will have at least on MIK job to run, and at least one Islandora batch ingest process. For CONTENTdm collections with multiple content models (some image objects, some video objects, and some book objects, for example), you will need to run MIK once for each type of content. That's three MIK jobs for CONTENTdm collection.
 
 The steps in migrating a collection using MIK are:
 
-1. Analyze the CONTENTdm collection
+1. Gather information about the CONTENTdm collection
 1. Configure MIK
 1. Test your configuration
 1. Reconfigure MIK if necessary
@@ -72,7 +72,7 @@ Even though you will need to configure, test and run MIK for each content model 
 
 Note that MIK only migrates objects contained within collections. It doesn't create collection objects in Islandora. To migrate objects into an Islandora collection, the target collection object must already exist. If you have a small number of collections to migrate, creating each one manually is not onerous, but if you have a very large number of CONTENTdm collections, you may want to check out the [Islandora CONTENTdm Collection Migrator](https://github.com/mjordan/islandora_migrate_cdm_collections) module.
 
-### Step 1: Analyzing the source CONTENTdm collection
+### Step 1: Gather information about the CONTENTdm collection
 
 In preparation for migrating each CONTENTdm collection using MIK, you need to assemble the following information:
 
@@ -279,7 +279,7 @@ Compound PDF | PDF Solution Pack | CdmPhpDocuments | CdmPhpDocuments
 
 The combination of an MIK fetcher, filegetter, metadata parser, and writer is known as a "toolchain". Toolchains used in migrations from CONTENTdm will always use the CONTENTdm fetcher and the CdmToMods metadata parser. As the table above indicates, the filegetter and writer will depend on what type of objects you are migrating. Detailed documentation on configuring each toolchain is available on the [MIK wiki](https://github.com/MarcusBarnes/mik/wiki).
 
-Islandora's ability to store all the files associated with an object (masters and web-friendly derivatives) is a major advantage over CONTENTdm. Most CONTENTdm toolchains allow you to combine the files retrieved from CONTENTdm with master files stored external to CONTENTdm (on a separate file server, for example) and add them to your Islandora objects as OBJ datastreams. Content-type-specific filegetters can be configured to search for master files on filesystem paths, as documented on the wiki. Also, in some cases you can [generate OBJ datastreams for book and newspaper pages](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files) if you have no master files. If you plan to combine master files with files retrieved from CONTENTdm, it is very important to audit your master files to make sure they are named consistently and are organized in ways that MIK can access them *before* you start your migration. Filename and directory conventions are documented in the "Preparing the content files" section of each of the toolchains.
+Islandora's ability to store all the files associated with an object (masters and web-friendly derivatives) is a major advantage over CONTENTdm. Most of MIK's CONTENTdm toolchains allow you to combine the files retrieved from CONTENTdm with master files stored external to CONTENTdm (on a separate file server, for example) and add them to your Islandora objects as OBJ datastreams. Content-type-specific filegetters can be configured to search for master files on filesystem paths, as documented on the wiki. Also, in some cases you can [generate OBJ datastreams for book and newspaper pages](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files) if you have no master files. If you plan to combine master files with files retrieved from CONTENTdm, it is very important to audit your master files to make sure they are named consistently and are organized in ways that MIK can access them *before* you start your migration. Filename and directory conventions are documented in the "Preparing the content files" section of each of the toolchains.
 
 Also consider reusing derivatives generated by CONTENTdm. This applies mostly to paged content such as newspaper and book pages, and can substantially reduce the amount of time it takes to migrate. See the WRITER section of the [CONTENTdm Book](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-books) and [CONTENTdm Newspapers](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-newspapers) toolchains for information on how to do this.
 
