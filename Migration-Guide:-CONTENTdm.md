@@ -257,8 +257,8 @@ You will always use the same fetcher and metadata parser, but the filegetter and
 
 CONTENTdm content type | Islandora Solution Pack | MIK filegetter | MIK writer
 --- | --- | --- | ---
-JP2000 | Large Image Solution Pack | CsvSingleFile | CsvSingleFile
-Other image formats | Basic Image  | CsvSingleFile | CsvSingleFile
+JP2000 | Large Image Solution Pack | CdmSingleFile | CdmSingleFile
+Other image formats | Basic Image  | CdmSingleFile | CdmSingleFile
 Compound (Monograph) | Book Solution Pack | CdmBooks | CdmBooks
 Newspapers | Newspaper Solution Pack | CdmNewspapers | CdmNewspapers
 Compound (Document) | Compound Solution Pack | CdmCompound | CdmCompound
