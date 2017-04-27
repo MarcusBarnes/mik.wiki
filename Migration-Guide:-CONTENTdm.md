@@ -2,13 +2,25 @@
 
 In the spring of 2016, Simon Fraser University Library migrated from CONTENTdm to Islandora. In total, we migrated approximately 110 collections containing 1.3 million objects (using CONTENTdm's count of objects). This migration guide describes the processes and tools we used during our migration.
 
-The "Migration workflow" section below describes migrating a single collection. When planning your migration, keep in mind that the workflow will need to be applied separately to every source collection in your CONTENTdm instance. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date.
+The steps involved in migrating a single CONTENTdm collection using MIK are:
+
+1. Analyze the CONTENTdm collection
+1. Configure MIK
+1. Test your configuration
+1. Reconfigure MIK if necessary
+1. Retest until happy
+1. Run MIK to perform the full migration
+1. Ingest your packages into Islandora
+
+The "Migration workflow" section below documents each step in some detail. The workflow needs to be applied separately to every collection in your CONTENTdm instance. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date.
 
 The key to a successful migration from CONTENTdm is to prepare thoroughly. The more prep work you can do prior to the migration, the faster and easier the migration will be. Some things you can do to prepare for the migration include:
 
 * Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
 * Migrating very large collections can take a long time. Both parts of the migration - MIK extracting object from CONTENTdm, and ingesting those objects into Islandora - can be slow. For example, migrating our largest newspapers collection (300,000 pages) took over a week of execution time combined. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them. The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially. You may also choose to migrate very large collections in subsets. Finally, you may also want to consider using MIK's [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML) post-write hook script to generate FITS XML to be added to objects as the TECHMD datastream.
+
+This guide assumes that you have access to your CONTENTdm administrative tools, and that you have some familiarity with MIK. In several places, this guide describes an important tool called the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect), which, like MIK itself, is a PHP command-line application. A third PHP command-line application, the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa), is also mentioned in this guide.
 
 ## Differences between CONTENTdm and Islandora
 
