@@ -265,14 +265,9 @@ Newspapers | Newspaper Solution Pack | CdmNewspapers | CdmNewspapers
 Compound (Document) | Compound Solution Pack | CdmCompound | CdmCompound
 Compound PDF | PDF Solution Pack | CdmPhpDocuments | CdmPhpDocuments
 
-Note that some CONTENTdm toolchains allow you to the files retrieved from CONTENTdm with master files stored outside of CONTENTdm and add them to your Islandora objects as OBJ datastreams. [Possible filegetter manipulators to mention here???] Also, in some cases you can [generate OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files).
+The combination of an MIK fetcher, filegetter, metadata parser, and writer is known as a "toolchain". Toolchains used in migrations from CONTENTdm will always use the CONTENTdm fetcher and the CdmToMods metadata parser. As the table above indicates, the filegetter and writer will depend on what type of objects you are migrating. Detailed documentation on configuring each toolchain is available on the [MIK wiki](https://github.com/MarcusBarnes/mik/wiki).
 
-[Also, mention the following fetcher manipulators here:
-
-* [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
-* [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
-* [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
-* [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
+Note that some CONTENTdm toolchains allow you to combine the files retrieved from CONTENTdm with master files stored external to CONTENTdm and add them to your Islandora objects as OBJ datastreams. Content-type-specific filegetters can be configured to search for master files on filesystem paths, as documented on the wiki. Also, in some cases you can [generate OBJ datastreams for book and newspaper pages if you have no master files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-OBJ-datastreams-for-book-and-newspaper-pages-if-you-have-no-master-files).
 
 Sample .ini file:
 
@@ -332,6 +327,12 @@ path_to_log = "m:\production_loads\km_jp2_mods\mik.log"
 ; Full path to log file for manipulators.
 path_to_manipulator_log = "m:\production_loads\km_jp2_mods\manipulator.log"
 ```
+Fetchers can be configured further by using one or more fetcher manipulators. Several useful fetcher manipulators relevant to CONTENTdm migrations include:
+
+* [CdmSingleFile](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
+* [CdmSingleFileByExtension](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmSingleFileByExtension)
+* [CdmNoParent](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmNoParent)
+* [CdmCompound](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-CdmCompound)
 
 ### Useful post-write hooks
 
@@ -339,8 +340,14 @@ path_to_manipulator_log = "m:\production_loads\km_jp2_mods\manipulator.log"
 
 ### Step 3: Testing your configuration
 
-* [RandomSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)
-* [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
+Once you have your metadata mappings file and your .ini file, you are ready to run MIK. Mappings files in particular can be difficult to get right, but there are several strategies for testing your configuration before running MIK in "production" mode. These strategies include:
+
+* [Testing your MIK configuration](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Check-your-MIK-configuration-values)
+* [Validating MIK's input files](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files)
+* Testing your mappings file [without generating full output packages](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-metadata-only,-not-content-files).
+* Running MIK against either a [specific subset](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) of objects or with a [randomly selected]((https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet)) set of objects.
+
+It is important to validate the MODS that MIK generates. You can do this using a variety of tools, but MIK provides a [post-write hook script](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Having-MIK-validate-the-MODS.xml-files-it-creates). You can also use the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa)'s `-v` option to validate your MODS. 
 
 Validate MODS frequently.
 
