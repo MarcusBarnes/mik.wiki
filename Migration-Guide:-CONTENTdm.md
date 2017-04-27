@@ -379,6 +379,8 @@ SFU Library performed all of our batch ingests using the Drush interface to Isla
 
 We also found that very large collections are best ingested in smaller batches. Ingesting content into Islandora can be slow, especially if it is generating OCR. Separating your large collections into smaller batches does reduce the impact of an interupted job, however.
 
+Before using Islandora's batch modules to ingest your objects, you should check to make sure that the packages are complete. There are several ways to do this, but you may want to refer to [this MIK Cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Verifying-that-your-Islandora-ingest-packages-contain-all-expected-files) for some ideas.
+
 ## Summary
 
 This migration guide contains a lot of detail, but the most important things to remember about using MIK to generate Islandora ingest packages from CONTENTdm objects are:
