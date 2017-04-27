@@ -352,15 +352,20 @@ It is important to validate the MODS that MIK generates. You can do this using a
 
 ### Steps 4 and 5: Reconfigure and retest
 
-Test and repeat until happy. One trick is to use the SpecificSet fetcher manipulator to rerun failed objects, whose pointers you can get from MIK's problem_records.log.
+As suggested in step 3, you will likely need to test several variations of your configuration file before getting everything right. One trick is to use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator to rerun failed objects, whose pointers you can get from MIK's problem_records.log.
+
+Don't forget that you can temporarily comment out lines in your .ini file by using a semicolon (`;`) at the start of a line, as illustrated in the sample .ini file above. 
 
 ### Step 6: Performing the migration with MIK
 
-Drush is best. May be necessary to split up into smaller jobs.
+MIK is fairly fault-tolerant and can run for hours (or even days) without crashing. It skips problematic objects, so even though it may run for along time, you can still end up with a small amount of output.
+
+You can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator. To do this, get a list of all of the pointers from your source collection using the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) and break up the list into smaller subsets. Then use each of the subsets as input to the SpecificSet fetcher manipulator.
 
 ### Step 7: Ingesting into Islandora
 
 Once MIK has finished running, your ingest packages are ready to load into your Islandora site, either via the web interface for small sets of data, or via Drush for larger sets.
 
-You can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator.
+We performed all of our batch ingests using the Drush interface to Islandora Batch, Book Batch, Newspaper Batch, and Compound Batch. MIK does not zip its output files, so if you want to ingest files using the web interface, you will need to do that step separately (although there is no reason someone couldn't write a [shutdown script](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks) that zipped up MIK's output).
 
+We also found that very large collections are best ingested in smaller batches. Both CONTENTdm and MIK prove to be reliable during long-running jobs, but ingesting into Islandora can be slow, especially if it is generating OCR. Separating your large collections into smaller batches does reduce the impact of an interupted job, however.
