@@ -215,16 +215,16 @@ Level3,"<extension><level_3 type=""SFU custom metadata for the Komagata Maru Con
 
 While creating your mappings file, you will likely want to get a sense of how consistent your source metadata is, since in some cases you may want to take advantage of two MIK features to improve your metadata during the migration:
 
-1. to replace object-level values in your source metadata with a single target value
-  * See the "null mappings" section of the [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) documentation.
-2. to apply one or more MIK metadata manipulators to your source data. Metadata manipulators you may find useful include:
+1. Replace inconsistent object-level values in your source metadata with a single, consistent target value. This process is described in the "null mappings" section of the [mappings files](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) documentation.
+2. Apply one or more MIK metadata manipulators to your source data. Metadata manipulators you may find useful include:
+
   * [NormalizeDate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-NormalizeDate)
-  * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
   * [InsertXmlFromTemplate](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
   * [SimpleReplace](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplace)
   * [SplitRepeatedValues](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SplitRepeatedValues)
+  * [AddContentdmData](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-AddContentdmData)
 
-The CONTENTdm Collection Inspector provides a way of getting a [list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection. For example, running
+The CONTENTdm Collection Inspector provides a way of [getting a list of unique values in each field](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Analyzing-the-values-in-a-CONTENTdm-collection's-fields-to-prepare-for-using-metadata-manipulators) for a collection. For example, running
 
 `php cdminspect --inspect=field_values --nickname=source --alias=km --output_file=kmsources.txt`
 
