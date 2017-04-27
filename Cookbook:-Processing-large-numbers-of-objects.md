@@ -1,0 +1,1 @@
+https://github.com/mjordan/cdminspect to get a list of all pointers from a Cdm collection.
