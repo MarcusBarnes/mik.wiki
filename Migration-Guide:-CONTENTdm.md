@@ -71,7 +71,7 @@ The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a
 
 The first step in migrating a collection is to decide how to map the collection's metadata to MODS. The CONTENTdm Collection Inspector can help you with this. MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames.
 
-For example, running the following command will show you the field configuration for the collection with the alias 'km':
+For example, running the following command will show you the field configuration for the collection with the alias 'km' (note that this collection contained some fields whose labels are in Punjabi):
 
 `php cdminspect --inspect=nicknames --alias=km`
 
@@ -183,7 +183,7 @@ Again, it is important to remember that you may need to create more than one MIK
 
 #### Mappings files
 
-Mappings file for CONTENTdm migrations contain the human-readable source field label in the first column (some of them in Punjabi), and the top-level MODS XML snippet in the second column:
+Mappings file for CONTENTdm migrations contain the human-readable source field label in the first column, and the top-level MODS XML snippet in the second column:
 
 ```
 Title,<titleInfo type='translated' lang='eng'><title>%value%</title></titleInfo>
