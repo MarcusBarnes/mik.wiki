@@ -16,9 +16,9 @@ The "Migration workflow" section below documents each step in detail. The workfl
 
 The key to a successful migration from CONTENTdm is to prepare thoroughly. The more prep work you can do prior to the migration, the faster and easier the migration will be. Some things you can do to prepare for the migration include:
 
-* Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tool of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
+* Use the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) or other tools of you choice to get a sense for how consistent your metadata is in terms of date formats, controlled vocabularies, etc. You may want to consider using CONTENTdm's search and replace feature to clean up your metadata, or you can use MIK's metadata manipulators and mappings files to perform cleanup and normalization tasks during the migration. In either case, you will need to know how consistent (or inconsistent) the metadata in your CONTENTdm instance is.
 * Audit your preservation master files to make sure they are named consistently and are organized in ways that MIK can access them. MIK can combine the data extracted from CONTENTdm with your preservation masters, but only if the masters are organized in specific ways.
-* Migrating very large collections can take a long time. Both parts of the migration - MIK extracting object from CONTENTdm, and ingesting those objects into Islandora - can be slow. For example, migrating our largest newspapers collection (300,000 pages) took over a week of execution time combined. Whenever possible, plan your migration so that you can use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them. The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially. You may also choose to migrate very large collections in subsets. Finally, you may also want to consider using MIK's [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML) post-write hook script to generate FITS XML to be added to objects as the TECHMD datastream.
+* Migrating very large collections can take a long time. Both parts of the migration - MIK extracting objects from CONTENTdm, and ingesting those objects into Islandora - can be slow. For example, migrating our largest newspapers collection (300,000 pages) took over a week of execution time combined. One way of reducing the ingest time is to use the derivatives provided by CONTENTdm so you can avoid having Islandora regenerate them. The Islandora Book and Newspaper Batch modules can load existing page-level derivatives, such as OCR, JP2, and TN. Reusing these derivatives instead of having Islandora generate them on ingest speeds up batch ingest substantially. You may also choose to migrate very large collections in subsets. Finally, you may also want to consider using MIK's [generate_fits.php](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML) post-write hook script to generate FITS XML to be added to objects as the TECHMD datastream.
 
 This guide assumes that you have access to your CONTENTdm administrative tools, and that you have some familiarity with MIK. In several places, this guide describes an important tool called the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect), which, like MIK itself, is a PHP command-line application. A third PHP command-line application, the [Islandora Import Package QA Tool](https://github.com/mjordan/iipqa), is also mentioned in this guide. Both the Collection Inspector and the QA Tool are completely independent from MIK and can be used without it, but they are both also very helpful when used in conjuction with MIK.
 
@@ -85,7 +85,7 @@ The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is a
 
 The first step in migrating a collection is to decide how to map the collection's metadata to MODS. The CONTENTdm Collection Inspector can help you with this. MIK uses the human-readable labels in its mappings files, not the nicknames. However, some metadata manipulators, for example NormalizeDate and InsertXmlFromTemplate, use nicknames. Field nicknames are also used by the CONTENTdm Collection Inspector tool itself, for example when you ask it to provide a list of unique field values.
 
-For example, running the following command will show you the field configuration for the collection with the alias 'km' (note that this collection contained some fields whose labels are in Punjabi):
+For example, running the following command will show you the field configuration for the collection with the alias "km" (note that this collection contained some fields whose labels are in Punjabi):
 
 `php cdminspect --inspect=nicknames --alias=km`
 
@@ -149,7 +149,7 @@ Newspapers | Newspaper Solution Pack
 Compound (Document) | Compound Solution Pack
 Compound PDF | PDF Solution Pack
 
-CONTENTdm provides a summary of content types under each collection's `Admin > Reports > Item types` menu, but you can also use the CONTENTdm Collection Inspector to generate an object-level list of which content types are in use. From this list, you can then determine which Islandora content models you will need to enable. For example, to generate a list of content types used in a collection with the alias 'km' and save the list to a file named 'km_types.txt', you would run the following command:
+CONTENTdm provides a summary of content types under each collection's `Admin > Reports > Item types` menu, but you can also use the CONTENTdm Collection Inspector to generate an object-level list of which content types are in use. From this list, you can then determine which Islandora content models you will need to enable. For example, to generate a list of content types used in a collection with the alias "km" and save the list to a file named "km_types.txt", you would run the following command:
 
 `php cdminspect --inspect=object_type --alias=km --output_file=km_types.txt`
 
@@ -240,7 +240,7 @@ The CONTENTdm Collection Inspector provides a way of [getting a list of unique v
 
 `php cdminspect --inspect=field_values --nickname=source --alias=km --output_file=kmsources.txt`
 
-will result in the unique values for the 'source' field being written to the kmsources.txt file:
+will result in the unique values for the "source" field being written to the kmsources.txt file:
 
 ```
 # cdminspect output for the '/km' collection.
@@ -367,7 +367,7 @@ As suggested in step 3, you will likely need to test several variations of your 
 
 ### Step 6: Performing the migration with MIK
 
-MIK is fairly fault tolerant and can run for hours or even days without crashing. Since it skips problematic objects and logs the problem, you can still end up with a small amount of output. You can use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator to rerun failed objects, whose pointers you can get from an earlier job's problem_records.log using the included `extras/scripts/specificsetfromproblemrecords.php` script.
+MIK is fairly fault tolerant and can run for hours or even days without crashing. However, since it skips problematic objects and logs the problem, you can still end up with a small amount of output. You can use the [SpecificSet](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet) fetcher manipulator to rerun failed objects, whose pointers you can get from an earlier job's problem_records.log using the included `extras/scripts/specificsetfromproblemrecords.php` script.
 
 If running MIK over long periods of time is problematic, you can use MIK to generate smaller sets from large collections using the SpecificSet fetcher manipulator. To do this, get a list of all of the pointers from your source collection using the [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) and break up the list into smaller subsets. Then use each of the subsets as input to the SpecificSet fetcher manipulator.
 
