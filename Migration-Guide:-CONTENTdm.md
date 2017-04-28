@@ -386,7 +386,7 @@ Before using Islandora's batch modules to ingest your objects, you should check 
 This migration guide contains a lot of detail, but the most important things to remember about using MIK to generate Islandora ingest packages from CONTENTdm objects are:
 
 * Time spent analysing your source collections is well worth it.
-  * First, analyse your source colletions' metadata is also important.
+  * First, analyse your source colletions' metadata to make sure you are confident with mapping it to MODS.
   * Then, analyse your objects to make sure you understand which Islandora content models to migrate them to.
   * The [CONTENTdm Collection Inspector](https://github.com/mjordan/cdminspect) is your friend bot both these tasks.
   * In general, the more time you spend understanding your source content, the smoother your migration will be.
