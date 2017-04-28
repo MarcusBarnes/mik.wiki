@@ -12,7 +12,7 @@ The steps involved in migrating a single CONTENTdm collection using MIK are:
 1. Run MIK to perform the full migration
 1. Ingest your packages into Islandora
 
-The "Migration workflow" section below documents each step in some detail. The workflow needs to be applied separately to every collection in your CONTENTdm instance. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date.
+The "Migration workflow" section below documents each step in detail. The workflow needs to be applied separately to every collection in your CONTENTdm instance. If the expiry of your CONTENTdm license is a hard deadline, you should be planning and practising migrations well in advance of that date.
 
 The key to a successful migration from CONTENTdm is to prepare thoroughly. The more prep work you can do prior to the migration, the faster and easier the migration will be. Some things you can do to prepare for the migration include:
 
