@@ -40,7 +40,7 @@ An object in CONTENTdm can only be in one collection. | Objects in Islandora can
 Provides a fixed set of content types. | Provides a standard set of "content models", but it is possible to create new ones via custom Solution Packs. | All of the most commonly used CONTENTdm content types have equivalent Islandora Solution Packs.
 Provides advanced search forms at both the site and collection level. | Provides a single site-wide advanced search form. | Having only one advanced search form may influence your CONTENTdm-to-MODS field mappings. If your users have come to rely on collection-level advanced search forms that expose the collection's custom metadata fields, you will need to decide how many collection-specific fields to include in your single Islandora site-wide advanced search form.
 
-## Some CONTENTdm terminology used within MIK
+## CONTENTdm terminology used within MIK
 
 CONTENTdm uses the terms "alias" and "pointer" to refer to a collection's unique identifier and an object's unique identifier, respectively. These two bits of data are visible in object-level URLs, e.g., in the URL
 
