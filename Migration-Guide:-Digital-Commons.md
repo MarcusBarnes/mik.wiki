@@ -159,12 +159,15 @@ The easiest way to do this is by opening your CSV file in Open Office (NOT EXCEL
 
 Save as, overwrite, and put a copy into your MIK directory.
 
-# Metadata mapping and manipulation #
+# Step 4: Set up your INI file
+This sample config file will work as a basis for your metadata manipulation: [kora.ini](https://github.com/MarcusBarnes/mik/blob/master/extras/bceln/kora.ini)
+
+## Metadata mapping and manipulation
 As with your input CSV, your mapping file also needs to enclose cells in double quotes. A [sample mapping file](https://github.com/MarcusBarnes/mik/blob/master/extras/bceln/kora_mapping.csv) is provided in the [BC ELN samples directory](https://github.com/MarcusBarnes/mik/tree/master/extras/bceln). If you use this file and follow the steps in this guide, it should work without further tweaks.
 
 The "null" entries are related to the [`InsertXmlFromTemplate[]`](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate) manipulators referenced in the config file. These deal with the more complex elements, where different values from the CSV are nexted withing a set of MODS elements. This is accomplished using Twig templates.
 
-## Twig templates and how they work
+### Twig templates and how they work
 A Twig template is an XML file that can be called by MIK and insert metadata values into the appropriate elements. This is required if different metadata values from your CSV need to be placed together under a single parent element, such as `<name>`.
 
 Only one parent element can exist in a given template - hence the seven name[x].xml templates in the sample directory. To avoid empty MODS elements in the case of the fields being empty for a given record, IF statements are used liberally.
