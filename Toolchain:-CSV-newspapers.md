@@ -67,7 +67,7 @@ and
 Both issue-level directories are valid since:
 
 * The issue's content is in a directory named using the issue publication date in yyyy-mm-dd format,
-* the segments of the page filenames are separated by hyphens (-), and
+* the segments of the page filenames are separated by hyphens (-) (although this is configurable), and
 * the last segment of each filename contains the page number.
 
 The issue-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting). A flat arrangement of issue-level directories is allowed, as is a hierarchical one (e.g., by year, then month, then day), as long as the issue-level directories are named using yyyy-mm-dd and the page image filenames contain the page number as the last part of the filename. Examples of valid issue-level directories (page files are not shown) are:
@@ -131,7 +131,6 @@ This section of the configuration file sets or overrides configuration settings 
 date_default_timezone = 'America/Vancouver'
 ```
 
-
 ### The CONFIG section
 
 Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the [LOGGING] section's `path_to_log` setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime). Therefore, all entries in this section are optional.
@@ -188,7 +187,7 @@ This section of the CSV toolchain's configuration file contains the following en
 
 * class: Required. Must be 'CsvNewspapers'.
 * input_directory: Required. The full path to the directory where the page files are located. The files should be named as described in the "Preparing the content files" section above. Giving this option an empty value (e.g., `input_directory = `) and specifying MODS as the only datastream (e.g., `[WRITER]datastreams[] = MODS`) allows testing the generation of MODS without requiring access to the content files.
-* temp_directory: RequireRequired. d. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
+* temp_directory: RequireRequired. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * file_name_field: The column label identifying the field that contains the name of the directory that corresponds to each issue.
 * validate_input: Optional. Set to `false` if you do not want MIK to validate the files and directories under `input_directory`. Defaults to `true`. See this [Cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files) for more detail.
 * validate_input_type: Optional. Set to `strict` if you want MIK to validate the files and directories under `input_directory` before moving on to generate ingest packages. Defaults to `realtime`. See this [Cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files) for more detail.
@@ -214,6 +213,7 @@ This section of the CSV Newspapers toolchain's configuration file contains the f
 * metadata_filename: Required. Must be 'MODS.xml'.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create a MODS.xml file for each issue (and optionally for each page) plus ann OBJ.tiff (or other extension) file for each page. If included, only the indicated datastream files will be generated. Useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each issue.
+* page_sequence_separator: Optional. Default is a hypen (`-`). Character used to separate the segments of page-level filenames so the the last segment can be used to determine the page order/sequence.
 
 ### Example
 
