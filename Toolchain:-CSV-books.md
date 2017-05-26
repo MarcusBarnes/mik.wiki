@@ -56,7 +56,7 @@ csvbookstestinput/
 Both book-level directories are valid since:
 
 * The book's content is in a directory whose name exists in the CSV file's "Directory" column,
-* the segments of the page filenames are separated by hyphens (-), and
+* the segments of the page filenames are separated by hyphens (-) (although this is configurable), and
 * the last segment of each filename contains the page number.
 
 The book-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting).
@@ -161,6 +161,7 @@ This section of the CSV Book toolchain's configuration file contains the followi
 * metadata_filename: Required. Must be 'MODS.xml'.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create a MODS.xml file for each page plus an OBJ.tiff (or other extension) file for each page. If included, only the indicated datastream files will be generated. Useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each page.
+* page_sequence_separator: Optional. Default is a hypen (`-`). Character used to separate the segments of page-level filenames so the the last segment can be used to determine the page order/sequence.
 
 ### Example
 
