@@ -23,7 +23,9 @@
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
   * [Shutdown hooks](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
-* [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
+* Training materials
+  * [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
+  * [Islandora Conference 2017 workshop](https://github.com/MarcusBarnes/MIK_workshop_Islandoracon_2017)
 * [Information for developers](https://github.com/MarcusBarnes/mik/wiki/Information-for-developers)
 * Migration Guides
   * [Digital Commons migration guide](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Digital-Commons)
