@@ -113,6 +113,30 @@ input_directory
 └── 1884-02-28
 ```
 
+### Including page-level OCR files
+
+Optionally, you can add OCR files to input directories, which MIK will then add to the Islandora ingest packages. If these files are present, Islandora will use them as the OCR datastreams on page objects instead of having Islandora generate OCR. 
+
+To include page-level OCR in your input, name the OCR files the same as the corresponding page images, but give them extension `.txt`. Extending examples used above, the files would look like this:
+
+```
+1910-01-01
+  page-01.tif
+  page-01.txt
+  page-02.tif
+  page-02.txt
+```
+and
+```
+1910-01-01
+  1910-01-01-01.tif
+  1910-01-01-01.txt
+  1910-01-01-02.tif
+  1910-01-01-02.txt
+```
+
+If you include these files, you may also want to set the `[WRITER] log_missing_ocr_files` configuration setting to `TRUE` as documented below.
+
 ## Preparing the configuration file
 
 All MIK configuration files are standard INI files which contain the following sections: [SYSTEM], [CONFIG], [FETCHER], [METADATA_PARSER], [FILE_GETTER], [WRITER], [MANIPULATORS], and [LOGGING]. Entries are required unless indicated otherwise below.
@@ -212,8 +236,9 @@ This section of the CSV Newspapers toolchain's configuration file contains the f
 * generate_page_modsxml: Optional. Set to `false` if you do not want MIK to generate page-level MODS.xml files. Additional detail is provided below.
 * metadata_filename: Required. Must be 'MODS.xml'.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
-* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create a MODS.xml file for each issue (and optionally for each page) plus ann OBJ.tiff (or other extension) file for each page. If included, only the indicated datastream files will be generated. Useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each issue.
+* datastreams: Optional. A multivalued list of datastream files that you want MIK to create. If not included, MIK will create a MODS.xml file for each issue (and optionally for each page) plus ann OBJ.tiff (or other extension) file for each page. If included, only the indicated datastream files will be generated. Useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS.xml file for each issue.You can also include 'OCR' in this list if you have provided page-level OCR files in your input directory, although if you leave `datastreams[]` empty and provide page-level OCR files, they will also be copied into the ingest packages.
 * page_sequence_separator: Optional. Default is a hypen (`-`). Character used to separate the segments of page-level filenames so the the last segment can be used to determine the page order/sequence.
+* log_missing_ocr_files: Optional. Default is FALSE. Set to TRUE if you want MIK to log missing OCR files.
 
 ### Example
 
