@@ -4,6 +4,7 @@ Here is a summary of some things you should know:
 
 * MIK runs in a variety of Windows command-line shells. We recommend running MIK in Git Bash,  which is part of [Git for Windows](https://git-scm.com/download/win). In a Windows command shell and in PowerShell, post-write hook scripts sometimes fail and cause the error `Fatal Error Unable to reattach to base address` to occur. If this happens, comment out the following line in your php.ini file: `opcache.enable_cli=1 `.
   * There is a problem with Git Bash however: the MIK .ini file must be in the same directory as the `mik` script. For example, this works: `php mik --config=cartoons_config.ini`, but this does not: `php --config=mikconfigs/cartoons_config.ini`. There seems to be no way to escape the directory separator.
+* Some PHPUnit tests [incorrectly fail](https://github.com/MarcusBarnes/mik/issues/333).
 * On Windows, file paths in .ini files must follow certain conventions. Some examples, with explanations in comments, are provided in the following .ini file:
 
 ```
