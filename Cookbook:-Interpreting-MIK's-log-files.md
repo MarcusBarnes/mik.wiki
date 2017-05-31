@@ -39,6 +39,8 @@ Errors are generally more verbose, and can be somewhat difficult to read. In thi
 
 This entry looks a bit overwhelming, especially when the log file contains a lot of them. Generally speaking, the bit of information just after the timestamp will contain the error message (in this example, `"message":"Trying to get property of non-object"`), and the text at the very end of the entry (`"file":"/home/mark/Documents/hacking/mik/src/metadataparsers/mods/CsvToMods.php","line":176`) will point out the file and line number where the error occurred.
 
+If you see `metadataparsers.WARNINGs` like `Mappings file contains a row that is not in source CSV row for this object.`, confirm that the values in the left-hand column in your mapping file match the CSV or CONTENTdm source field names. This warning indicates that MIK detects a mismatch in the field specified in the log entries.
+
 ## problem_records.log
 
 ### Location
