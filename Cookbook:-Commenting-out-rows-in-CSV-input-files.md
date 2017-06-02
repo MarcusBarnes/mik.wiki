@@ -1,1 +1,0 @@
-Sometimes during testing CSV toolchains, it is useful to skip potentially problematic rows in CSV input files. To comment out a row, place a pound sign (`#`) at the beginning of the field identfied as the `record_key` in your .ini file. For example, 
