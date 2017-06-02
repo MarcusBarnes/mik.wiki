@@ -12,6 +12,7 @@ Requirements of the CSV file used as the input for this toolchain are that
 * each record in the CSV file corresponds to one book
 * one of the fields contains a unique identifier for each row in the file (this column is defined in the [FETCHER] section's "record_key" configuration  setting, as described below), and
 * one of the fields contains the name of the directory where the books's page files are located (this column is defined in the [FILE_GETTER] section's "file_name_field" configuration  setting, as described below).
+* you can [comment out](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Commenting-out-records-in-CSV-input-files) problematic records in CSV input files.
 
 A sample metadata CSV file, each row describing a single book, looks like this:
 
