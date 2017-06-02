@@ -14,7 +14,7 @@ Requirements of the CSV file used as the input for this toolchain are:
 * for child objects that have their own metadata, one of the fields contains a unique identifier for each child, expressed as the child's sequence (order) in its parent compound object in the file (in the [FETCHER] section's "child_key" configuration  setting, as described below)
 * one of the fields contains the name of the subdirectory that contains children files for each of the compound objects (in the [FILE_GETTER] section's "compound_directory_field" configuration  setting, as described below).
 
-Records that contain line returns are allowed in the CSV file, as long as those fields are enclosed (wrapped) in double quotation marks or some other valid enclosure characters.
+Records that contain line returns are allowed in the CSV file, as long as those fields are enclosed (wrapped) in double quotation marks or some other valid enclosure characters. Also note that you can [comment out](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Commenting-out-records-in-CSV-input-files) problematic parent-level records in CSV input files.
 
 ## Preparing the content files
 
