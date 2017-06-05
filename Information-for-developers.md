@@ -30,6 +30,10 @@ If you write tests for input validators, run:
 
 `phpunit --group inputvalidators --bootstrap vendor/autoload.php tests`
 
+## Generating sample configurations and data
+
+MIK provides a utility script that allow you to generate configuation (an .ini file and a mappings file) and sample data (a CSV metadata file and images) for use in development, testing, and as part of pull requests (where you are expected to provide configuration and sample data to assist in code testing/review). 
+
 # Extending MIK
 
 MIK can be extended by using standard object-oriented PHP development techniques. The various components pictured in the overview diagram represent groups of object-oriented PHP code:
