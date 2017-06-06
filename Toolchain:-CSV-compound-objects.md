@@ -92,7 +92,7 @@ This section of the configuration file contains the following entries:
 * field_enclosure: Optional. Default is double quotation mark (`"`). The string or character used in the CSV file to wrap values of fields that contain spaces.
 * escape_character: Optional. Default is backslash (`\`). The string or character used in the CSV file to escape field delimiters or field enclosure characters within field values.
 * use_cache: Optional. Set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
-* record_key: The column label identifying the field that contains each record's unique identifier within the CSV file.
+* record_key: Required. The column label identifying the field that contains each record's unique identifier within the CSV file.
 * child_key: Required. The column label identifying the field that contains the sequence number of the child object that the row's metadata applies to. Leave blank in rows that apply to parent compound objects.
 
 #### Example
