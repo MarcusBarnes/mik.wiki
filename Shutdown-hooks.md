@@ -19,12 +19,13 @@ Unlike post-write hook scripts, shutdown hook scripts are run as foreground proc
 
 ## Example shutdown scripts
 
-MIK provides two shutdown scripts that are ready to use. Register them in your .ini file like this:
+MIK provides three shutdown scripts that are ready to use. Register them in your .ini file like this:
 
 ```
 [WRITER]
 shutdownhooks[] = "php extras/scripts/shutdownhooks/apply_xslt_with_saxon.php"
 shutdownhooks[] = "php extras/scripts/shutdownhooks/delete_temp_files.php"
+shutdownhooks[] = "php extras/scripts/shutdownhooks/create_structure_files.php"
 ```
 
 The first, developed by Louisiana State University Library, runs a set of XSLT 2.0 cleanup tasks on MODS XML files. To use this script, you will need to have Saxon installed and will need to add the following section to your .ini file:
@@ -43,3 +44,5 @@ stylesheets[] = 'extras/lsu/xsl/OrderedTemplates.xsl'
 This script also illustrates how to use [Monolog](https://github.com/Seldaek/monolog) for logging within shutdown scripts.
 
 The second included shutdown script, `delete_temp_files.php`, simply deletes the contents of the MIK temporary directory. You may want to use this shutdown script while you are testing the generation of MODS XML files.
+
+`create_structure_files.php` generates `structure.xml` for compound objects, for use with the [Islandora Compound Batch](https://github.com/MarcusBarnes/islandora_compound_batch) module. If you use this shutdown hook script, you will not need to generate `structure.xml` files in a separate step as described in that module's README file - you can have MIK do it for you.
