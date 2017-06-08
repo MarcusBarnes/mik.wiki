@@ -32,7 +32,54 @@ If you write tests for input validators, run:
 
 ## Generating sample configurations and data
 
-MIK provides a utility script that allow you to generate configuation (an .ini file and a mappings file) and sample data (a CSV metadata file and images) for use in development, testing, and as part of pull requests (where you are expected to provide configuration and sample data to assist in code testing/review). 
+MIK provides a utility script that allow you to generate configuation (an .ini file and a mappings file) and sample data (a CSV metadata file and images) for use in development, testing, and as part of pull requests (where you are expected to provide configuration and sample data to assist in code testing/review).
+
+For example, to generate sample configuration and input data for single-file objects, run within your MIK directory:
+
+`php extras/scripts/samplecontentgenerator/generate.php -id single-test /tmp/single`
+
+This will produce output in `/tmp/single` that looks like this:
+
+```
+/tmp/single/
+├── file1.jpg
+├── file2.jpg
+├── file3.jpg
+├── file4.jpg
+├── file5.jpg
+├── single-test.ini
+├── single-test_mappings.csv
+└── single-test_metadata.csv
+```
+If you run the following command:
+
+`php extras/scripts/samplecontentgenerator/generate.php -m compound -id compound-test /tmp/compound`
+
+You will get output in `/tmp/compound` like this:
+
+```
+/tmp/compound/
+├── compoundobject1
+│   ├── image_01.tif
+│   └── image_02.tif
+├── compoundobject2
+│   ├── image_01.tif
+│   └── image_02.tif
+├── compoundobject3
+│   ├── image_01.tif
+│   └── image_02.tif
+├── compoundobject4
+│   ├── image_01.tif
+│   └── image_02.tif
+├── compoundobject5
+│   ├── image_01.tif
+│   └── image_02.tif
+├── compound-test.ini
+├── compound-test_mappings.csv
+└── compound-test_metadata.csv
+```
+
+Other supported content models are 'books' and 'newspapers'. Run `php extras/scripts/samplecontentgenerator/generate.php --help` for more information.
 
 # Extending MIK
 
