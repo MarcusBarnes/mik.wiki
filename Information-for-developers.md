@@ -231,7 +231,7 @@ php pwhs.php image01 image12,image13,image14 /my/mik.ini
 
 ## Writing shutdown scripts
 
-Shudtown scripts run after MIK has written all of the ingest packages. More information is available in the [overview](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks). Like post-write hook scripts, they do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
+Shutdown scripts run after MIK has written all of the ingest packages. More information is available in the [overview](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks). Like post-write hook scripts, they do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
 
 ```php
 <?php
@@ -254,7 +254,7 @@ function delete_temp_files($temp_dir) {
     }
 }
 ```
-Like post-write hook scripts, shutdown scripts are run as background processes, so they can  can slso be difficult to troubleshoot. Shutdown scripts take only one parameter, the path to the .ini file. For example, if script is called `shutdown.php`, you can run it as:
+Unlike post-write hook scripts, shutdown scripts are run as foreground processes. Shutdown scripts take only one parameter, the path to the .ini file. They are also easier to debug than post-write hook scripts. You can run a shutdown script easily outside of MIK by passing the path to the .ini file as a parameter. For example, if your script is called `shutdown.php`, you can run it as:
 
 ```
 php shutdown.php /my/mik.ini
