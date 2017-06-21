@@ -110,7 +110,7 @@ child_key = Child
 
 This section of the CSV toolchain's configuration file contains the following entries:
 
-* class: Required. Must be 'mods\CsvToMods'.
+* class: Required.  Must be 'mods\CsvToMods' or 'templated\Templated'. Use the former if [simple source field-to-MODS-element mappings](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) are sufficient for your needs, the latter if your source metadata requires [complex logic](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Templated-Metadata-Parser) to be converted to MODS.
 * mapping_csv_path: Required. The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
 * repeatable_wrapper_elements: Optional. By default MIK reduces repeated top-level wrapper MODS elements (same element name with the same attributes) down to a single instance of the element. This setting lets you indicate which elements you want to be repeated (i.e, have multiple of) in your MODS. The most common use for this setting is to allow repeated `<extension>` elements.
 
