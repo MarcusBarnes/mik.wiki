@@ -85,7 +85,7 @@ record_key = pointer
 
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
-* class: Required. Must be 'mods\CdmToMods'.
+* class: Required. Must be 'mods\CdmToMods' or 'templated\Templated'. Use the former if [simple source field-to-MODS-element mappings](https://github.com/MarcusBarnes/mik/wiki/The-mappings-file) are sufficient for your needs, the latter if your source metadata requires [complex logic](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Templated-Metadata-Parser) to be converted to MODS.
 * alias: Required. The CONTENTdm alias (collection string) for the source collection, without the leading `/`.
 * ws_url: Required.  full URL to your CONTENTdm server's web services API endpoint.
 * mapping_csv_path: The path, either full or relative to the `mik` script, where the metadata mapppings file is located.
