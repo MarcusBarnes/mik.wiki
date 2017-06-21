@@ -463,7 +463,7 @@ To run the tests, in your mik directory, run:
 
 ## Utility functions
 
-https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Inspecting-a-variable's-value
+Currently, MIK provides only one utility function intended for use during development and troubleshooting. It is described at https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Inspecting-a-variable's-value.
 
 
 
