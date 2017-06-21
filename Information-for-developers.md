@@ -83,11 +83,15 @@ Other supported content models are 'books' and 'newspapers'. Run `php extras/scr
 
 # Extending MIK
 
+From a workflow perspective, MIK loops through a set of records and writes out an Islandora ingest package for each one.
+
+At the code level, the `mik` script gets a list of records from a Fetcher, and for each record, invokes a Writer, which assembles the metadata and any children (e.g., page of a newspaper issue) of the object described in the metadata record. The Writer's `writePackages()` method generates the MODS (via a MetadataParser) and any content files (via a FileGetter), and writes out everything to an Islandora ingest package. The values in the .ini file tell these components where to get their input data, what manipulators to apply, where to log things, and where to write out the packages.
+
 MIK can be extended by using standard object-oriented PHP development techniques. The various components pictured in the overview diagram represent groups of object-oriented PHP code:
 
 ![MIK details](https://www.dropbox.com/s/ejh8cfwdecehivr/MIK_overview.png?dl=1)
 
-MIK uses multiple fetcher classes, metadata parser classes, file getter classes, and writer classes, plus multiple manipulator classes. A representation of the class layout (with some classes removed for brevity) is:
+MIK provides multiple fetcher classes, metadata parser classes, file getter classes, and writer classes, plus multiple manipulator classes. A representation of the class layout (with some classes removed for brevity) is:
 
 ```
 mik/src
