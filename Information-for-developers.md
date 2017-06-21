@@ -83,7 +83,7 @@ Other supported content models are 'books' and 'newspapers'. Run `php extras/scr
 
 # Extending MIK
 
-From a workflow perspective, MIK loops through a set of records and writes out an Islandora ingest package for each one.
+From a high-level workflow perspective, MIK loops through a set of records and writes out an Islandora ingest package for each one.
 
 At the code level, the `mik` script gets a list of records from a Fetcher, and for each record, invokes a Writer, which assembles the metadata and any children (e.g., page of a newspaper issue) of the object described in the metadata record. The Writer's `writePackages()` method generates the MODS (via a MetadataParser) and any content files (via a FileGetter), and writes out everything to an Islandora ingest package. The values in the .ini file tell these components where to get their input data, what manipulators to apply, where to log things, and where to write out the packages.
 
