@@ -18,4 +18,4 @@ This manipulator does not take any parameters.
 
 # Functionality
 
-The CONTENTdm compound object toolchain will create ingest packages for children of compound objects. For collections that contain both compound and non-compound objects, we need a way of fetching only those objects that were not included as part of compound objects. This fetcher manipulator does that by only including objects that do not have a parent and that are not compound.
+The CONTENTdm compound object toolchain will create ingest packages for children of compound objects. For collections that contain both compound and non-compound objects, we need a way of fetching only those objects that are not compound objects. This fetcher manipulator does that by only including objects that do not have a parent and that are not compound.
