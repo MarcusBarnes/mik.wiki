@@ -1,10 +1,41 @@
 > This guide is still being developed. Let us know if you have any questions!
 
+# Table of contents
+
+* [Overview](#overview)
+  * [Autoloading classes](#autoloading)
+  * [Coding standards](#codingstandards)
+  * [Running tests](#tests)
+  * [Generating sample configurations and data](#generatingsampleconfigs)
+* [Extending MIK](#extendingmik)
+  * [Configure before you code](#configurebeforeyoucode)
+  * [Writing manipulators](#writingmanipulators)
+    * [Fetcher manipulators]
+    * [Metadata manipulators]
+  * [Writing post-write hook scripts]
+  * [Writing shutdown scripts]
+  * [Writing fetchers, file getters, metadata parsers, and writers]
+    * [Adding only a single toolchain component]
+    * [Adding multiple toolchain components]
+  * [Required functions in subclassed components]
+    * [Fetchers]
+    * [Metadata parsers]
+    * [File getters]
+    * [Writers]
+  * [Understanding MIK's log files]
+  * [Writing tests]
+  * [Utility functions]
+  
+
+<a name="overview"/>
+
 # Overview
 
 We want MIK to be useful to as many people as possible. MIK is designed to be extended and enhanced, and offers a number of ways that users can contribute. This guide provides information for developers who want to contribute to MIK or who can help us fix bugs.
 
 Our [CONTRIBUTING.md](https://github.com/MarcusBarnes/mik/blob/master/CONTRIBUTING.md) file provides some general information on reporting issues, opening pull requests, etc.
+
+<a name="autoloading"/>
 
 ## Autoloading classes
 
@@ -14,11 +45,15 @@ MIK uses Composer's `vendor/autoload.php`. When creating classes (or modifying t
 
 `composer update`
 
+<a name="codingstandards"/>
+
 ## Coding standards
 
 Use the PSR-2 coding standard for any new code.  You can check your work using PHP Code Sniffer by issuing the following command from within the mik directory:
 
 `vendor/bin/phpcs --standard=PSR2 yourfile.php`
+
+<a name="tests"/>
 
 ## Running tests
 
@@ -29,6 +64,8 @@ From within the mik directory, run:
 If you write tests for input validators, run:
 
 `phpunit --group inputvalidators --bootstrap vendor/autoload.php tests`
+
+<a name="generatingsampleconfigs"/>
 
 ## Generating sample configurations and data
 
@@ -80,6 +117,8 @@ You will get output in `/tmp/compound` like this:
 ```
 
 Other supported content models are 'books' and 'newspapers'. Run `php extras/scripts/samplecontentgenerator/generate.php --help` for more information.
+
+<a name="extendingmik" />
 
 # Extending MIK
 
@@ -148,6 +187,8 @@ As described below, making MIK work with new sources of data involves subclassin
 
 Post-write hook and shutdown scripts are not classes, so they do not live within the class tree. They can be located anywhere, since you refer to them explicitly in your .ini file.
 
+<a name="configurebeforeyoucode" />
+
 ## Configure before you code
 
 MIK is highly configurable. Before you write any code to extend MIK, determine if what you want to do can be accomplished via settings in your .ini file.
@@ -155,6 +196,8 @@ MIK is highly configurable. Before you write any code to extend MIK, determine i
 In particular, MIK's manipulators, which are registered in an .ini file's `[MANIPULATORS]` section, can add a lot of extra functionality to toolchains. Many manipulators take parameters, which lets you further customize them. The [overview](https://github.com/MarcusBarnes/mik/wiki/Manipulators) provides links to the wiki pages for some manipulators. Take a look in the source code directories for the [fetcher manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/fetchermanipulators) and [metadata manipulators](https://github.com/MarcusBarnes/mik/tree/master/src/metadatamanipulators).
 
 The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) also documents many features and capabilities that might meet your needs.
+
+<a name="writingmanipulators" />
 
 ## Writing manipulators
 
@@ -442,9 +485,9 @@ metadatamanipulators[] = "SplitRepeatedValuesInJson|Subjects|;"
 path_to_log = "/tmp/csv_to_json_output/mik.log"
 path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 ```
-### Required functions
+## Required functions in subclassed components
 
-#### Fetchers
+### Fetchers
 
 ```php
 
@@ -487,7 +530,7 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     }
 ```
 
-#### Metadataparsers
+### Metadataparsers
 
 ```php
     /**
@@ -504,7 +547,7 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     }
 ```
 
-#### Filegetters
+### Filegetters
 
 ```php
     /**
@@ -540,7 +583,7 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     }
 ```
 
-#### Writers
+### Writers
 
 ```php
 
