@@ -8,7 +8,7 @@ Parser | Pros | Cons
 --- | --- | ---
 `mods\CsvToMods` and `mods\CdmToMods` | Can use configure-and-run metadata manipulators | Require mappings files, which can be tricky to create
 `mods\CsvToMods` and `mods\CdmToMods` | Use simple one-to-one mappings between source and output metadata structures  |
-`templated\Templated` | Avoids mappings files  | Cannot use configure-and-run metadata manipulators
+`templated\Templated` | Avoids mappings files  | Cannot use configure-and-run metadata manipulators (other than the [SimpleReplaceTemplated](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-SimpleReplaceTemplated) manipulator)
 `templated\Templated` | Allows the use of Twig's control structures and filters | 
 
 ## Example usage
