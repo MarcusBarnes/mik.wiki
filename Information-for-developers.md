@@ -442,6 +442,16 @@ metadatamanipulators[] = "SplitRepeatedValuesInJson|Subjects|;"
 path_to_log = "/tmp/csv_to_json_output/mik.log"
 path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 ```
+### Required functions
+
+#### Fetchers
+
+#### Metadataparsers
+
+#### Filegetters
+
+
+#### Writers
 
 ## Understanding MIK's log files
 
