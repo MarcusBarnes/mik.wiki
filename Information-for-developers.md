@@ -446,12 +446,116 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 
 #### Fetchers
 
+```php
+
+ /**
+    * Return an array of records.
+    *
+    * @param $limit int
+    *   The number of records to get.
+    *
+    * @return object The records.
+    */
+    public function getRecords($limit = null)
+    {
+    }
+
+    /**
+     * Implements fetchers\Fetcher::getNumRecs.
+     *
+     * Returns the number of records under consideration.
+     *    For CSV, this will be the number_format(number)ber of rows of data with a unique index.
+     *
+     * @return total number of records
+     */
+    public function getNumRecs()
+    {
+    }
+
+    /**
+     * Implements fetchers\Fetcher::getItemInfo
+     *
+     * Returns a hashed array or object containing a record's information.
+     *
+     * @param string $recordKey the unique record_key
+     *      For CSV, this will the the unique id assisgned to a row of data.
+     *
+     * @return object The record.
+     */
+    public function getItemInfo($recordKey)
+    {
+    }
+```
+
 #### Metadataparsers
+
+```php
+    /**
+     * Gets the JSON metadata for a specific object.
+     *
+     * @param string $record_key
+     *   The object's record key.
+     *
+     * @return string
+     *   The serialized (XML, JSON, etc.) version of the object's metadata.
+     */
+    public function metadata($record_key)
+    {
+    }
+```
 
 #### Filegetters
 
+```php
+    /**
+     * Placeholder method needed because it's called in the main loop in mik.
+     * PDF documents don't have any children.
+     */
+    public function getChildren($pointer)
+    {
+    }
+
+    /**
+     * @param string $record_key
+     *
+     * @return string $path_to_file
+     */
+    public function getFilePath($record_key)
+    {
+        // CsvSingleFile
+    }
+
+   /**
+     * Retrives the file from CONTENTdm.
+     *
+     * @param string $pointer
+     *  The CONTENTdm pointer of the object containing the file.
+     *
+     * @return mixed
+     *  The path to the downloaded file, or false.
+     */
+    public function getFileContent($pointer)
+    {
+        // CdmSingleFile
+    }
+```
 
 #### Writers
+
+```php
+
+    /**
+     * Write folders and files.
+     */
+    public function writePackages($metadata, $pages, $record_id)
+    {
+    }
+
+    public function writeMetadataFile($metadata, $path, $overwrite = true)
+    {
+    }
+```
+
 
 ## Understanding MIK's log files
 
