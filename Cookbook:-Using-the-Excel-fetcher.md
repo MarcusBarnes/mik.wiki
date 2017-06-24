@@ -14,6 +14,18 @@ To use this fetcher in the CSV toolchains, use "Excel" as the value of the `[FET
 [FETCHER]
 class = Excel
 ```
+The Excel fetcher requires `input_file`, `temp_directory`, and `record_key` values, just like the Csv fetcher:
+
+```
+[FETCHER]
+class = Excel
+input_file = "/home/mark/Downloads/cartoons.xslx"
+temp_directory = "/tmp/cartoons_temp"
+record_key = "CartoonID"
+```
+
+However, the Excel fetcher does not need the CSV-specific values `field_delimiter`, `field_enclosure`, and `escape_character`.
+
 Note that the Excel fetcher only replaces its Csv equivalent. The other components in the Csv toolchains (the file getter, metadata parser, and writer), all remain the same. For example, if you wanted to use the Excel fetcher with the CsvSingleFile toolchain, the `class` entries in your .ini file would look like this:
 
 ```
