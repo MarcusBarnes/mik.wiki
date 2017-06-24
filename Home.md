@@ -22,7 +22,6 @@
   * [Manipulators](https://github.com/MarcusBarnes/mik/wiki/Manipulators)
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
   * [Shutdown hooks](https://github.com/MarcusBarnes/mik/wiki/Shutdown-hooks)
-* [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
 * Training materials
   * [Tutorial](https://github.com/MarcusBarnes/mik/wiki/Tutorial)
   * [Islandora Conference 2017 workshop](https://github.com/MarcusBarnes/MIK_workshop_Islandoracon_2017)
@@ -31,3 +30,4 @@
   * [Digital Commons migration guide](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Digital-Commons)
   * [Legacy SQL database using the CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Simon-Fraser-University-Library-Editorial-Cartoons-Collection)
   * [CONTENTdm](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-CONTENTdm)
+* [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
