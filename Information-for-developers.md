@@ -10,11 +10,11 @@
 * [Extending MIK](#extendingmik)
   * [Configure before you code](#configurebeforeyoucode)
   * [Writing manipulators](#writingmanipulators)
-    * [Fetcher manipulators]
-    * [Metadata manipulators]
-  * [Writing post-write hook scripts]
-  * [Writing shutdown scripts]
-  * [Writing fetchers, file getters, metadata parsers, and writers]
+    * [Fetcher manipulators](#writingfetchermanipulators)
+    * [Metadata manipulators](#writingmetadatamanipulators)
+  * [Writing post-write hook scripts](#writingpostwritehookscripts)
+  * [Writing shutdown scripts](#writingshutdownscripts)
+  * [Writing fetchers, file getters, metadata parsers, and writers](#writingcomponents)
     * [Adding only a single toolchain component]
     * [Adding multiple toolchain components]
   * [Required functions in subclassed components]
@@ -205,6 +205,8 @@ The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) al
 
 Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file.
 
+<a name="writingfetchermanipulators" />
+
 ### Fetcher manipulators
 
 Good examples are:
@@ -216,6 +218,8 @@ Good examples are:
   * sample configuration: `fetchermanipulators[] = "SpecificSet|/tmp/record_ids.txt"`
   * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-SpecificSet)
 
+<a name="writingmetadatamanipulators" />
+
 ### Metadata manipulators
 
 Good examples are:
@@ -226,6 +230,8 @@ Good examples are:
 * [Insert XML from Template](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/InsertXmlFromTemplate.php)
   * sample configuration: `metadatamanipulators[] = "InsertXmlFromTemplate|null4|/tmp/twigtemplates/related_item.xml`
   * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
+
+<a name="writingpostwritehookscripts" />
 
 ## Writing post-write hook scripts
 
@@ -271,6 +277,7 @@ The same script run using children record keys as its second argument is:
 ```
 php pwhs.php image01 image12,image13,image14 /my/mik.ini
 ```
+<a name="writingshutdownscripts" />
 
 ## Writing shutdown scripts
 
@@ -302,6 +309,8 @@ Unlike post-write hook scripts, shutdown scripts are run as foreground processes
 ```
 php shutdown.php /my/mik.ini
 ```
+
+<a name="writingcomponents" />
 
 ## Writing fetchers, file getters, metadata parsers, and writers
 
@@ -620,7 +629,8 @@ To run the tests, in your mik directory, run:
 
 ## Utility functions
 
-Currently, MIK provides only one utility function intended for use during development and troubleshooting. It is described at https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Inspecting-a-variable's-value.
+Currently, MIK provides a [utility function](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Inspecting-a-variable's-value) to log a variable's value, intended for use during development and troubleshooting.
+
 
 
 
