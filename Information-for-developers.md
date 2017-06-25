@@ -523,7 +523,8 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
      * Implements fetchers\Fetcher::getNumRecs.
      *
      * Returns the number of records under consideration.
-     *    For CSV, this will be the number_format(number)ber of rows of data with a unique index.
+     *    For CSV, this will be the number_format(number)ber of rows of data
+     *    with a unique index.
      *
      * @return total number of records
      */
