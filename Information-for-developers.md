@@ -642,7 +642,7 @@ fetcher manipulators registered in the `[MANIPULATORS]` section of the toolchain
 
 ```php
     /**
-     * Gets the JSON metadata for a specific object.
+     * Gets the serialized metadata file (MODS, DC, etc.) for a specific object.
      *
      * @param string $record_key
      *   The object's record key.
@@ -660,13 +660,23 @@ fetcher manipulators registered in the `[MANIPULATORS]` section of the toolchain
 
 ```php
     /**
-     * Placeholder method needed because it's called in the main loop in mik.
-     * PDF documents don't have any children.
+     * Array of record keys for children of the current object
+     * (e.g., pages of a newspaper issue). Filegetters for content
+     * models that do not have children (PDF, image, etc.) must implement
+     * this method and return an empty array.
+     *
+     * @param string $record_key
+     *
+     * @return array
      */
-    public function getChildren($pointer)
+    public function getChildren($record_key)
     {
     }
+```
+The name of the method that returns locations of files varies across toolchains. Some FileGetter classes that deal with single file objects (CsvSingleFile and the Oaipmh* filegetters) implement a `getFilePath()` method:
 
+
+```php
     /**
      * @param string $record_key
      *
@@ -676,21 +686,10 @@ fetcher manipulators registered in the `[MANIPULATORS]` section of the toolchain
     {
         // CsvSingleFile
     }
-
-   /**
-     * Retrives the file from CONTENTdm.
-     *
-     * @param string $pointer
-     *  The CONTENTdm pointer of the object containing the file.
-     *
-     * @return mixed
-     *  The path to the downloaded file, or false.
-     */
-    public function getFileContent($pointer)
-    {
-        // CdmSingleFile
-    }
 ```
+
+There is little consistency in other filegetter subclasses, since the exact method is hard-coded in the toolchain's Writer subclass. To make matter even more confusing, some filegetters have functions that identify master files and files retrieved from a remote server (e.g., Cdm* filegetters), while others have functions that are inconsitenly named but do essentially the same thing (CsvCompound's `getCpdSourcePath()`, CsvBook's `getBookSourcePath()`, and CsvNewspaper's `getIssueSourcePath()`).
+
 
 <a name="usingconfigoptions" />
 
