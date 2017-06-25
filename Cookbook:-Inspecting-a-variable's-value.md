@@ -12,7 +12,7 @@ MIK provides a utility function that dumps the contents of a variable. This func
  *   The full path to a log file. Defaults to the system's
  *   temp directory with a filename of 'mik_dumper.txt'.
  */
-function dump($variable, $label = null, $destination = null) {}
+function dump($variable, $label = null, $dest = null) {}
 ```
 The default directory of the destination output file is determined by PHP's [sys_get_temp_dir](http://php.net/manual/en/function.sys-get-temp-dir.php) function, usually "/tmp" on Linux and OSX systems and "C:\Windows\Temp" on Windows systems.
 
