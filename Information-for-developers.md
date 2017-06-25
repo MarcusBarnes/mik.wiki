@@ -15,11 +15,12 @@
   * [Writing fetchers, file getters, metadata parsers, and writers](#writingcomponents)
     * [Adding only a single toolchain component](#addingasinglecomponent)
     * [Adding multiple toolchain components](#addingmultiplecomponents)
-  * [Required functions in subclassed components](#requiredfunctions)
+  * [Required properties functions in subclassed components](#requiredfunctions)
     * [Fetchers](#requiredfunctionsfetchers)
     * [Writers](#requiredfunctionswriters)
     * [Metadataparsers](#requiredfunctionsmetadataparsers)
     * [Filegetters](#requiredfunctionsfilegetters)
+    * [Using configuration options in your subclasses](#usingconfigoptions)
   * [Understanding MIK's log files](#understandinglogfiles)
   * [Writing tests](#writingtests)
   * [Utility functions](#utilityfunctions)
@@ -179,11 +180,11 @@ mik/src
     ├── CdmCompound.php
     ├── CsvSingleFile.php
     ├── Oaipmh.php
-    └── Writer.php
+    └── Writer.ph
 ```
-As described below, making MIK work with new sources of data involves subclassing new fetchers, file getters, metadata parsers, writers, and manipulators.
+As described below, making MIK work with new sources of data involves [subclassing](#writingcomponents) new fetchers, file getters, metadata parsers, writers, and manipulators.
 
-Post-write hook and shutdown scripts are not classes, so they do not live within the class tree. They can be located anywhere, since you refer to them explicitly in your .ini file.
+Post-write hook and shutdown scripts are not classes, so they do not live within the class tree. They can be located anywhere (but are by convention located in MIK's `extras/scripts` subdirectory), since you refer to them explicitly in your .ini file.
 
 <a name="configurebeforeyoucode" />
 
@@ -199,7 +200,7 @@ The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) al
 
 ## Writing manipulators
 
-\[We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117\]
+> We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117
 
 Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file.
 
@@ -270,7 +271,7 @@ If you add a new manipulator, you must run `composer dump-autoload`.
 
 ## Writing post-write hook scripts
 
-Post-write hook scripts apply actions to each ingest package immeditely after it is written out by MIK. More information is available in the [Overview](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks). They do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
+Post-write hook scripts apply actions to each ingest package immeditely after it is written out by MIK. More information is available in the [overview](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks). They do not typically use MIK's core fetcher, file getter, metadata parse, and writer classes, although they may if necessary.
 
 Sample:
 
@@ -536,7 +537,7 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 
 <a name="requiredfunctions" />
 
-## Required functions in subclassed components
+## Required properties and functions in subclassed components
 
 As described ealier, the `mik` script gets a list of records from a Fetcher, and for each record, invokes a Writer, which assembles the metadata and any children of the object described in the metadata record. The Writer's `writePackages()` method generates the MODS or DC XML via the MetadataParser's `metadata()` method and any content files via a FileGetter's `getFilePath()` or equivalent method, and writes out everything to an Islandora ingest package.
 
@@ -691,6 +692,11 @@ fetcher manipulators registered in the `[MANIPULATORS]` section of the toolchain
     }
 ```
 
+<a name="usingconfigoptions" />
+
+### Using configuration options in your subclasses
+
+> @todo: explain how .ini file options can be accessed within classes.
 
 <a name="understandinglogfiles" />
 
