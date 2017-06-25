@@ -1,7 +1,5 @@
 > This guide is still being developed. Let us know if you have any questions!
 
-# Table of contents
-
 * [Overview](#overview)
   * [Autoloading classes](#autoloading)
   * [Coding standards](#codingstandards)
@@ -15,16 +13,16 @@
   * [Writing post-write hook scripts](#writingpostwritehookscripts)
   * [Writing shutdown scripts](#writingshutdownscripts)
   * [Writing fetchers, file getters, metadata parsers, and writers](#writingcomponents)
-    * [Adding only a single toolchain component]
-    * [Adding multiple toolchain components]
-  * [Required functions in subclassed components]
-    * [Fetchers]
-    * [Metadata parsers]
-    * [File getters]
-    * [Writers]
-  * [Understanding MIK's log files]
-  * [Writing tests]
-  * [Utility functions]
+    * [Adding only a single toolchain component](#addingasinglecomponent)
+    * [Adding multiple toolchain components](#addingmultiplecomponents)
+  * [Required functions in subclassed components](#requiredfunctions)
+    * [Fetchers](#requiredfunctionsfetchers)
+    * [Metadata parsers](#requiredfunctionsmetadataparsers)
+    * [File getters](#requiredfunctionsfilegetters)
+    * [Writers](#requiredfunctionswriters)
+  * [Understanding MIK's log files](#understandinglogfiles)
+  * [Writing tests](#writingtests)
+  * [Utility functions](#utilityfunctions)
   
 
 <a name="overview"/>
@@ -314,6 +312,8 @@ php shutdown.php /my/mik.ini
 
 ## Writing fetchers, file getters, metadata parsers, and writers
 
+<a name="addingasinglecomponent" />
+
 ### Adding only a single toolchain component
 
 MIK has been designed so that is possible to add new fetchers, file getters, metadata parsers, and writers that can be used with components from existing toolchains. A good illustration of this is the file getters used with the OAI-PMH toolchains. Most repositories that provide an OAI-PMH gateway follow the standard closely. However, the [OAI-PMH specification](http://www.openarchives.org/) only deals with how metadata (such as Dublin Core) about objects in a repository should be shared; it is completely silent on how PDFs, image files, and other non-metadata content for the objects described in the Dublin Core metadata can be retrieved. To make MIK capable of migrating content from a new OAI-PMH compliant repository platform, all you need to do is add a specialized file getter. The fetcher, metadata manuipulator, and writer that are part of the other OAI-PMH toolchains should work.
@@ -436,6 +436,8 @@ datastream_ids[] = OBJ
 datastream_ids[] = PDF
 ```
 
+<a name="addingmultiplecomponents" />
+
 ### Adding multiple toolchain components
 
 In most cases, you will only have to write one new component, as explained above. In others, you may need to write multiple new components. As an example, pretend that we want a toolchain that fetches from a source not addressed in MIK's current set of toolchains, and that generates content for ingestion into some other repository platform.
@@ -494,7 +496,12 @@ metadatamanipulators[] = "SplitRepeatedValuesInJson|Subjects|;"
 path_to_log = "/tmp/csv_to_json_output/mik.log"
 path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 ```
+
+<a name="requiredfunctions" />
+
 ## Required functions in subclassed components
+
+<a name="requiredfunctionsfetchers" />
 
 ### Fetchers
 
@@ -539,6 +546,8 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     }
 ```
 
+<a name="requiredfunctionsmetadataparsers" />
+
 ### Metadataparsers
 
 ```php
@@ -555,6 +564,7 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     {
     }
 ```
+<a name="requiredfunctionsfilegetters" />
 
 ### Filegetters
 
@@ -592,6 +602,8 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     }
 ```
 
+<a name="requiredfunctionswriters" />
+
 ### Writers
 
 ```php
@@ -608,10 +620,13 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     }
 ```
 
+<a name="understandinglogfiles" />
 
 ## Understanding MIK's log files
 
 While developing for MIK you will need to refer to the log files it writes out. This [cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Interpreting-MIK's-log-files) provides a detailed overview of the log files.
+
+<a name="writingtests" />
 
 ## Writing tests
 
@@ -626,6 +641,8 @@ To run the tests, in your mik directory, run:
 `phpunit --exclude-group inputvalidators --bootstrap vendor/autoload.php tests`
 
 `phpunit --group inputvalidators --bootstrap vendor/autoload.php tests`
+
+<a name="utilityfunctions" />
 
 ## Utility functions
 
