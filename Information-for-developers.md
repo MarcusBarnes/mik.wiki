@@ -17,9 +17,9 @@
     * [Adding multiple toolchain components](#addingmultiplecomponents)
   * [Required functions in subclassed components](#requiredfunctions)
     * [Fetchers](#requiredfunctionsfetchers)
-    * [Metadata parsers](#requiredfunctionsmetadataparsers)
-    * [File getters](#requiredfunctionsfilegetters)
     * [Writers](#requiredfunctionswriters)
+    * [Metadataparsers](#requiredfunctionsmetadataparsers)
+    * [Filegetters](#requiredfunctionsfilegetters)
   * [Understanding MIK's log files](#understandinglogfiles)
   * [Writing tests](#writingtests)
   * [Utility functions](#utilityfunctions)
@@ -203,9 +203,26 @@ The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) al
 
 Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file.
 
+> @todo: describe how parameters work.
+
 <a name="writingfetchermanipulators" />
 
 ### Fetcher manipulators
+
+Fetcher manipulators must implement a `manipulate()` method, whose signature is:
+
+```php
+    /** 
+     * @param array $all_records
+     *   All of the records from the fetcher.
+     *
+     * @return array $filtered_records
+     *   An array of records that pass the test(s) defined in the fetcher manipulator.
+     */
+    public function manipulate($all_records)
+    {
+    }
+```
 
 Good examples are:
 
@@ -220,6 +237,24 @@ Good examples are:
 
 ### Metadata manipulators
 
+Metadata manipulator classes must implement the `manipulate()` method, whose signature is:
+
+```php
+    /**
+     * General manipulate wrapper method.
+     *
+     *  @param string $input
+     *     The XML fragment to be manipulated.
+     *
+     * @return string
+     *     One of the manipulated XML fragment, the original input XML if the
+     *     input is not the fragment we are interested in, or an empty string.
+     */
+    public function manipulate($input)
+    {
+    }
+```
+
 Good examples are:
 
 * [Simple Replace](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/SimpleReplace.php)
@@ -228,6 +263,8 @@ Good examples are:
 * [Insert XML from Template](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/InsertXmlFromTemplate.php)
   * sample configuration: `metadatamanipulators[] = "InsertXmlFromTemplate|null4|/tmp/twigtemplates/related_item.xml`
   * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
+
+If you add a new manipulator, you must run `composer dump-autoload`.
 
 <a name="writingpostwritehookscripts" />
 
@@ -501,6 +538,10 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 
 ## Required functions in subclassed components
 
+As described ealier, the `mik` script gets a list of records from a Fetcher, and for each record, invokes a Writer, which assembles the metadata and any children of the object described in the metadata record. The Writer's `writePackages()` method generates the MODS or DC XML via the MetadataParser's `metadata()` method and any content files via a FileGetter's `getFilePath()` or equivalent method, and writes out everything to an Islandora ingest package.
+
+If you are writing a new component for an existing toolchain, or or writing an entirely new toolchain, the reference below will guide you in determining which methods the components should implement. 
+
 <a name="requiredfunctionsfetchers" />
 
 ### Fetchers
@@ -508,12 +549,16 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
 ```php
 
  /**
-    * Return an array of records.
+    * Return an array of records. For CONTENTdm toolchains,
+    *   this will be all of records in a collection. For CSV toolchains,
+    *   this will be the all of the rows of data with a unique index.
     *
     * @param $limit int
-    *   The number of records to get.
+    *   Optional. If present, only the first $limit records will be
+    *   returned.
     *
-    * @return object The records.
+    * @return object|array Either an array of records (e.g., Cdm)
+    * or an object containing an array of records (e.g. Csv).
     */
     public function getRecords($limit = null)
     {
@@ -522,9 +567,8 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     /**
      * Implements fetchers\Fetcher::getNumRecs.
      *
-     * Returns the number of records under consideration.
-     *    For CSV, this will be the number_format(number)ber of rows of data
-     *    with a unique index.
+     * Returns the number of records in the set returned
+     *   by getRecords().
      *
      * @return total number of records
      */
@@ -535,10 +579,11 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     /**
      * Implements fetchers\Fetcher::getItemInfo
      *
-     * Returns a hashed array or object containing a record's information.
+     * Returns a hashed array or object containing a record's fields.
      *
      * @param string $recordKey the unique record_key
-     *      For CSV, this will the the unique id assisgned to a row of data.
+     *   For CSV, this will the the unique id assisgned to a row of data.
+     *   For Cdm, this will be the CONTENTdm pointer for the record.
      *
      * @return object The record.
      */
@@ -546,6 +591,49 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     {
     }
 ```
+
+Fetchers may also implement a `applyFetchermanipulators()` method, which applies all
+fetcher manipulators registered in the `[MANIPULATORS]` section of the toolchain's .ini file.
+
+<a name="requiredfunctionswriters" />
+
+### Writers
+
+```php
+
+    /**
+     * Writes files and folders that make up the Islandora ingest package.
+     *
+     * @param string $metadata
+     *   The XML file that is to be written.
+     *
+     * @param array $pages
+     *   An array of page record keys. Should be an empty array if there are no children.
+     *
+     * @param string $record_key
+     *   The unique key for this object.
+     */
+    public function writePackages($metadata, $pages, $record_id)
+    {
+    }
+
+    /*
+     * Writes the metadata file for the Islandora ingest package.
+     *
+     * @param string $metadata
+     *   The XML file that is to be written.
+     *
+     * @param array $path
+     *   The destination path for the metadata file.
+     *
+     * @param bool $overwrite
+     *   Whether or not to overwrite the file if it exists.
+     */
+    public function writeMetadataFile($metadata, $path, $overwrite = true)
+    {
+    }
+```
+
 
 <a name="requiredfunctionsmetadataparsers" />
 
@@ -603,23 +691,6 @@ path_to_manipulator_log= "/tmp/csv_to_json_output/manipulator.log"
     }
 ```
 
-<a name="requiredfunctionswriters" />
-
-### Writers
-
-```php
-
-    /**
-     * Write folders and files.
-     */
-    public function writePackages($metadata, $pages, $record_id)
-    {
-    }
-
-    public function writeMetadataFile($metadata, $path, $overwrite = true)
-    {
-    }
-```
 
 <a name="understandinglogfiles" />
 
