@@ -2,6 +2,7 @@ If using CSV files as input is inconvenient, you can replace the CSV fetcher in 
 
 
 * it must be in Excel 2007/2010/2013 format (which normally uses the file extension `.xlsx`)
+* the Excel file may contain multiple worksheets, but the metadata must be in the first worksheet
 * the first row must contain column labels/headings
   * all column headings must be unique, and the heading row cannot contain any empty headings
 * each row in the Excel file must correspond to one Islandora object (image, PDF, etc., compound, newspaper issue, or book)
