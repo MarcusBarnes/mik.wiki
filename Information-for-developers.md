@@ -202,9 +202,53 @@ The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) al
 
 > We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117
 
-Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file.
+Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the `[MANIPULATORS]` section, and may take parameters. The signatures for manipulators identify the group they are in, followed by an equal sign, followed by the manipulator's parameters, which are delimited by the pipe symbol (`|`). The first parameter is always the name of the manipulator. For example, in the following example, the "NormalizeDate" manipulator is being registered, taking the parameters "Date", "dateIssued", and "m": 
 
-> @todo: describe how parameters work.
+```
+[MANIPULATORS]
+fetchermanipulators[] = "RandomSet|10|randomset.txt"
+```
+
+Within the manipulator class, the manipulator's parameters (or "settings") are passed to the `__contstruct()` method as the `$manipulator_settings` array, where you can access them within your constructor. The first entry in the array (`$manipulator_settings[0]`) is the manipulator's name, so you can ignore it:
+
+```php
+class RandomSet extends FetcherManipulator
+{
+    /**
+     * @var int $setSize - The size of the random set.
+     */
+    public $setSize;
+
+    /**
+     * Create a new RandomSet fetchermanipulator Instance.
+     *
+     * @param array $settings
+     *   All of the settings from the .ini file.
+     *
+     * @param array $manipulator_settings
+     *   An array of all of the settings for the current manipulator,
+     *   with the manipulator class name in the first position, the string
+     *   indicating the set size in the second, and the optional
+     *   output filename in the third.
+     */
+    public function __construct($settings, $manipulator_settings)
+    {
+        $this->setSize = $manipulator_settings[1];
+        if (isset($manipulator_settings[2])) {
+            $this->outputFile = $manipulator_settings[2];          
+            $now = date("F j, Y, g:i a");
+            $message = "# Output of the MIK Random Set fetcher manipulator, generated $now" . PHP_EOL;
+            if (file_exists($this->outputFile)) {
+                $message = PHP_EOL . $message;
+            }
+            file_put_contents($this->outputFile, $message, FILE_APPEND);
+        }
+        // To get the value of $onWindows.
+        parent::__construct();
+    }
+```
+
+
 
 <a name="writingfetchermanipulators" />
 
