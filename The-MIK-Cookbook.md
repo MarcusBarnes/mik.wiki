@@ -20,6 +20,10 @@
 * [Using XSLT 2.0 stylesheets in post write hooks](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Using-XSLT-2.0-stylesheets-in-post-write-hooks)
 * [Dealing with tiles longer than 255 characters](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Dealing-with-titles-longer-than-255-characters)
 
+## Using alternatives to the CSV fetcher
+
+* [Using the Excel fetcher](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Using-the-Excel-fetcher)
+
 ## Creating Islandora derivatives using MIK
 
 * [Generating FITS XML](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Generating-FITS-XML)
