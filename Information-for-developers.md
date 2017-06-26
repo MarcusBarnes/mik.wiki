@@ -202,7 +202,7 @@ The [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) al
 
 > We may get rid of file manipulators: https://github.com/MarcusBarnes/mik/issues/117
 
-Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the `[MANIPULATORS]` section, and may take parameters. The signatures for manipulators identify the group they are in, followed by an equal sign, followed by the manipulator's parameters, which are delimited by the pipe symbol (`|`). The first parameter is always the name of the manipulator. For example, in the following example, the "NormalizeDate" manipulator is being registered, taking the parameters "Date", "dateIssued", and "m": 
+Manipulators are plugins that can "manipulate" the behaviour of fetchers, metadata parsers, and other core MIK classes via configuration in the .ini file. All the code for a manipulator is encapsulated in a single PHP class file. Manipulators are registered in the MIK configuration file in the `[MANIPULATORS]` section, and may take parameters. The signatures for manipulators identify the group they are in, followed by an equal sign, followed by the manipulator's parameters, which are delimited by the pipe symbol (`|`). The first parameter is always the name of the manipulator. For example, in the following example, the "RandomSet" manipulator is being registered, taking the parameters "10" (the size of the random set) and "randomset.txt" (the file to save the set's members to): 
 
 ```
 [MANIPULATORS]
