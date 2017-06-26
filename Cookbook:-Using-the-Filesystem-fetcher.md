@@ -7,11 +7,14 @@ my_input_directory/
 ├── sample1.tif
 ├── sample2.tif
 ├── sample3.tif
-├── sample5.tif
-└── sample5.tif
+├── sample4.tif
+├── myfile_01.tif
+├── myfile01.tif
+├── otherfile100.tif
+└── otherfile103.tif
 ```
 
-Currently this fetcher only creates packages adhering to single-file content models such as basic image, large image, PDF, movie, and audio.
+Currently this fetcher only creates packages adhering to single-file content models such as basic image, large image, PDF, movie, and audio. You should not mix files of different Islandora content models in the same directory (e.g., large image and audio) since MIK will write out the packages to a single output directory.
 
 To use this fetcher, specify "Filesystem" in the `[FETCHER] class` setting in your .ini file, and use "CsvSingleFile"  as the value of your `[FILE_GETTER] class` and `[WRITER] class` settings:
 
