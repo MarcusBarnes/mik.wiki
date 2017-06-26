@@ -43,6 +43,7 @@ Commented lines begin with a semicolon. Values that contain whitespace or specia
 This section of the configuration file sets or overrides configuration settings for PHP and the various third-party PHP components used by MIK. It can contain the following entries:
 
 * date_default_timezone: Optional. Provide a default timezone if date.timezone is null in the the PHP INI. You will know if you need to use this setting because Monolog will throw MIK exceptions and halt MIK. Set to one of the valid PHP timezone values listed at http://php.net/manual/en/timezones.php.
+* verify_ca: Optional. See https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Running-MIK-on-Mac-OS-X to determine if you need to set this option to `false`.
 
 #### Example
 ```
