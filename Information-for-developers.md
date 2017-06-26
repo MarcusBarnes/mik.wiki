@@ -248,7 +248,7 @@ class RandomSet extends FetcherManipulator
     }
 ```
 
-
+Note that if you add a new manipulator, you must run `composer dump-autoload`.
 
 <a name="writingfetchermanipulators" />
 
@@ -308,8 +308,6 @@ Good examples are:
 * [Insert XML from Template](https://github.com/MarcusBarnes/mik/blob/master/src/metadatamanipulators/InsertXmlFromTemplate.php)
   * sample configuration: `metadatamanipulators[] = "InsertXmlFromTemplate|null4|/tmp/twigtemplates/related_item.xml`
   * [wiki entry](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-InsertXmlFromTemplate)
-
-If you add a new manipulator, you must run `composer dump-autoload`.
 
 <a name="writingpostwritehookscripts" />
 
