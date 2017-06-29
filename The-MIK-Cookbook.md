@@ -23,7 +23,7 @@
 ## Using alternatives to the CSV fetcher
 
 * [Using the Excel fetcher](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Using-the-Excel-fetcher)
-* [Using the Filesystem fetcher](Using the Filesystem fetcher)
+* [Using the Filesystem fetcher](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Using-the-Filesystem-fetcher)
 
 ## Creating Islandora derivatives using MIK
 
