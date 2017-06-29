@@ -14,7 +14,7 @@ my_input_directory/
 └── otherfile103.tif
 ```
 
-Currently this fetcher only creates packages adhering to single-file content models such as basic image, large image, PDF, movie, and audio. You should not mix files of different Islandora content models in the same directory (e.g., large image and audio) since MIK will write out the packages to a single output directory.
+Currently this fetcher only creates packages adhering to single-file content models such as basic image, large image, PDF, movie, and audio. If you want to  mix files of different Islandora content models in the same directory (e.g., large image and audio), see the "Separating out packages by file extension" section below.
 
 To use this fetcher, specify "Filesystem" in the `[FETCHER] class` setting in your .ini file, and use "CsvSingleFile"  as the value of your `[FILE_GETTER] class` and `[WRITER] class` settings:
 
@@ -56,5 +56,27 @@ As indicated in the sample .ini entries, you must use the Templated metadata par
 </mods>
 ```
 You can use a custom template if you wish, but the only metadata fields you can use in your template are `title`, `ID` (which is the filename without its extension).
+
+## Separating out packages by file extension
+
+If you want MIK to generate packages for files that are not of the same Islandora content model, for example PDFs and basic images, you can use the `move_packages_by_extension` post-write hook script to tell MIK to separate out the packages by file extension. You will need to configure the script with your extension => directory mappings:
+
+```php
+// Directories must already exist.
+$destinations = array(
+    'pdf' => '/tmp/filesystemfetcher/pdf',
+    'tif' => '/tmp/filesystemfetcher/largeimage',
+    'jp2' => '/tmp/filesystemfetcher/largeimage',
+    'jpg' => '/tmp/filesystemfetcher/basicimage',
+);
+```
+Then, register the script in your .ini file like this:
+
+```
+[WRITER]
+postwritehooks[] = "/usr/bin/php extras/scripts/postwritehooks/move_packages_by_extension.php"
+```
+
+When MIK finishes running, the packages will be in the directories you have configured for each file extension.
 
 [Cookbook table of contents](The-MIK-Cookbook)
