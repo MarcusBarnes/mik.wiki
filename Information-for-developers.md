@@ -72,7 +72,7 @@ MIK provides a utility script that allow you to generate configuation (an .ini f
 
 For example, to generate sample configuration and input data for single-file objects, run within your MIK directory:
 
-`php extras/scripts/samplecontentgenerator/generate.php -id single-test /tmp/single`
+`php extras/scripts/samplecontentgenerator/generate.php --id single-test /tmp/single`
 
 This will produce output in `/tmp/single` that looks like this:
 
@@ -89,7 +89,7 @@ This will produce output in `/tmp/single` that looks like this:
 ```
 If you run the following command:
 
-`php extras/scripts/samplecontentgenerator/generate.php -m compound -id compound-test /tmp/compound`
+`php extras/scripts/samplecontentgenerator/generate.php -m compound --id compound-test /tmp/compound`
 
 You will get output in `/tmp/compound` like this:
 
