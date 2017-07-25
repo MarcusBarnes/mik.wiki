@@ -10,10 +10,10 @@ MIK can be installed on any computer that has the PHP 5.5.0 (or higher) command-
 
 ## Installation on Linux/OS X
 
-1. Get MIK using one of the following methods
-     i. Clone this git repo: `git clone https://github.com/MarcusBarnes/mik.git`
-     ii. Download one of the [release](https://github.com/MarcusBarnes/mik/releases) .zip/.tar.gz files, and unzip it
-     iii. Download the current (master) code [zip file](https://github.com/MarcusBarnes/mik/archive/master.zip) and unzip it
+1. Get MIK using one of the following methods:
+     * Clone this git repo: `git clone https://github.com/MarcusBarnes/mik.git`
+     * Download the current [master](https://github.com/MarcusBarnes/mik/archive/master.zip) zip file and unzip it
+     * Download one of the [release](https://github.com/MarcusBarnes/mik/releases) .zip/.tar.gz files, and unzip it
 2. Change into the resulting directory and install Composer by running the following command: `curl -sS https://getcomposer.org/installer | php`
 3. Run the following command: `php composer.phar install`
 4. MIK is now ready to use.
