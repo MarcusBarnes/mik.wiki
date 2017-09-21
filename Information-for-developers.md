@@ -58,13 +58,14 @@ Use the PSR-2 coding standard for any new code.  You can check your work using P
 
 From within the mik directory, run:
 
-`phpunit --exclude-group inputvalidators --bootstrap vendor/autoload.php tests`
+`phpunit`
 
-If you write tests for input validators, run:
+Some tests may be skipped, but you should not see any failures:
 
-`phpunit --group inputvalidators --bootstrap vendor/autoload.php tests`
-
-<a name="generatingsampleconfigs"/>
+```
+OK, but incomplete, skipped, or risky tests!
+Tests: 56, Assertions: 86, Skipped: 1.
+```
 
 ## Generating sample configurations and data
 
