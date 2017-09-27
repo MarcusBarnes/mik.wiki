@@ -58,7 +58,7 @@ last_update_by = "Mark Jordan"
 This section of the configuration file must contain the following entries:
 
 * class: Must be 'Oaipmh'.
-* oai_endpoint: Full URL to the source OJS instance's OAI-PMH endpoint.
+* oai_endpoint: Full URL to the source Islandora's OAI-PMH endpoint.
 * set_spec: Optional; the set spec that limits the OAI harvest to a specific set.
 * from: Optional; a date in either YYYY-MM-DD and YYYY-MM-DDThh:mm:ssZ format that defines the start date in a selective harvest. [Date-based harvests](https://www.openarchives.org/OAI/2.0/openarchivesprotocol.htm#Dates) are described in the OAI-PMH spec.
 * until: Optional; a date in either YYYY-MM-DD and YYYY-MM-DDThh:mm:ssZ format that defines the end date in a selective harvest.
@@ -86,7 +86,6 @@ This section of the toolchain's configuration file contains the following entrie
 [METADATA_PARSER]
 class = dc\OaiToDc
 ```
-The Dublin Core metadata retrieved from OJS is transformed into MODS by Islandora automatically on ingest.
 
 ### The FILE_GETTER section
 
