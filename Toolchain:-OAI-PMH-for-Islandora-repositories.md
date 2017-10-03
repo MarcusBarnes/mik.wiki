@@ -62,7 +62,7 @@ This section of the configuration file must contain the following entries:
 * set_spec: Optional; the set spec that limits the OAI harvest to a specific set.
 * from: Optional; a date in either YYYY-MM-DD and YYYY-MM-DDThh:mm:ssZ format that defines the start date in a selective harvest. [Date-based harvests](https://www.openarchives.org/OAI/2.0/openarchivesprotocol.htm#Dates) are described in the OAI-PMH spec.
 * until: Optional; a date in either YYYY-MM-DD and YYYY-MM-DDThh:mm:ssZ format that defines the end date in a selective harvest.
-* metadata_prefix: Optional; the metadata prefix to use. Default is 'oai_dc'.
+* metadata_prefix: Optional; the metadata prefix to use. Default is 'oai_dc'. Use 'mods' to harvest MODS metadata.
 * temp_directory: Full path to the directory where the fetchers write data for use later in the toolchain.
 * use_cache: Optional; set to false in automated tests (in other words, you will not need to use this unless you are writing automated tests for this fetcher).
 
@@ -79,7 +79,7 @@ temp_directory = "/tmp/oaitest_temp"
 ### The METADATA_PARSER section
 This section of the toolchain's configuration file contains the following entries:
 
-* class: Must be 'dc\OaiToDc'.
+* class: Must be 'dc\OaiToDc'. Use 'mods\OaiToMods' to harvest MODS metadata.
 
 #### Example
 ```
