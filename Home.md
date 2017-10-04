@@ -17,8 +17,8 @@
       * [CONTENTdm books](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-books)
       * [CONTENTdm compound PDF documents](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-CONTENTdm-compound-PDFs)
      * OAI-PMH
-       * [OAI-PMH for Open Journal Systems](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-Open-Journal-Systems)
        * [OAI-PMH for repositories that identify resource files in a record element](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-repositories-that-identify-resource-files-in-a-record-element)
+       * [OAI-PMH for Open Journal Systems](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-Open-Journal-Systems)
        * [OAI-PMH for Islandora repositories](https://github.com/MarcusBarnes/mik/wiki/Toolchain:-OAI-PMH-for-Islandora-repositories)
   * [Manipulators](https://github.com/MarcusBarnes/mik/wiki/Manipulators)
   * [Post-write hooks](https://github.com/MarcusBarnes/mik/wiki/Post-write-hooks)
