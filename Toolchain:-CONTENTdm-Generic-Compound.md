@@ -138,7 +138,7 @@ The "CdmCompound" fetcher manipulator is not required unless you want to limit t
 fetchermanipulators[] = "CdmCompound|Document"
 ; fetchermanipulators[] = "RandomSet|2"
 fetchermanipulators[] = "SpecificSet|configs\ctimes_pointers.txt"
-metadatamanipulators[] = "FilterModsTopic|subject"
+metadatamanipulators[] = "SplitRepeatedValues|Subjects|/subject/topic|;"
 metadatamanipulators[] = "AddContentdmData"
 metadatamanipulators[] = "AddUuidToMods"
 ```
