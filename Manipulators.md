@@ -54,7 +54,7 @@ This example uses two instances of the SimpleReplace metadata manipulator, but t
 File getter manipulators let you modify or refine information about where MIK can find certain types of files. For example, in a CONTENTdm toolchain, you might want to tell MIK to get the master TIFF files for a collection of images in a specific directory on a file server. The file getter manipulators currently available include:
 
 * [CONTENTdm Single File](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-CdmSingleFile)
-* [CONTENTdm Filter Newspaper Master Paths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths).
+* [CONTENTdm Filter Newspaper Master Paths](https://github.com/MarcusBarnes/mik/wiki/File-getter-manipulator:-FilterCdmNewspaperMasterPaths)
 
 ### File manipulators
 
