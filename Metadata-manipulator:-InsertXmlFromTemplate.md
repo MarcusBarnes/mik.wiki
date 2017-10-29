@@ -4,7 +4,7 @@ This metadata manipulator generates MODS XML fragments from external [Twig](http
 
 # Toolchains
 
-This manipulator can be used with CSV and CONTENTdm toolchains that output MODS.
+This manipulator can be used with CSV and CONTENTdm toolchains that use the `mods\` metadata parsers.
 
 # Configuration
 
