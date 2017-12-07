@@ -1,6 +1,6 @@
 When MIK fetches metadata from CONTENTdm, a CSV file, or a remote OAI repository, it caches the metadata locally so that it doesn't need to retrieve it again later in its execution cycle (for example, to generate a MODS document), it gets the metadata from its cache instead of the original source. Metadata is cached in the location defined in the `temp_directory` setting in your .ini file.
 
-As with any cached data, this behaviour can cause unexpected results. During testing, for example, you may want to tell MIK not to reuse the cached metadata. To do that, clear out the cache after MIK run, forcing the fetcher to refetch the data. To do this, add this line to the `[WRITER]` section of your .ini file:
+As with any cached data, this can cause unexpected results. During testing, for example, you may want to tell MIK not to reuse the cached metadata. To do that, clear out the cache after MIK run, forcing the fetcher to refetch the data. To do this, add this line to the `[WRITER]` section of your .ini file:
 
 ```
 shutdownhooks[] = "php extras/scripts/shutdownhooks/delete_temp_files.php"
