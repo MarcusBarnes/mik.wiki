@@ -7,3 +7,5 @@ shutdownhooks[] = "php extras/scripts/shutdownhooks/delete_temp_files.php"
 ```
 
 This script will delete MIK's cached data just before MIK exists, ensuring that the cache is clean the next time MIK runs.
+
+Note that filegetters and some manipulators store stuff in the temp directory, so this shutdown script will delete these files as well. However, removing these files will have no effect other than a potential increase in how long it takes MIK to execute.
