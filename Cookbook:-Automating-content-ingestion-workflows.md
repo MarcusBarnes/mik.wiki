@@ -50,7 +50,7 @@ Running MIK in strict validation mode
 
 ## Islandora Import Package QA Tool
 
-Run in strict mode
+The Islandora Import Package QA Tool (iipqa for short) validates MIK's output to ensure that it will import into Islandora reliably. In an automated context, it is prudent to run it against MIK's output so that if it detects any issues, it will terminate the automated script. In the script below, the `--strict` flag in `php iipqa --strict` does this.
 
 ## Islandora Batch
 
