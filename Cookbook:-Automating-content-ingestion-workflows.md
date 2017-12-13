@@ -42,11 +42,7 @@ This input data could be the output of an upstream automated or manual workflow,
 
 ## MIK
 
-https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files
-
-Running MIK in realtime validation mode
-
-Running MIK in strict validation mode
+MIK converts your content and metadata into packages that can be ingested using Islandora's batch tools. MIK's configuration file contains all the information it needs to do its job, so it is easy to run MIK from within automated processes. However, it is important to understand how MIK validates its input. There are basically two options, 'strict' and 'realtime'. Detailed information on the differences between these to options is documented [elsewhere](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files), but basically your choice is to tell MIK to validate its input first before it starts generating packages or to tell MIK to simply skip generating a package if the input data for that package fails validation. 
 
 ## Islandora Import Package QA Tool
 
