@@ -67,6 +67,8 @@ OK, but incomplete, skipped, or risky tests!
 Tests: 56, Assertions: 86, Skipped: 1.
 ```
 
+<a name="generatingsampleconfigs"/>
+
 ## Generating sample configurations and data
 
 MIK provides a utility script that allow you to generate configuation (an .ini file and a mappings file) and sample data (a CSV metadata file and images) for use in development, testing, and as part of pull requests (where you are expected to provide configuration and sample data to assist in code testing/review).
