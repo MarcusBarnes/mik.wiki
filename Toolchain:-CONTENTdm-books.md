@@ -6,7 +6,7 @@ This toolchain can be configured so that either 1) all the datasteams other than
 
 ## Preparing the content files
 
-The file getter used in the CdmBooks toolchain assumes that files that correspond to the OBJ datastream for book pages (either TIFFs, JPEG 2000, or JPEG) are organized so that all files for a book are within a single directory whose name is the CONTENTdm pointer for the book, and that each page file is named with a page sequence number appended to it (-01, -02, etc.), like this:
+The file getter used in the CdmBooks toolchain assumes that files that correspond to the OBJ datastream for book pages (either TIFFs, JPG 2000, or JPG) are organized so that all files for a book are within a single directory whose name is the CONTENTdm pointer for the book, and that each page file is named with a page sequence number appended to it (-01, -02, etc.), like this:
 
 ```
 ├── 1859
@@ -160,7 +160,7 @@ postwritehooks[] = "php extras/scripts/postwritehooks/object_timer.php"
 datastreams[] = MODS
 datastreams[] = JP2
 datastreams[] = TN
-datastreams[] = JPEG
+datastreams[] = JPG
 datastreams[] = OCR
 datastreams[] = OBJ
 ```
