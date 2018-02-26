@@ -6,7 +6,7 @@ This toolchain can be configured so that all the datasteams other than page-leve
 
 ## Preparing the content files
 
-The file getter used in this toolchain (CdmNewspapers) assumes that files that correspond to the OBJ datastream for newspaper pages (either TIFFs, JPEG 2000, or JPEG) are organized so that all files for a newspaper issue are within a single directory whose name is the publication date of the newspaper issue in yyyy-mm-dd format, and that each page file is named using the newspaper issue date (again in yyyy-mm-dd format) with a page sequence number appended to it (-01, -02, etc.), like this:
+The file getter used in this toolchain (CdmNewspapers) assumes that files that correspond to the OBJ datastream for newspaper pages (either TIFFs, JPEG 2000, or JPG) are organized so that all files for a newspaper issue are within a single directory whose name is the publication date of the newspaper issue in yyyy-mm-dd format, and that each page file is named using the newspaper issue date (again in yyyy-mm-dd format) with a page sequence number appended to it (-01, -02, etc.), like this:
 
 ```
 ├── 1930-05-01
@@ -164,7 +164,7 @@ datastreams[] = MODS
 datastreams[] = OBJ
 ; datastreams[] = JP2
 ; datastreams[] = TN
-; datastreams[] = JPEG
+; datastreams[] = JPG
 ; datastreams[] = OCR
 ```
 ### The MANIPULATORS section
