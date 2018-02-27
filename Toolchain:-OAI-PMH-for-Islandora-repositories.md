@@ -3,7 +3,7 @@
 Toolchain that creates Islandora import packages consisting of metadata and content files (PDFs, JPEGs, etc.) retrieved from an Islandora instance via the [OAI-PMH](http://www.openarchives.org/) protocol. The resulting Islandora import packages can then be ingested using the standard [Islandora Batch](https://github.com/Islandora/islandora_batch) module.
 
 > Note the following:
-> * this toolchain uses the same fetcher and metadata parser that the other MIK OAI-PMH toolchains use. Only the filegetter is specific to Islandora objects.
+> This toolchain uses the same fetcher and metadata parser that the other MIK OAI-PMH toolchains use. Only the filegetter is specific to Islandora objects.
 
 The filegetter is hard-coded to:
 
