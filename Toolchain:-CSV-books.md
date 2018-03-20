@@ -61,6 +61,53 @@ Both book-level directories are valid since:
 * the last segment of each filename contains the page number.
 
 The book-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting).
+
+### Including page-level OCR files
+
+Optionally, you can add OCR files to input directories, which MIK will then add to the Islandora ingest packages. If these files are present, Islandora will use them as the OCR datastreams on page objects instead of having Islandora generate OCR. 
+
+To include page-level OCR in your input, name the OCR files the same as the corresponding page images, but give them extension `.txt`. Extending examples used above, the files would look like this:
+
+```
+csvbookstestinput/
+├── book0001
+│   ├── page-01.tif
+│   ├── page-01.txt
+│   ├── page-02.tif
+│   ├── page-02.txt
+│   ├── page-03.tif
+│   ├── page-03.txt
+│   ├── page-04.tif
+│   ├── page-04.txt
+│   ├── page-05.tif
+│   ├── page-05.txt
+│   ├── page-06.tif
+│   ├── page-06.txt
+│   ├── page-07.tif
+│   ├── page-07.txt
+│   └── page-08.tif
+│   ├── page-08.txt
+└── book0002
+    ├── books_owen-01.tif
+    ├── books_owen-01.txt
+    ├── books_owen-02.tif
+    ├── books_owen-02.txt
+    ├── books_owen-03.tif
+    ├── books_owen-03.txt
+    ├── books_owen-04.tif
+    ├── books_owen-04.txt
+    ├── books_owen-05.tif
+    ├── books_owen-05.txt
+    ├── books_owen-06.tif
+    ├── books_owen-06.txt
+    ├── books_owen-07.tif
+    ├── books_owen-07.txt
+    ├── books_owen-08.tif
+    └── books_owen-08.txt
+```
+
+If you include these files, you may also want to set the `[WRITER] log_missing_ocr_files` configuration setting to `TRUE` as documented below.
+
 ## Preparing the configuration file
 
 All MIK configuration files are standard INI files which contain the following sections: [SYSTEM], [CONFIG], [FETCHER], [METADATA_PARSER], [FILE_GETTER], [WRITER], [MANIPULATORS], and [LOGGING]. Entries are required unless indicated otherwise below.
