@@ -106,7 +106,7 @@ csvbookstestinput/
     └── books_owen-08.txt
 ```
 
-If you include these files, you may also want to set the `[WRITER] log_missing_ocr_files` configuration setting to `TRUE` as documented below.
+If you include these files, you may also want to set the `[WRITER] log_missing_ocr_files` configuration setting to `TRUE` as documented below. If some of your page images do not have corresponding .txt files, you will get input validation errors. To work around this, add `[FILE_GETTER] validate_input = false` to your .ini file.
 
 ## Preparing the configuration file
 
