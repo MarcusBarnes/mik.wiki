@@ -60,7 +60,7 @@ Both book-level directories are valid since:
 * the segments of the page filenames are separated by hyphens (-) (although this is configurable), and
 * the last segment of each filename contains the page number.
 
-The book-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting). If some of your page images do not have corresponding OCR files, you may be input validation errors. To work around them, add `[FILE_GETTER] validate_input = false` to your .ini file.
+The book-level directories do not need to be arranged in any particular way, other than they do need to be within a single top-level directory (which is defined in the .ini file in the `[FILE_GETTER]input_directory` setting). 
 
 ### Including page-level OCR files
 
