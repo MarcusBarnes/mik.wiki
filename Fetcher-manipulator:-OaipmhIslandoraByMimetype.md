@@ -16,6 +16,8 @@ For example, if you wanted to fetch all the JPEG and PNG objects from the remote
 
 ```fetchermanipulators[] = "OaipmhIslandoraObjByMimetype|OBJ|image/png,image/jpeg"```
 
+The datastream ID must be the first one listed in the `['FILE_GETTER']datastream_ids` setting.
+
 # Parameters
 
 This manipulator takes two parameters:
