@@ -12,7 +12,7 @@ Shutdown hook scripts can be written in any language. They are passed the path t
 
 Every script registered in the `shutdownhooks[]` list is executed in the order it is listed. Unlike post-write hooks scripts, each shutdown hook script must complete running before the next one starts.
 
-Unlike post-write hook scripts, shutdown hook scripts are run as foreground processes, but they do share some characteristics with post-write hook scripts:
+Shutdown hook scripts are run as foreground processes, unlike post-write hook scripts, which are run as background processes, but they do share some characteristics with post-write hook scripts:
 
 * The scripts cannot send any data back to the main MIK script.
 * If the scripts write output files or modify files created by other parts of MIK, the location of those files must be determined from data that is passed into the script as arguments or from within the .ini file.
