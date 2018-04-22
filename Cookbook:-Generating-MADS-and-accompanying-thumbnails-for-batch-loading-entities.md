@@ -76,5 +76,44 @@ With it:
     └── TN.png
 ```
 
+The MIK configuration file that ties this all together is:
+
+```
+[SYSTEM]
+
+[CONFIG]
+config_id = MADS generation example
+last_updated_on = "2018-04-21"
+last_update_by = "Mark Jordan"
+
+[FETCHER]
+class = Csv
+input_file = issue_469.csv
+temp_directory = /tmp/issue_469_temp
+record_key = ID
+
+[METADATA_PARSER]
+class = templated\Templated
+template = MADS_template.xml
+
+[FILE_GETTER]
+class = CsvSingleFile
+input_directory = /tmp/mads_thumbnails
+temp_directory = /tmp/issue_469_temp
+file_name_field = TN
+
+[WRITER]
+class = CsvSingleFile
+preserve_content_filenames = false
+output_directory = /tmp/issue_469_output
+postwritehooks[] = "php extras/scripts/postwritehooks/make_package_subdirectories.php"
+
+[MANIPULATORS]
+
+[LOGGING]
+path_to_log = /tmp/issue_469_output/mik.log
+path_to_manipulator_log = /tmp/issue_469_output/manipulator.log
+```
+
 
 You can then batch load the entities using https://github.com/mjordan/islandora_batch_with_derivs.
