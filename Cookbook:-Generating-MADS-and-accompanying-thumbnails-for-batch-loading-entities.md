@@ -47,8 +47,8 @@ we will use this template with the CSV Single File toolchain, providing an input
 
 ```csv
 "ID","Family_name","Given_name","Title","Email","TN"
-"mjordan","Jordan","Mark","Mark Jordan","mjordan@secretmail.net","mjordan.png"
-"mjordan","Jordan","Mark","Mark Jordan","mjordan@sfu.ca","ccby.png"
+"mjordan","Jordan","Mark","Mark Jordan","mark@secretmail.ca","mjordan.png"
+"sandgreen","Sandgreen","Margrethe","Margrethe Zeeb Sandgreen","marge@secretmail.ca","sandgreen.png"
 ```
 The output will be one MADS file per CSV record, with each column's value replacing the corresponding variable in the template. MIK will also copy the file named in the `TN` column into the output directory. So we have our data.
 
@@ -56,7 +56,7 @@ The post-write hook script is what renames the output data and organizes it so w
 
 Without the post-write hook script:
 
-``
+```
 /tmp/issue_469_output/
 ├── mjordan.png
 ├── mjordan.xml
