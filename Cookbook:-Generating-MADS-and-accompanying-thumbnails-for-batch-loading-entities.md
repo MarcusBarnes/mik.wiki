@@ -2,7 +2,7 @@ MIK currently emphasizes generation of MODS XML as the metadata format for inges
 
 This technique has two parts: 1) providing a template for the desired XML (or other text-based) metadata format and 2) renaming MIK's output to be consistent with the datastream IDs and directory structure required by the batch loader used to ingest the content.
 
-A good example is genereating MADS.xml metadata and accopanying thubnail images for people entities. Islandora Scholar provides a [way](https://wiki.duraspace.org/display/ISLANDORA/Entities+Solution+Pack) to generate people entities from a CSV file, but this tool doesn't allow ingest of thumbnails, and Scholar's tool requires preparation of the input data in very specific ways that need to be cleaned up post-load.	
+A good example is genereating MADS.xml metadata and accopanying thubnail images for people entities. Islandora Scholar [provides a way](https://wiki.duraspace.org/display/ISLANDORA/Entities+Solution+Pack) to generate people entities from a CSV file, but this tool doesn't allow ingest of thumbnails, and Scholar's tool requires preparation of the input data in very specific ways that need to be cleaned up post-load. The technique described here offers more flexibility, but requires that the entities are ingested via a drush command (see below for more details).
 
 The MADS template we provide to the Templated metadata parser can look like this:
 
@@ -43,7 +43,7 @@ The MADS template we provide to the Templated metadata parser can look like this
 </mads>
 ```
 
-we will use this template with the CSV Single File toolchain, providing an input CSV file like this:
+We will use this template with the CSV Single File toolchain, providing an input CSV file like this:
 
 ```csv
 "ID","Family_name","Given_name","Title","Email","TN"
@@ -115,5 +115,4 @@ path_to_log = /tmp/issue_469_output/mik.log
 path_to_manipulator_log = /tmp/issue_469_output/manipulator.log
 ```
 
-
-You can then batch load the entities using https://github.com/mjordan/islandora_batch_with_derivs.
+You can then batch load the entities using the [Islandora Batch with Derivs](https://github.com/mjordan/islandora_batch_with_derivs) module, which at this time only provides a command-line Drush interface.
