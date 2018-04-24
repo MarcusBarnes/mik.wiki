@@ -18,21 +18,21 @@ Records that contain line returns are allowed in the CSV file, as long as those 
 
 ## Preparing the content files
 
-Within the input directory, each set of files that makes up one compound object must be organized within a subdirectory. Within each compound object subdirectory, child files must be named such that the last segment of their filenames contains a sortable "sequence" string ("01", "02", etc.). The delimiter that separates this sequence string from the rest of the filename can be defined in the .ini file, but it defaults to an underscore ('_'). This directory diagram shows three compound objects, with two, four, and two child images respectively, under an input directory, and illustrates the use of the sequence strings '01', '02', etc.  as the last segment of all of the child filenames:
+Within the input directory, each set of files that makes up one compound object must be organized within a subdirectory. Within each compound object subdirectory, child files must be named such that the last segment of their filenames contains a sortable "sequence" string ("01", "02", etc.). The delimiter that separates this sequence string from the rest of the filename can be defined in the .ini file, but it defaults to an underscore ('-'). This directory diagram shows three compound objects, with two, four, and two child images respectively, under an input directory, and illustrates the use of the sequence strings '01', '02', etc.  as the last segment of all of the child filenames:
 
 ```
 input_directory/
 ├── compounddobject1
-│   ├── image_01.tif
-│   └── image_02.tif
+│   ├── image-01.tif
+│   └── image-02.tif
 ├── compounddobject2
-│   ├── image_01.tif
-│   ├── image_02.tif
-│   ├── image_03.tif
-│   └── image_04.tif
+│   ├── image-01.tif
+│   ├── image-02.tif
+│   ├── image-03.tif
+│   └── image-04.tif
 └── compounddobject3
-    ├── image_this_is_ok_01.tif
-    └── this_too_02.tif
+    ├── image_this_is_ok-01.tif
+    └── this_too-02.tif
 ```
 
 The full path to the input directory must be specified in the [FILE_GETTER] section's `input_directory` value.
