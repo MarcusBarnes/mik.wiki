@@ -2,7 +2,7 @@ It is possible to automate ingestion of content into Islandora. The most common 
 
 # The components
 
-![Overview of automating worklows with MIK](https://www.dropbox.com/s/jieqk096eyymw49/MIK_automated_workflows.png?dl=1)
+![Overview of automating worklows with MIK](assets/MIK_automated_workflows.png)
 
 * Your content
   * Images, PDFs, videos, books, newspaper issues, etc. that you want to load into Islandora. Typically, this content would be the output of manual digitization processes, or it could be the output of a content management system. This content will also typically contain both the content files (images, PDFs, etc.) and the metadata describing them.

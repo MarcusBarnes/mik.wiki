@@ -130,7 +130,7 @@ At the code level, the `mik` script gets a list of records from a Fetcher, and f
 
 MIK can be extended by using standard object-oriented PHP development techniques. The various components pictured in the overview diagram represent groups of object-oriented PHP code:
 
-![MIK details](https://www.dropbox.com/s/ejh8cfwdecehivr/MIK_overview.png?dl=1)
+![MIK details](assets/MIK_overview.png)
 
 MIK provides multiple fetcher classes, metadata parser classes, file getter classes, and writer classes, plus multiple manipulator classes. A representation of the class layout (with some classes removed for brevity) is:
 
