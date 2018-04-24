@@ -8,9 +8,9 @@ And of course, you will also need to know a little bit about Islandora. In parti
 
 ## Getting ready
 
-The last thing you need to do is [download](https://www.dropbox.com/s/nhiu8sduzx3bzg7/mik_tutorial_data.zip?dl=1) the sample data used in the tutorial. It contains everything you need to create the Islandora import packages: sample images, metadata, and configuration files. When you unzip it, its contents should look like this:
+The last thing you need to do is [download](assets/mik_tutorial/mik_tutorial_data.zip) the sample data used in the tutorial. It contains everything you need to create the Islandora import packages: sample images, metadata, and configuration files. When you unzip it, its contents should look like this:
 
-![MIK tutorial sample files](https://www.dropbox.com/s/sc8qy9cccjsg91q/mik_tutorial_sample_data.png?dl=1)
+![MIK tutorial sample files](assets/mik_tutorial/mik_tutorial_sample_data.png)
 
 To get ready to start the tutorial,
 
@@ -153,7 +153,7 @@ To be honest, there's a lot that can go wrong here. MIK .ini files are a little 
 
 While it is not absolutely necessary, you can (and in fact should) check your MIK configuration by running MIK and passing it the `--checkconfig` option in addition to telling it which .ini file to use. Running MIK with these two options looks like this:
 
-![Running MIK in checkconfig mode](https://www.dropbox.com/s/152fhsoq82eaos7/mik_command_checkconfig.png?dl=1)
+![Running MIK in checkconfig mode](assets/mik_tutorial/mik_command_checkconfig.png)
 
 As you can see, MIK provides some simple feedback indicating whether it encountered any problems with your .ini file.
 
@@ -167,19 +167,19 @@ php mik --config tutorial_config.ini --checkconfig all
 
 If your configuration check didn't reveal any problems, you are ready to run MIK and generate your Islandora import packages:
 
-![Running MIK](https://www.dropbox.com/s/idpkek4r9cmj7wh/mik_tutorial_command.png?dl=1)
+![Running MIK](assets/mik_tutorial/mik_tutorial_command.png)
 
 When MIK finishes, it tells you where the packages are, where the MIK log is, and how long MIK took to run:
 
-![MIK after finished running](https://www.dropbox.com/s/6syf3i8neio4wfd/mik_command_output.png?dl=1)
+![MIK after finished running](assets/mik_tutorial/mik_command_output.png)
 
 If you look in the output directory indicated in MIK's message, you will see an XML file corresponding to each of the images that we started with:
 
-![Output after MIK finishes running](https://www.dropbox.com/s/4f70ousg7zxyam5/mik_output_full.png?dl=1)
+![Output after MIK finishes running](assets/mik_tutorial/mik_output_full.png)
 
 This set of files is what you load into Islandora to create basic image objects. There is one thing you need to do before loading the files into Islandora, however: move (don't delete) the log files mik.log and problem_records.log. You don't want to load those into Islandora. After you move the log files, the only things that should be in your output directory are image files, each with a corresponding XML file:
 
-![Output after log files have been deleted](https://www.dropbox.com/s/oa60q8qsx9179c2/mik_output_clean.png?dl=1)
+![Output after log files have been deleted](assets/mik_tutorial/mik_output_clean.png)
 
 The XML files are MODS documents, which MIK has created from the original CSV metadata. Each MODS document describes on image.
 
@@ -224,11 +224,11 @@ Once you have your zip file, you can upload it by going to your collection in Is
 
 > In the screenshot below, I have used "mik" and "mik tutorial" for the Islandora collection name, zip file name, and Islandora namespace. That's just a coincidence. You can use whatever collection name, zip file name, and namespace you want. Note however that if you are importing the packages created during this tutorial, you do need to import the objects into a collection that allows the "Islandora Basic Image Content Model".
 
-![Importing images](https://www.dropbox.com/s/2cxnybrhs4o3klr/mik_tutorial_batch_upload.png?dl=1)
+![Importing images](assets/mik_tutorial/mik_tutorial_batch_upload.png)
 
 If you import the basic image objects created throughout this tutorial, they will look something like this:
 
-![Imported objects](https://www.dropbox.com/s/wpmn4vd8bnwaozs/mik_tutorial_imported_objects.png?dl=1)
+![Imported objects](assets/mik_tutorial/mik_tutorial_imported_objects.png)
 
 ## That's it!
 
@@ -252,7 +252,7 @@ Now that you can run MIK and you know how to use its output, you may want to try
 * Add a new field to the mappings file that will have the same value for all objects. For example, add the following line to the end of the file: `null3,"<accessCondition type=""use and reproduction"">Images are in the public domain.</accessCondition>"`
 * Add a new column to the CSV metadata file and populate it with different values for each image. Then add a mapping for the new field using the special `%value%` token so that your MODS will use the value of the new field for each image.
 * Browse the [MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook) for solutions to specific types of tasks.
-* Learn about some of MIK's plugins, called "manipulators". The [Random Set manipulator](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) is really useful for testing your configuration and your source content, and the [Piratize Abstract manipulator](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-PiratizeAbstract) converts the content of `<abstract>` elements in your MODS XML to pirate speak. Not that you'd really want to do that, but the Piratize Abstract manipulator illustrates a potentially useful capability of MIK (using a web service to help enhance your metadata) and, well, because pirate speak. 
+* Learn about some of MIK's plugins, called "manipulators". The [Random Set manipulator](https://github.com/MarcusBarnes/mik/wiki/Fetcher-manipulator:-RandomSet) is really useful for testing your configuration and your source content, and the [Piratize Abstract manipulator](https://github.com/MarcusBarnes/mik/wiki/Metadata-manipulator:-PiratizeAbstract) converts the content of `<abstract>` elements in your MODS XML to pirate speak. Not that you'd really want to do that, but the Piratize Abstract manipulator illustrates a potentially useful capability of MIK (using a web service to help enhance your metadata) and, well, because pirate speak.
 
 
 
