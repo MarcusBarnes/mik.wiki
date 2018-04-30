@@ -60,6 +60,8 @@ From within the mik directory, run:
 
 `phpunit`
 
+Local directory: vendor/bin/phpunit
+
 Some tests may be skipped, but you should not see any failures:
 
 ```
