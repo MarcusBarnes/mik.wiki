@@ -6,7 +6,7 @@ MIK's `--limit` parameter applies as if this manipulator were absent. In other w
 
 # Toolchains
 
-Can be used within any toolchain (i.e., is not specific to CONTENTdm CSV, etc.).
+Can be used within any toolchain (i.e., is not specific to CONTENTdm, CSV, etc.).
 
 # Configuration
 
