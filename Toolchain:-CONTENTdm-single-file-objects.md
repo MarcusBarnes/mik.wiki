@@ -109,7 +109,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 
 * class: Required. Must be 'CdmSingleFile'.
 * input_directories: Optional. A multivalued list of full paths to the directories where the content files are located. The files should be named as described in the "Preparing the content files" section above. Note that the more specific the paths in this option, the faster MIK will be; using multiple specific paths instead of a single high-level directory path here is recommended.
-  * Comment out, remove, or use an empty value for `input_directories` if you want this toolchain to retrieve the OBJ datastream file from CONTENTdm.
+  * Comment out or remove `input_directories` if you want this toolchain to retrieve the OBJ datastream file from CONTENTdm. (Leaving the `input_directories` line in with a blank value will generate errors.)
 * temp_directory: Required. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * ws_url: Required. The full URL to your CONTENTdm server's web services API endpoint.
 * utils_url: Required. The full URL to your CONTENTdm server's web "utilities" directory. More information is available in the API entries listed under the "CONTENTdm Website API Reference — utils" section of the [CONTENTdm API documentation](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference.en.html).
