@@ -1,4 +1,4 @@
-By default, the `mods\CdmToMods` metadata parser uses the human-readable field labels in mappings files and metadata manipulators. If you would rather use the nicknames, you can do so by adding `use_nicknames = true` to the `[METADATA_PARSER]` section in your .ini file, e.g.,
+By default, the `mods\CdmToMods` metadata parser uses the human-readable field labels in mappings files and metadata manipulators. If you would rather use the machine-readable nicknames, you can do so by adding `use_nicknames = true` to the `[METADATA_PARSER]` section in your .ini file, e.g.,
 
 ```
 [METADATA_PARSER]
@@ -15,6 +15,6 @@ Your mappings file could then look like this:
 "determ","<name><namePart>%value%</namePart><role><roleTerm type=""text"">expert</roleTerm></role></name>"
 ```
 
-This might be useful if the human-readable field labels contain characters that make them difficult to use in mappings.
+This might be useful if the human-readable field labels contain spaces or other characters that make them difficult to use in mappings.
 
 [Cookbook table of contents](The-MIK-Cookbook)
