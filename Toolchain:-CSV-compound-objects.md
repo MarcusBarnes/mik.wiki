@@ -10,10 +10,10 @@ Requirements of the CSV file used as the input for this toolchain are:
 * all column headings must be unique, and the heading row cannot contain any empty headings
 * the records are separated by a single type of field delimiter (as defined in the [FETCHER] section's "field_delimiter" configuration setting, as described below)
 * each record in the CSV file corresponds to one Islandora object, either a compound object or a child object
-* one of the fields contains a unique identifier for each row in the file (in the [FETCHER] section's "record_key" configuration  setting, as described below)
-* for child objects that have their own metadata, one of the fields contains a unique identifier for each child, expressed as the child's sequence (order) in its parent compound object in the file (in the [FETCHER] section's "child_key" configuration  setting, as described below).
+* one of the fields contains a unique identifier for each row in the file (in the [FETCHER] section's "record_key" configuration setting, as described below)
+* for child objects that have their own metadata, one of the fields contains a unique identifier for each child, expressed as the child's sequence (order) in its parent compound object in the file (in the [FETCHER] section's "child_key" configuration setting, as described below).
   * Note that if you do not have child-specific metadata, you do not need to account for child objects in your CSV file; they will get a minimal MODS datastream as described in the "Creating child-level MODS XML files" section below.
-* one of the fields contains the name of the subdirectory that contains children files for each of the compound objects (in the [FILE_GETTER] section's "compound_directory_field" configuration  setting, as described below).
+* one of the fields contains the name of the subdirectory that contains children files for each of the compound objects (in the [FILE_GETTER] section's "compound_directory_field" configuration  setting, as described below). However, you still need to include a column in our CSV that is identified in the "child_key" configuration setting. If your CSV does not contain any child-level metadata, this column must be empty.
 
 Records that contain line returns are allowed in the CSV file, as long as those fields are enclosed (wrapped) in double quotation marks or some other valid enclosure characters. Also note that you can [comment out](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Commenting-out-records-in-CSV-input-files) problematic parent-level records in CSV input files.
 
