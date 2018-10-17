@@ -90,7 +90,7 @@ include_migrated_from_uri = TRUE
 
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
-* class: Required. Must be 'CdmPhpDocuments'.
+* class: Required. Must be 'CdmPdfDocuments'.
 * temp_directory: Required. Full path to the directory where the file getter will write data for use later in the toolchain. Can be the same as the `temp_directory` value used in the [FETCHER] section.
 * ws_url: Required. The full URL to your CONTENTdm server's web services API endpoint.
 * utils_url: Required. The full URL to your CONTENTdm server's web "utilities" directory. More information is available in the API entries listed under the "CONTENTdm Website API Reference — utils" section of the [CONTENTdm API documentation](https://www.oclc.org/support/services/contentdm/help/customizing-website-help/other-customizations/contentdm-api-reference.en.html).
@@ -98,7 +98,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 #### Example
 ```
 [FILE_GETTER]
-class = CdmPhpDocuments
+class = CdmPdfDocuments
 alias = ecucals
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 utils_url = "http://content.lib.sfu.ca/utils/"
@@ -109,7 +109,7 @@ temp_directory = "/tmp/vanpunk_temp"
 
 This section of the CONTENTdm Newspapers toolchain's configuration file contains the following entries:
 
-* class: Required. Must be 'CdmPhpDocuments'.
+* class: Required. Must be 'CdmPdfDocuments'.
 * output_directory: Required. The full path to the directory where output packages are written.
 * postwritehooks: Optional. A multivalued list of post-write hook scripts. Values have two parts, the full path to the PHP, Python, or shell executable, and the full path to the script itself.
 * datastreams: Optional. Valid values are 'MODS', 'OBJ', or both. If defined, only the indicated datastream files will be generated. If not defined, MIK will create both the MODS XML file and the OBJ file. Most useful for testing metadata generation, for example `datastreams[] = "MODS"`, which would tell MIK to generate only a MODS XML file for each object.
@@ -117,7 +117,7 @@ This section of the CONTENTdm Newspapers toolchain's configuration file contains
 #### Example
 ```
 [WRITER]
-class = CdmPhpDocuments
+class = CdmPdfDocuments
 alias = ecucals
 ws_url = "http://content.lib.sfu.ca:81/dmwebservices/index.php?q="
 output_directory = "/tmp/vanpunk_output"
