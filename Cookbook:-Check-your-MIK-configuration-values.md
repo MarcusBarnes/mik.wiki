@@ -6,5 +6,6 @@ To check your configuration options, run MIK and include the `--checkconfig` (or
 * `./mik --config foo.ini --checkconfig aliases` checks whether all CONTENTdm components' "alias" values are identical.
 * `./mik --config foo.ini --checkconfig csv` checks whether all rows in the input CSV metadata file have the same number of columns, and whether the column headers are unique.
 * `./mik --config foo.ini --checkconfig all` checks all of the above.
+* Add the `--ignore_null_mappings` parameter (e.g. `./mik --config foo.ini --checkconfig all --ignore_null_mappings`) to skip checking any null values in your mapping CSV. If you are using null values to call on metadata manipulators, `--checkconfig` will see them as malformed XML unless you use this parameter.
 
 [Cookbook table of contents](The-MIK-Cookbook)
