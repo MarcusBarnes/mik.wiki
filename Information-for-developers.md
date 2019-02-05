@@ -58,7 +58,7 @@ Use the PSR-2 coding standard for any new code.  You can check your work using P
 
 From within the mik directory, run:
 
-`vendor/bin/phpunit`
+`./vendor/bin/phpunit`
 
 Some tests may be skipped, but you should not see any failures:
 
