@@ -29,7 +29,7 @@ sfubooks0003,book0003,"Marvels of Pond-life: A Year's Microscopic Recreations","
 In addition to book-level metadata, you must prepare the corresponding page images for use with MIK. The way these images are arranged is important because MIK uses information embedded in the images' file names to identify which image corresponds to which page. Some general requirements for how you prepare the page image files are:
 
 * All page files for a book are grouped together in one subdirectory, which is named in the CSV file's "Directory" column.
-* Allowed extensions for page image files are 'tiff', 'tif', or 'jp2'.
+* Allowed extensions for page image files are 'tiff', 'tif', or 'jp2', although others can be added using the `allowed_file_extensions_for_OBJ` configuration option.
 
 Each filename contains a page number, which must be the final hyphen-separated segment of the filename. Leading zeros in page numbers are stripped. Two (8-page) examples of book-level directories and files that follow these requirements are:
 
@@ -127,7 +127,6 @@ This section of the configuration file sets or overrides configuration settings 
 date_default_timezone = 'America/Vancouver'
 ```
 
-
 ### The CONFIG section
 
 Key-value pairs of configuration entries in this section are simply written to the top of the log file specified in the [LOGGING] section's `path_to_log` setting. You can add whatever values you want, but they are static (that is, they can't be dynamically derived at runtime). Therefore, all entries in this section are optional.
@@ -188,6 +187,7 @@ This section of the CSV Book toolchain's configuration file contains the followi
 * file_name_field: Required. The column label identifying the field that contains the name of the directory that corresponds to each book.
 * validate_input: Optional. Set to `false` if you do not want MIK to validate the files and directories under `input_directory`. Defaults to `true`. See this [Cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files) for more detail.
 * validate_input_type: Optional. Set to `strict` if you want MIK to validate the files and directories under `input_directory` before moving on to generate ingest packages. Defaults to `realtime`. See this [Cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files) for more detail.
+* allowed_file_extensions_for_OBJ: optional. Array option defining what file extensions MIK should allow for page image files. If not specified, valid extensions are 'tiff', 'tif', 'jp2'.
 
 ### Example
 
@@ -198,6 +198,7 @@ temp_directory = "/tmp/csv_book_temp"
 input_directory = "/home/mark/Downloads/csv_book_samples"
 ; The column heading in the CSV file that contains the name of the directory where the page files for the book are.
 file_name_field = Directory
+allowed_file_extensions_for_OBJ[] = jpg
 ```
 
 ### The WRITER section
