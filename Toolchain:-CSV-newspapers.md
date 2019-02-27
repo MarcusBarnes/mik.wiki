@@ -50,7 +50,7 @@ Note that metadata mappings for all toolchains that create newspaper content-mod
 In addition to issue-level metadata, you must prepare the corresponding newspaper page images for use with MIK. The way these images are arranged is important because MIK uses information embedded in directory and file names to identify which image corresponds to which newspaper page. Some general requirements for how you prepare the page image files are:
 
 * The input directory must contain master files for a single newspaper.
-* Allowed extensions for page image files are 'tiff', 'tif', or 'jp2'.
+* Allowed extensions for page image files are 'tiff', 'tif', or 'jp2', although others can be used with the `allowed_file_extensions_for_OBJ` configuration option.
 
 In addition, each issue's page files must be in a directory named with the date of the issue in yyyy-mm-dd format. The page number must be present in the filename as the final hyphen-separated segment of the filename. Leading zeros in page numbers are stripped. Two examples of issue-level directories and files that follow these requirements are:
 
@@ -217,6 +217,7 @@ This section of the CSV toolchain's configuration file contains the following en
 * file_name_field: The column label identifying the field that contains the name of the directory that corresponds to each issue.
 * validate_input: Optional. Set to `false` if you do not want MIK to validate the files and directories under `input_directory`. Defaults to `true`. See this [Cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files) for more detail.
 * validate_input_type: Optional. Set to `strict` if you want MIK to validate the files and directories under `input_directory` before moving on to generate ingest packages. Defaults to `realtime`. See this [Cookbook entry](https://github.com/MarcusBarnes/mik/wiki/Cookbook:-Validate-MIK's-input-files) for more detail.
+* allowed_file_extensions_for_OBJ: optional. Array option defining what file extensions MIK should allow for page image files. If not specified, valid extensions are 'tiff', 'tif', 'jp2'.
 
 ### Example
 
@@ -227,6 +228,7 @@ temp_directory = "/tmp/csv_newspapers_temp"
 input_directory = "/home/mark/Downloads/non_cdm_newspaper_samples"
 ; The column heading in the CSV file that contains the name of the directory where the page files for the issue are.
 file_name_field = Directory
+allowed_file_extensions_for_OBJ[] = jpg
 ```
 
 ### The WRITER section
