@@ -256,11 +256,10 @@ path_to_manipulator_log = "/tmp/csv_books_output/manipulator.log"
 
 ## Creating page-level MODS.xml files
 
-The CSV metadata file contains rows describing books, not pages. However, MIK provides and option to generate page-level MODS files, the purpose of which is to provide a descriptive title for each page and also to provide a `<dataIssued>` value to be used in searches. These page-level MODS files combine metadata from the parent book with the page's specific page number. Specifically, MIK assumes that the parent (i.e., book) MODS contains a `<titleInfo><title>` element and a `<originInfo><dateIssued>` element, e.g.:
+The CSV metadata file contains rows describing books, not pages. However, MIK provides an option to generate page-level MODS files, the purpose of which is to provide a descriptive title for each page and also to provide a `<dataIssued>` value to be used in searches. These page-level MODS files combine metadata from the parent book with the page's specific page number. Specifically, MIK assumes that the parent (i.e., book) MODS contains a `<titleInfo><title>` element, e.g.:
 
 ```
 "Title","<titleInfo><title>%value%</title></titleInfo>",
-"Date","<originInfo><dateIssued encoding='w3cdtf' keyDate='yes'>%value%</dateIssued></originInfo>",
 ```
 
 A sample page-level MODS.xml file generated using this option is:
@@ -271,9 +270,6 @@ A sample page-level MODS.xml file generated using this option is:
   <titleInfo>
     <title>Cave Regions of the Ozarks and Black Hills, page 1</title>
   </titleInfo>
-  <originInfo>
-    <dateIssued encoding="w3cdtf">1897</dateIssued>
-  </originInfo>
 </mods>
 ```
 
