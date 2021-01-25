@@ -30,5 +30,6 @@
   * [Digital Commons migration guide](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Digital-Commons)
   * [Legacy SQL database using the CSV Single File toolchain](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Simon-Fraser-University-Library-Editorial-Cartoons-Collection)
   * [CONTENTdm](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-CONTENTdm)
+  * [Islandora-to-Islandora using OAI-PMH](https://github.com/MarcusBarnes/mik/wiki/Migration-Guide:-Islandora-to-Islandora-using-OAI-PMH)
 * [Information for developers](https://github.com/MarcusBarnes/mik/wiki/Information-for-developers)
 * [The MIK Cookbook](https://github.com/MarcusBarnes/mik/wiki/The-MIK-Cookbook)
