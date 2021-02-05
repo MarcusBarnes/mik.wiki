@@ -69,6 +69,12 @@ To download a given collection, uncomment the set you want to use, and comment o
 
 In this case, among other issues, dates had been stored in the `dateCreated` element instead of the required `dateIssued` element, and dates were formatted `DD-MM-YYYY` instead of the standard `YYYY-MM-DD`. Using BBedit's multi-file find and replace functions, batch edits were done easily. And BBedit's Grep find/replace enabled things like transposing days and years.
 
-# Step 5: Upload and ingest
+# Step 5: Fix file extensions
+
+Audio CModel objects might end up being downloaded with file extensions that cannot be recognized by Islandora. In the VPL migration, `.wav` OBJs have been downloaded as `.x-wav`, and `.mp3` OBJs were downloaded as `.mpeg`. All that's needed is to change the file extensions.
+
+This can be done in bulk in the terminal or shell. For example, a linux command to rename `.x-wav` files to `.wav`: `rename .x-wav .wav *.x-wav`. To turn `mpeg` into `mp3`: `rename .mpeg .mp3 *.mpeg`.
+
+# Step 6: Upload and ingest
 
 Create the relevant collections in the new repository, map your collection directories to the new collections, and run batch ingests.
